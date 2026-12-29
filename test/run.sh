@@ -13,6 +13,6 @@ nohup emulator -avd phone -no-window -gpu swiftshader_indirect -no-snapshot -noa
 timeout 240 adb wait-for-device; for i in $(seq 1 240); do [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" = 1 ] && break; sleep 2; done; echo "started after about $((i*2)) s: $(adb shell getprop ro.build.fingerprint)"
 sleep 8; adb shell settings put global hide_error_dialogs 1; adb shell input keyevent 82; adb shell svc power stayon true
 pip install -q websocket-client 2>&1 | tail -1 || pip install -q --break-system-packages websocket-client
-python3 test/phone.py "$OUT" "$API"; echo "test ended with $?"
+python3 test/${SCRIPT:-phone.py} "$OUT" "$API"; echo "test ended with $?"
 adb logcat -d -v time > /tmp/all.log 2>/dev/null; grep -iE "roadsquad|chromium|AndroidRuntime|FATAL|webview|VerifyError|ActivityTaskManager.*(road|ANR)" /tmp/all.log | grep -viE "chatty|finsky" | tail -400 > "$OUT/logcat.txt"
 adb emu kill; sleep 2
