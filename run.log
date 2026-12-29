@@ -1,0 +1,152 @@
+== Android's own checks of the app file, tools 37.0.0
+-- test/new.apk
+
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V2 Signer: certificate DN: CN=Road squad
+V2 Signer: certificate SHA-256 digest: 870c944b375b8689c594704c841eec6d0654bb63a536276ba8167eb18c3fede2
+V2 Signer: certificate SHA-1 digest: 70530b40f0715c61079b5b8f2a3283d8716bc41e
+V2 Signer: certificate MD5 digest: d5590d73fe83bceeb45eaa5baac869a2
+V2 Signer: key algorithm: RSA
+V2 Signer: key size (bits): 2048
+V2 Signer: public key SHA-256 digest: 0db0de94f51a3f3e82af03ce0ce58fd92fe511288d307cae34f773075c971a47
+V2 Signer: public key SHA-1 digest: 1c3996f6b322f9a5b123522c18b8fa2b97836748
+V2 Signer: public key MD5 digest: 9b386c38037606ed14e19ca6c8283a0f
+package: name='com.roadsquad.game' versionCode='3' versionName='1.2'
+minSdkVersion:'24'
+targetSdkVersion:'35'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.VIBRATE'
+application-label:'Road squad'
+application-icon-640:'res/ic.xml'
+application-icon-65534:'res/ic.xml'
+application: label='Road squad' icon='res/ic.xml'
+launchable-activity: name='com.roadsquad.game.Main'  label='' icon=''
+feature-group: label=''
+  uses-gl-es: '0x30000'
+  uses-feature: name='android.hardware.faketouch'
+  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'
+  uses-feature: name='android.hardware.screen.portrait'
+  uses-implied-feature: name='android.hardware.screen.portrait' reason='one or more activities have specified a portrait orientation'
+main
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+supports-any-density: 'true'
+locales: '--_--'
+densities: '640' '65534'
+Verification successful
+-- test/old.apk
+
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V2 Signer: certificate DN: CN=Road squad
+V2 Signer: certificate SHA-256 digest: 870c944b375b8689c594704c841eec6d0654bb63a536276ba8167eb18c3fede2
+V2 Signer: certificate SHA-1 digest: 70530b40f0715c61079b5b8f2a3283d8716bc41e
+V2 Signer: certificate MD5 digest: d5590d73fe83bceeb45eaa5baac869a2
+V2 Signer: key algorithm: RSA
+V2 Signer: key size (bits): 2048
+V2 Signer: public key SHA-256 digest: 0db0de94f51a3f3e82af03ce0ce58fd92fe511288d307cae34f773075c971a47
+V2 Signer: public key SHA-1 digest: 1c3996f6b322f9a5b123522c18b8fa2b97836748
+V2 Signer: public key MD5 digest: 9b386c38037606ed14e19ca6c8283a0f
+package: name='com.roadsquad.game' versionCode='2' versionName='1.1'
+minSdkVersion:'24'
+targetSdkVersion:'35'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.VIBRATE'
+application-label:'Road squad'
+application-icon-640:'res/ic.xml'
+application-icon-65534:'res/ic.xml'
+application: label='Road squad' icon='res/ic.xml'
+launchable-activity: name='com.roadsquad.game.Main'  label='' icon=''
+feature-group: label=''
+  uses-gl-es: '0x30000'
+  uses-feature: name='android.hardware.faketouch'
+  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'
+  uses-feature: name='android.hardware.screen.portrait'
+  uses-implied-feature: name='android.hardware.screen.portrait' reason='one or more activities have specified a portrait orientation'
+main
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+supports-any-density: 'true'
+locales: '--_--'
+densities: '640' '65534'
+Verification successful
+== installing Android 33
+yes: standard output: Broken pipe
+Loading package information...                                                  Loading local repository...                                                     [                                       ] 3% Loading local repository...        [                                       ] 3% Fetch remote repository...         [=                                      ] 3% Fetch remote repository...         [=                                      ] 4% Fetch remote repository...         [=                                      ] 5% Fetch remote repository...         [==                                     ] 5% Fetch remote repository...         [==                                     ] 6% Fetch remote repository...         [==                                     ] 7% Fetch remote repository...         [==                                     ] 7% Computing updates...               [===                                    ] 8% Computing updates...               [===                                    ] 10% Computing updates...              [===                                    ] 10% Installing Android Emulator       [===                                    ] 10% Downloading emulator-linux_x64-169[====                                   ] 10% Downloading emulator-linux_x64-169[====                                   ] 11% Downloading emulator-linux_x64-169[====                                   ] 12% Downloading emulator-linux_x64-169[=====                                  ] 13% Downloading emulator-linux_x64-169[=====                                  ] 14% Downloading emulator-linux_x64-169[=====                                  ] 15% Downloading emulator-linux_x64-169[======                                 ] 15% Downloading emulator-linux_x64-169[======                                 ] 16% Downloading emulator-linux_x64-169[======                                 ] 17% Downloading emulator-linux_x64-169[=======                                ] 18% Downloading emulator-linux_x64-169[=======                                ] 19% Downloading emulator-linux_x64-169[=======                                ] 20% Downloading emulator-linux_x64-169[========                               ] 20% Downloading emulator-linux_x64-169[========                               ] 21% Downloading emulator-linux_x64-169[========                               ] 21% Unzipping...                      [========                               ] 21% Unzipping... emulator/            [========                               ] 21% Unzipping... emulator/resources/  [========                               ] 21% Unzipping... emulator/qsn         [========                               ] 21% Unzipping... emulator/emulator    [========                               ] 21% Unzipping... emulator/netsimd     [========                               ] 22% Unzipping... emulator/netsimd     [========                               ] 22% Unzipping... emulator/bin64/      [========                               ] 22% Unzipping... emulator/qemu/       [========                               ] 22% Unzipping... emulator/NOTICE.txt  [========                               ] 22% Unzipping... emulator/crashpad_han[========                               ] 22% Unzipping... emulator/source.prope[========                               ] 22% Unzipping... emulator/nimble_bridg[========                               ] 22% Unzipping... emulator/LICENSE     [========                               ] 22% Unzipping... emulator/lib/        [========                               ] 22% Unzipping... emulator/qemu-img    [========                               ] 22% Unzipping... emulator/include/    [========                               ] 22% Unzipping... emulator/NOTICE.csv  [========                               ] 22% Unzipping... emulator/lib64/      [========                               ] 22% Unzipping... emulator/emulator-che[========                               ] 22% Unzipping... emulator/crashreport [========                               ] 22% Unzipping... emulator/mksdcard    [========                               ] 22% Unzipping... emulator/resources/To[========                               ] 22% Unzipping... emulator/resources/de[========                               ] 22% Unzipping... emulator/resources/To[========                               ] 22% Unzipping... emulator/resources/de[========                               ] 22% Unzipping... emulator/resources/To[========                               ] 22% Unzipping... emulator/resources/ma[========                               ] 22% Unzipping... emulator/resources/de[========                               ] 22% Unzipping... emulator/resources/sk[========                               ] 22% Unzipping... emulator/resources/de[========                               ] 22% Unzipping... emulator/resources/ma[========                               ] 22% Unzipping... emulator/resources/po[========                               ] 22% Unzipping... emulator/resources/ma[=========                              ] 23% Unzipping... emulator/resources/ma[=========                              ] 23% Unzipping... emulator/resources/sk[=========                              ] 23% Unzipping... emulator/resources/ma[=========                              ] 23% Unzipping... emulator/bin64/e2fsck[=========                              ] 23% Unzipping... emulator/bin64/fsck.e[=========                              ] 23% Unzipping... emulator/bin64/tune2f[=========                              ] 23% Unzipping... emulator/bin64/resize[=========                              ] 23% Unzipping... emulator/bin64/mkfs.e[=========                              ] 23% Unzipping... emulator/qemu/linux-x[=========                              ] 24% Unzipping... emulator/qemu/linux-x[=========                              ] 25% Unzipping... emulator/qemu/linux-x[==========                             ] 25% Unzipping... emulator/qemu/linux-x[==========                             ] 26% Unzipping... emulator/qemu/linux-x[==========                             ] 26% Unzipping... emulator/lib/emulator[==========                             ] 26% Unzipping... emulator/lib/rtc_serv[==========                             ] 26% Unzipping... emulator/lib/advanced[==========                             ] 26% Unzipping... emulator/lib/cmake/  [==========                             ] 26% Unzipping... emulator/lib/emulator[==========                             ] 26% Unzipping... emulator/lib/control_[==========                             ] 26% Unzipping... emulator/lib/emulated[==========                             ] 26% Unzipping... emulator/lib/rtc_serv[==========                             ] 26% Unzipping... emulator/lib/emu-orig[==========                             ] 26% Unzipping... emulator/lib/hardware[==========                             ] 26% Unzipping... emulator/lib/pkgconfi[==========                             ] 26% Unzipping... emulator/lib/pc-bios/[==========                             ] 26% Unzipping... emulator/lib/snapshot[==========                             ] 26% Unzipping... emulator/lib/adb_serv[==========                             ] 26% Unzipping... emulator/lib/hostapd.[==========                             ] 26% Unzipping... emulator/lib/grpc_end[==========                             ] 26% Unzipping... emulator/lib/ca-bundl[==========                             ] 26% Unzipping... emulator/lib/ui_contr[==========                             ] 26% Unzipping... emulator/lib/snapshot[==========                             ] 26% Unzipping... emulator/lib/ice_conf[==========                             ] 26% Unzipping... emulator/lib/libflatb[==========                             ] 26% Unzipping... emulator/lib/emulator[==========                             ] 26% Unzipping... emulator/lib/waterfal[==========                             ] 26% Unzipping... emulator/lib/emulated[==========                             ] 26% Unzipping... emulator/lib/cmake/fl[==========                             ] 26% Unzipping... emulator/lib/pkgconfi[==========                             ] 26% Unzipping... emulator/lib/pc-bios/[==========                             ] 26% Unzipping... emulator/include/flat[==========                             ] 26% Unzipping... emulator/lib64/libgli[==========                             ] 26% Unzipping... emulator/lib64/libpro[==========                             ] 26% Unzipping... emulator/lib64/qt/   [==========                             ] 26% Unzipping... emulator/lib64/liband[==========                             ] 26% Unzipping... emulator/lib64/libgfx[==========                             ] 26% Unzipping... emulator/lib64/gles_l[==========                             ] 26% Unzipping... emulator/lib64/liband[==========                             ] 26% Unzipping... emulator/lib64/vulkan[==========                             ] 26% Unzipping... emulator/lib64/gles_s[==========                             ] 26% Unzipping... emulator/lib64/libemu[==========                             ] 26% Unzipping... emulator/lib64/libpro[==========                             ] 26% Unzipping... emulator/lib64/liband[==========                             ] 26% Unzipping... emulator/lib64/libtcm[==========                             ] 26% Unzipping... emulator/lib64/libima[==========                             ] 26% Unzipping... emulator/lib64/libc++[==========                             ] 26% Unzipping... emulator/lib64/liband[==========                             ] 26% Unzipping... emulator/lib64/libabs[==========                             ] 26% Unzipping... emulator/lib64/gles_a[==========                             ] 26% Unzipping... emulator/lib64/libsha[==========                             ] 26% Unzipping... emulator/lib64/libc++[==========                             ] 26% Unzipping... emulator/lib64/qt/res[==========                             ] 26% Unzipping... emulator/lib64/qt/lib[==========                             ] 26% Unzipping... emulator/lib64/qt/tra[==========                             ] 26% Unzipping... emulator/lib64/qt/plu[==========                             ] 26% Unzipping... emulator/lib64/qt/res[==========                             ] 27% Unzipping... emulator/lib64/qt/res[==========                             ] 27% Unzipping... emulator/lib64/qt/lib[===========                            ] 28% Unzipping... emulator/lib64/qt/lib[===========                            ] 29% Unzipping... emulator/lib64/qt/lib[===========                            ] 30% Unzipping... emulator/lib64/qt/lib[============                           ] 30% Unzipping... emulator/lib64/qt/lib[============                           ] 30% Unzipping... emulator/lib64/qt/tra[============                           ] 30% Unzipping... emulator/lib64/qt/plu[============                           ] 30% Unzipping... emulator/lib64/gles_l[============                           ] 31% Unzipping... emulator/lib64/gles_l[============                           ] 31% Unzipping... emulator/lib64/vulkan[============                           ] 32% Unzipping... emulator/lib64/vulkan[============                           ] 32% Unzipping... emulator/lib64/gles_s[============                           ] 32% Unzipping... emulator/lib64/gles_a[=============                          ] 33% Unzipping... emulator/lib64/gles_a[=====================                  ] 55% Unzipping... emulator/lib64/gles_a[=====================                  ] 55% Installing Google APIs Intel x86_6[=====================                  ] 55% Downloading x86_64-33_r17.zip... e[======================                 ] 55% Downloading x86_64-33_r17.zip... e[======================                 ] 56% Downloading x86_64-33_r17.zip... e[======================                 ] 57% Downloading x86_64-33_r17.zip... e[=======================                ] 58% Downloading x86_64-33_r17.zip... e[=======================                ] 59% Downloading x86_64-33_r17.zip... e[=======================                ] 60% Downloading x86_64-33_r17.zip... e[========================               ] 60% Downloading x86_64-33_r17.zip... e[========================               ] 61% Downloading x86_64-33_r17.zip... e[========================               ] 62% Downloading x86_64-33_r17.zip... e[=========================              ] 63% Downloading x86_64-33_r17.zip... e[=========================              ] 64% Downloading x86_64-33_r17.zip... e[=========================              ] 65% Downloading x86_64-33_r17.zip... e[==========================             ] 65% Downloading x86_64-33_r17.zip... e[==========================             ] 66% Downloading x86_64-33_r17.zip... e[==========================             ] 66% Unzipping... emulator/lib64/gles_a[==========================             ] 66% Unzipping... x86_64/NOTICE.txt    [==========================             ] 66% Unzipping... x86_64/VerifiedBootPa[==========================             ] 66% Unzipping... x86_64/advancedFeatur[==========================             ] 66% Unzipping... x86_64/build.prop    [==========================             ] 66% Unzipping... x86_64/encryptionkey.[==========================             ] 66% Unzipping... x86_64/kernel-ranchu [==========================             ] 66% Unzipping... x86_64/ramdisk.img   [==========================             ] 66% Unzipping... x86_64/source.propert[==========================             ] 66% Unzipping... x86_64/system.img    [==========================             ] 67% Unzipping... x86_64/system.img    [===========================            ] 68% Unzipping... x86_64/system.img    [===========================            ] 69% Unzipping... x86_64/system.img    [===========================            ] 70% Unzipping... x86_64/system.img    [============================           ] 70% Unzipping... x86_64/system.img    [============================           ] 71% Unzipping... x86_64/system.img    [============================           ] 72% Unzipping... x86_64/system.img    [=============================          ] 73% Unzipping... x86_64/system.img    [=============================          ] 74% Unzipping... x86_64/system.img    [=============================          ] 75% Unzipping... x86_64/system.img    [==============================         ] 75% Unzipping... x86_64/system.img    [==============================         ] 76% Unzipping... x86_64/system.img    [==============================         ] 77% Unzipping... x86_64/system.img    [==============================         ] 77% Unzipping... x86_64/userdata.img  [==============================         ] 77% Unzipping... x86_64/vendor.img    [==============================         ] 77% Unzipping... x86_64/data/local.pro[==============================         ] 77% Unzipping... x86_64/data/misc/apns[==============================         ] 77% Unzipping... x86_64/data/misc/emul[==============================         ] 77% Unzipping... x86_64/data/misc/gcec[==============================         ] 77% Unzipping... x86_64/data/misc/mode[==============================         ] 78% Unzipping... x86_64/data/misc/mode[=======================================] 100% Unzipping... x86_64/data/misc/mod
+
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+config: /home/runner/.config/.android/avd/phone.avd/config.ini
+* daemon not running; starting now at tcp:5037
+* daemon started successfully
+started after about 24 s: google/sdk_gphone64_x86_64/emu64x:13/TE1A.240213.009/12342917:userdebug/dev-keys
+[   17] Android Emulator OpenGL ES Translator (Google SwiftShader) | WebGL 2.0 (OpenGL ES 3.0 Chromium) | {"alpha":false,"antialias":true,"depth":true,"desynchronized":false,"failIfMajorPerformanceCaveat":false,"powerPreference":"high-performance","premultipliedAlpha":true,"preserveDrawingBuffer":false,"stencil":false}
+[   18] title | screen dots [(0, 0, 0), (255, 255, 255), (0, 0, 0), (235, 241, 246)]
+[   18]    canvas menu lost false errors before - after - 540x1171 step 0 dots 0/0/0 0/0/0 0/0/0 0/0/0 0/0/0 0/0/0 0/0/0
+[   20] run-0 | screen dots [(0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0)]
+[   20]    canvas play lost false errors before - after - 540x1171 step 0 dots 0/0/0 0/0/0 0/0/0 0/0/0 0/0/0 0/0/0 0/0/0
+[   22] run-1 | screen dots [(0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0)]
+[   22]    canvas play lost false errors before - after - 540x1171 step 0 dots 0/0/0 0/0/0 0/0/0 0/0/0 0/0/0 0/0/0 0/0/0
+[   23] run-2 | screen dots [(0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0)]
+[   23]    canvas play lost false errors before - after - 540x1171 step 2 dots 0/0/0 0/0/0 0/0/0 0/0/0 0/0/0 0/0/0 0/0/0
+[   25] run-3 | screen dots [(0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0)]
+[   25]    canvas play lost false errors before - after - 540x1171 step 2 dots 0/0/0 0/0/0 0/0/0 0/0/0 0/0/0 0/0/0 0/0/0
+[   25] TRACE of one picture in the run
+clear(256) in the shadow map
+drawElementsInstanced(4,36,5123,0,366) in the shadow map
+drawElementsInstanced(4,168,5123,0,94) in the shadow map
+drawElementsInstanced(4,168,5123,0,32) in the shadow map
+drawElementsInstanced(4,36,5123,0,35) in the shadow map
+drawElementsInstanced(4,96,5123,0,13) in the shadow map
+drawElementsInstanced(4,96,5123,0,22) in the shadow map
+drawElementsInstanced(4,132,5123,0,27) in the shadow map
+drawElementsInstanced(4,360,5123,0,8) in the shadow map
+clear(16640) 0/0/0/255
+drawElementsInstanced(4,132,5123,0,366) 0/0/0/255
+drawElementsInstanced(4,360,5123,0,94) 0/0/0/255
+drawElementsInstanced(4,168,5123,0,381) 0/0/0/255
+drawElementsInstanced(4,36,5123,0,35) 0/0/0/255
+drawElementsInstanced(4,108,5123,0,13) 0/0/0/255
+drawElementsInstanced(4,192,5123,0,22) 0/0/0/255
+drawElementsInstanced(4,324,5123,0,27) 0/0/0/255
+drawElementsInstanced(4,576,5123,0,9) 0/0/0/255
+drawElementsInstanced(4,324,5123,0,2) 0/0/0/255
+drawArrays(5,0,4) 0/0/0/255
+drawElementsInstanced(4,42,5123,0,34) 0/0/0/255
+drawElementsInstanced(4,324,5123,0,1) 0/0/0/255
+drawElementsInstanced(4,2016,5123,0,35) 0/0/0/255
+drawArraysInstanced(5,0,4,1) 0/0/0/255
+drawArraysInstanced(5,0,4,16) 0/0/0/255
+[   25] context events 
+[   28] css-opacity | screen dots [(0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0)]
+[   28]    canvas play lost false errors before - after - 540x1171 step 2 dots 0/0/0 0/0/0 0/0/0 0/0/0 0/0/0 0/0/0 0/0/0
+[   31] css-cover | screen dots [(0, 0, 0), (0, 0, 0), (0, 0, 0), (0, 0, 0)]
+[   31]    canvas play lost false errors before - after - 540x1171 step 2 dots 0/0/0 0/0/0 0/0/0 0/0/0 0/0/0 0/0/0 0/0/0
+[   34] css-plain | screen dots [(247, 251, 240), (255, 63, 59), (255, 255, 255), (138, 151, 157)]
+[   34]    canvas play lost false errors before - after - 451x979 step 4 dots 138/151/157 18/82/193 246/250/240 148/162/165 118/190/223 112/216/84 112/216/84
+[   38] css-radius | screen dots [(194, 201, 194), (254, 50, 55), (255, 255, 255), (138, 151, 157)]
+[   39]    canvas play lost false errors before - after - 451x979 step 4 dots 138/151/157 18/82/193 238/215/182 165/151/129 118/190/223 112/216/84 112/216/84
+[   42] css-noradius | screen dots [(248, 251, 242), (255, 46, 50), (255, 255, 255), (138, 151, 157)]
+[   43]    canvas play lost false errors before - after - 451x979 step 4 dots 138/151/157 24/73/161 255/191/20 148/162/165 118/190/223 112/216/84 112/216/84
+[   46] title-again | screen dots [(249, 252, 239), (255, 255, 255), (255, 255, 255), (235, 241, 246)]
+[   47]    canvas menu lost false errors before - after - 451x979 step 4 dots 138/151/157 23/90/200 150/130/55 199/117/49 118/190/223 112/216/84 112/216/84
+[   50] title-step-2 | screen dots [(130, 143, 148), (255, 255, 255), (152, 168, 179), (235, 241, 246)]
+[   51]    canvas menu lost false errors before - after - 540x1171 step 2 dots 129/141/147 24/89/200 138/152/158 145/159/162 119/190/223 96/211/67 84/102/111
+[   56] run-step-2 | screen dots [(239, 182, 56), (255, 230, 10), (255, 234, 49), (137, 150, 156)]
+[   56]    canvas play lost false errors before - after - 540x1171 step 2 dots 244/247/237 18/82/193 139/152/158 16/39/63 119/190/223 105/224/70 141/255/77
+[   56] page errors []
+test ended with 0
+OK: killing emulator, bye bye
+OK

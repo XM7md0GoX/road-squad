@@ -1,0 +1,245 @@
+12-29 23:54:39.153 I/SystemConfig(  513): Reading permissions from /system/etc/permissions/android.software.webview.xml
+12-29 23:54:40.919 I/PackageManager(  513): /product/overlay/GoogleWebViewOverlay.apk changed; collecting certs
+12-29 23:54:41.438 I/PackageManager(  513): /product/app/WebViewGoogle-Stub changed; collecting certs
+12-29 23:54:41.442 I/PackageManager(  513): getCompressedFiles[/product/app/WebViewGoogle-Stub]: [/product/app/WebViewGoogle/WebViewGoogle.apk.gz]
+12-29 23:54:41.455 W/PackageManager(  513): Failed to parse /product/app/WebViewGoogle: Missing base APK in /product/app/WebViewGoogle
+12-29 23:54:43.898 I/PackageManager(  513): Uncompressing system stub; pkg: com.google.android.webview
+12-29 23:54:43.898 I/PackageManager(  513): getCompressedFiles[/product/app/WebViewGoogle-Stub]: [/product/app/WebViewGoogle/WebViewGoogle.apk.gz]
+12-29 23:54:43.898 I/PackageManager(  513): getCompressedFiles[/product/app/WebViewGoogle-Stub]: [/product/app/WebViewGoogle/WebViewGoogle.apk.gz]
+12-29 23:54:43.898 I/PackageManager(  513): Decompress file; src: /product/app/WebViewGoogle/WebViewGoogle.apk.gz, dst: /data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/WebViewGoogle.apk
+12-29 23:54:44.976 I/PackageManager(  513): /data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g== changed; collecting certs
+12-29 23:54:45.226 I/PackageManager(  513): Update system package com.google.android.webview code path from /product/app/WebViewGoogle-Stub to /data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==; Retain data and using new
+12-29 23:54:45.448 D/SystemServerTiming(  513): StartWebViewUpdateService
+12-29 23:54:45.448 I/SystemServiceManager(  513): Starting com.android.server.webkit.WebViewUpdateService
+12-29 23:54:45.449 V/SystemServerTiming(  513): StartWebViewUpdateService took to complete: 0ms
+12-29 23:54:45.512 D/SystemServerTiming(  513): OnBootPhase_200_com.android.server.webkit.WebViewUpdateService
+12-29 23:54:45.512 V/SystemServerTiming(  513): OnBootPhase_200_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-29 23:54:51.621 D/SystemServerTiming(  513): OnBootPhase_480_com.android.server.webkit.WebViewUpdateService
+12-29 23:54:51.621 V/SystemServerTiming(  513): OnBootPhase_480_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-29 23:54:51.649 D/SystemServerTiming(  513): OnBootPhase_500_com.android.server.webkit.WebViewUpdateService
+12-29 23:54:51.649 V/SystemServerTiming(  513): OnBootPhase_500_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-29 23:54:51.770 D/SystemServerTiming(  513): OnBootPhase_520_com.android.server.webkit.WebViewUpdateService
+12-29 23:54:51.770 V/SystemServerTiming(  513): OnBootPhase_520_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-29 23:54:51.806 D/SystemServerTiming(  513): OnBootPhase_550_com.android.server.webkit.WebViewUpdateService
+12-29 23:54:51.806 V/SystemServerTiming(  513): OnBootPhase_550_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-29 23:54:52.314 D/SystemServerTimingAsync(  513): InitThreadPoolExec:WebViewFactoryPreparation
+12-29 23:54:52.314 D/SystemServerInitThreadPool(  513): Started executing WebViewFactoryPreparation
+12-29 23:54:52.314 I/SystemServer(  513): WebViewFactoryPreparation
+12-29 23:54:52.314 D/SystemServerTimingAsync(  513): WebViewFactoryPreparation
+12-29 23:54:52.315 E/AppOps  (  513): 	at android.webkit.WebViewLibraryLoader.createRelroFile(WebViewLibraryLoader.java:126)
+12-29 23:54:52.315 E/AppOps  (  513): 	at android.webkit.WebViewLibraryLoader.createRelros(WebViewLibraryLoader.java:170)
+12-29 23:54:52.315 E/AppOps  (  513): 	at android.webkit.WebViewLibraryLoader.prepareNativeLibraries(WebViewLibraryLoader.java:152)
+12-29 23:54:52.315 E/AppOps  (  513): 	at android.webkit.WebViewFactory.onWebViewProviderChanged(WebViewFactory.java:555)
+12-29 23:54:52.315 E/AppOps  (  513): 	at com.android.server.webkit.SystemImpl.onWebViewProviderChanged(SystemImpl.java:174)
+12-29 23:54:52.315 E/AppOps  (  513): 	at com.android.server.webkit.WebViewUpdateServiceImpl.onWebViewProviderChanged(WebViewUpdateServiceImpl.java:351)
+12-29 23:54:52.315 E/AppOps  (  513): 	at com.android.server.webkit.WebViewUpdateServiceImpl.prepareWebViewInSystemServer(WebViewUpdateServiceImpl.java:182)
+12-29 23:54:52.315 E/AppOps  (  513): 	at com.android.server.webkit.WebViewUpdateService.prepareWebViewInSystemServer(WebViewUpdateService.java:129)
+12-29 23:54:52.316 V/SystemServerTimingAsync(  513): WebViewFactoryPreparation took to complete: 1ms
+12-29 23:54:52.316 D/SystemServerInitThreadPool(  513): Finished executing WebViewFactoryPreparation
+12-29 23:54:52.316 V/SystemServerTimingAsync(  513): InitThreadPoolExec:WebViewFactoryPreparation took to complete: 1ms
+12-29 23:54:52.326 I/WebViewLoader-x(  956): Using CollectorTypeCC GC.
+12-29 23:54:52.327 W/WebViewLoader-x(  956): Unexpected CPU variant for x86: x86_64.
+12-29 23:54:52.327 W/WebViewLoader-x(  956): Known variants: atom, sandybridge, silvermont, kabylake, default
+12-29 23:54:52.328 I/ActivityManager(  513): Start proc 956:WebViewLoader-x86_64/1037 [android.webkit.WebViewLibraryLoader$RelroFileCreator] for 
+12-29 23:54:52.345 V/WebViewLibraryLoader(  956): RelroFileCreator (64bit = true), package: com.google.android.webview library: libmonochrome_64.so
+12-29 23:54:52.346 W/WebViewLoader-x(  956): Entry not found
+12-29 23:54:52.346 D/nativeloader(  956): Configuring classloader-namespace for other apk /data/app/~~GiPNJePdxcNVQSg7FAWlDQ==/com.google.android.trichromelibrary_541412337-EYkih3SpyqLhYTYQtj4EYQ==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/lib/x86_64:/data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~GiPNJePdxcNVQSg7FAWlDQ==/com.google.android.trichromelibrary_541412337-EYkih3SpyqLhYTYQtj4EYQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-29 23:54:52.348 D/nativeloader(  956): Configuring classloader-namespace for other apk /data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/lib/x86_64:/data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~GiPNJePdxcNVQSg7FAWlDQ==/com.google.android.trichromelibrary_541412337-EYkih3SpyqLhYTYQtj4EYQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-29 23:54:52.367 D/SystemServerTiming(  513): OnBootPhase_600_com.android.server.webkit.WebViewUpdateService
+12-29 23:54:52.367 V/SystemServerTiming(  513): OnBootPhase_600_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-29 23:54:52.408 I/WebViewLoader-x(  956): System.exit called, status: 0
+12-29 23:54:52.408 I/AndroidRuntime(  956): VM exiting with result code 0, cleanup skipped.
+12-29 23:54:52.409 D/Zygote  (  316): mbuffer starts with 14, nice name is webview_zygote, mEnd = 394, mNext = 165, mLinesLeft = 6, mFd = 6
+12-29 23:54:52.411 I/ActivityManager(  513): Process WebViewLoader-x86_64 (pid 956) has died: psvc PER 
+12-29 23:54:52.419 I/webview_zygote(  986): Using CollectorTypeCC GC.
+12-29 23:54:52.420 I/WebViewZygoteInit(  986): Starting WebViewZygoteInit
+12-29 23:54:52.451 D/SystemServerTiming(  513): ssm.onStartUser-0_com.android.server.webkit.WebViewUpdateService
+12-29 23:54:52.451 V/SystemServerTiming(  513): ssm.onStartUser-0_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-29 23:54:52.468 I/WebViewZygoteInit(  986): Beginning application preload for com.google.android.webview
+12-29 23:54:52.468 W/webview_zygote(  986): Entry not found
+12-29 23:54:52.469 D/nativeloader(  986): Configuring classloader-namespace for other apk /data/app/~~GiPNJePdxcNVQSg7FAWlDQ==/com.google.android.trichromelibrary_541412337-EYkih3SpyqLhYTYQtj4EYQ==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/lib/x86_64:/data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~GiPNJePdxcNVQSg7FAWlDQ==/com.google.android.trichromelibrary_541412337-EYkih3SpyqLhYTYQtj4EYQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-29 23:54:52.470 D/nativeloader(  986): Configuring classloader-namespace for other apk /data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/lib/x86_64:/data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~GiPNJePdxcNVQSg7FAWlDQ==/com.google.android.trichromelibrary_541412337-EYkih3SpyqLhYTYQtj4EYQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-29 23:54:52.482 I/WebViewZygoteInit(  986): Application preload done
+12-29 23:54:52.634 V/StorageManagerService(  513): Package com.google.android.overlay.googlewebview does not have legacy storage
+12-29 23:54:52.635 V/StorageManagerService(  513): Package com.google.android.webview does not have legacy storage
+12-29 23:54:56.340 D/ActivityManagerTiming(  513): OnBootPhase_1000_com.android.server.webkit.WebViewUpdateService
+12-29 23:54:56.340 V/ActivityManagerTiming(  513): OnBootPhase_1000_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-29 23:54:57.520 D/SystemServerTimingAsync(  513): ssm.onUnlockingUser-0_com.android.server.webkit.WebViewUpdateService
+12-29 23:54:57.520 V/SystemServerTimingAsync(  513): ssm.onUnlockingUser-0_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-29 23:54:57.636 D/NavigationModeController(  821):     /product/overlay/GoogleWebViewOverlay.apk
+12-29 23:54:58.750 D/NavigationModeController(  821):     /product/overlay/GoogleWebViewOverlay.apk
+12-29 23:54:59.463 D/AppWidgetServiceImpl(  513): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+12-29 23:54:59.463 D/AppWidgetServiceImpl(  513): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+12-29 23:54:59.463 D/AppWidgetServiceImpl(  513): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+12-29 23:54:59.475 D/AppWidgetServiceImpl(  513): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+12-29 23:54:59.475 D/AppWidgetServiceImpl(  513): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+12-29 23:54:59.475 D/AppWidgetServiceImpl(  513): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+12-29 23:54:59.482 D/AppWidgetServiceImpl(  513): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+12-29 23:54:59.482 D/AppWidgetServiceImpl(  513): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+12-29 23:54:59.482 D/AppWidgetServiceImpl(  513): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+12-29 23:54:59.487 D/AppWidgetServiceImpl(  513): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+12-29 23:54:59.487 D/AppWidgetServiceImpl(  513): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+12-29 23:54:59.487 D/AppWidgetServiceImpl(  513): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+12-29 23:55:00.064 D/AppWidgetServiceImpl(  513): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+12-29 23:55:00.064 D/AppWidgetServiceImpl(  513): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+12-29 23:55:00.064 D/AppWidgetServiceImpl(  513): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+12-29 23:55:00.684 W/chromium( 1794): [1229/235500.684750:WARNING:dns_config_service_android.cc(81)] Failed to read DnsConfig.
+12-29 23:55:02.716 I/WebViewFactory( 1785): Loading com.google.android.webview version 109.0.5414.123 (code 541412337)
+12-29 23:55:02.838 D/nativeloader( 1785): Configuring classloader-namespace for other apk /data/app/~~GiPNJePdxcNVQSg7FAWlDQ==/com.google.android.trichromelibrary_541412337-EYkih3SpyqLhYTYQtj4EYQ==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/lib/x86_64:/data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~GiPNJePdxcNVQSg7FAWlDQ==/com.google.android.trichromelibrary_541412337-EYkih3SpyqLhYTYQtj4EYQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-29 23:55:02.840 I/ActivityManager(  513): Start proc 2855:com.android.chrome/u0a125 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+12-29 23:55:02.841 D/nativeloader( 1785): Configuring classloader-namespace for other apk /data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/lib/x86_64:/data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~GiPNJePdxcNVQSg7FAWlDQ==/com.google.android.trichromelibrary_541412337-EYkih3SpyqLhYTYQtj4EYQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-29 23:55:03.118 I/cr_VariationsUtils( 1785): Failed reading seed file "/data/user/0/com.google.android.googlequicksearchbox/app_webview/variations_seed_new"
+12-29 23:55:03.118 I/cr_VariationsUtils( 1785): Failed reading seed file "/data/user/0/com.google.android.googlequicksearchbox/app_webview/variations_seed"
+12-29 23:55:03.135 I/ActivityManager(  513): Start proc 2940:com.google.android.webview:webview_service/u0a123 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+12-29 23:55:03.140 I/webview_service( 2940): Using CollectorTypeCC GC.
+12-29 23:55:03.140 W/webview_service( 2940): Unexpected CPU variant for x86: x86_64.
+12-29 23:55:03.140 W/webview_service( 2940): Known variants: atom, sandybridge, silvermont, kabylake, default
+12-29 23:55:03.502 W/webview_service( 2940): Entry not found
+12-29 23:55:03.503 D/nativeloader( 2940): Configuring classloader-namespace for other apk /data/app/~~GiPNJePdxcNVQSg7FAWlDQ==/com.google.android.trichromelibrary_541412337-EYkih3SpyqLhYTYQtj4EYQ==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/lib/x86_64:/data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~GiPNJePdxcNVQSg7FAWlDQ==/com.google.android.trichromelibrary_541412337-EYkih3SpyqLhYTYQtj4EYQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
+12-29 23:55:03.505 D/nativeloader( 2940): Configuring classloader-namespace for other apk /data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/lib/x86_64:/data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~GiPNJePdxcNVQSg7FAWlDQ==/com.google.android.trichromelibrary_541412337-EYkih3SpyqLhYTYQtj4EYQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
+12-29 23:55:03.660 V/GraphicsEnvironment( 2940): ANGLE Developer option for 'com.google.android.webview' set to: 'default'
+12-29 23:55:03.660 V/GraphicsEnvironment( 2940): ANGLE GameManagerService for com.google.android.webview: false
+12-29 23:55:03.738 I/cr_WebViewApkApp( 2940): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:webview_service
+12-29 23:55:04.112 W/A       ( 1785): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-29 23:55:04.402 W/A       ( 1785): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-29 23:55:04.402 W/A       ( 1785): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-29 23:55:04.446 W/A       ( 1785): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):2)
+12-29 23:55:04.447 W/A       ( 1785): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):2)
+12-29 23:55:05.753 D/NavigationModeController(  821):     /product/overlay/GoogleWebViewOverlay.apk
+12-29 23:55:06.578 D/NavigationModeController(  821):     /product/overlay/GoogleWebViewOverlay.apk
+12-29 23:55:06.914 D/NavigationModeController(  821):     /product/overlay/GoogleWebViewOverlay.apk
+12-29 23:55:07.998 D/AndroidRuntime( 3512): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-29 23:55:08.011 I/AndroidRuntime( 3512): Using default boot image
+12-29 23:55:08.011 I/AndroidRuntime( 3512): Leaving lock profiling enabled
+12-29 23:55:08.323 D/AndroidRuntime( 3512): Calling main entry com.android.commands.svc.Svc
+12-29 23:55:08.330 D/AndroidRuntime( 3512): Shutting down VM
+12-29 23:55:12.765 D/SystemServerTimingAsync(  513): ssm.onUnlockedUser-0_com.android.server.webkit.WebViewUpdateService
+12-29 23:55:12.765 V/SystemServerTimingAsync(  513): ssm.onUnlockedUser-0_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-29 23:55:16.641 W/ziparchive(  513): Unable to open '/data/app/~~NBfvUthiiCEjuqFIYrf6jg==/com.roadsquad.game-nHQzVJA2fK_t4xRL_1nsOw==/base.dm': No such file or directory
+12-29 23:55:16.641 I/PackageDexOptimizer(  513): Running dexopt (dexoptNeeded=1) on: /data/app/~~NBfvUthiiCEjuqFIYrf6jg==/com.roadsquad.game-nHQzVJA2fK_t4xRL_1nsOw==/base.apk pkg=com.roadsquad.game isa=x86_64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~NBfvUthiiCEjuqFIYrf6jg==/com.roadsquad.game-nHQzVJA2fK_t4xRL_1nsOw==/oat classLoaderContext=PCL[]{}
+12-29 23:55:16.642 V/installd(  447): DexInv: --- BEGIN '/data/app/~~NBfvUthiiCEjuqFIYrf6jg==/com.roadsquad.game-nHQzVJA2fK_t4xRL_1nsOw==/base.apk' ---
+12-29 23:55:16.642 V/installd(  447): Running /apex/com.android.art/bin/dex2oat64 in=base.apk out=/data/app/~~NBfvUthiiCEjuqFIYrf6jg==/com.roadsquad.game-nHQzVJA2fK_t4xRL_1nsOw==/oat/x86_64/base.odex
+12-29 23:55:16.668 W/dex2oat64( 4324): /apex/com.android.art/bin/dex2oat64 --zip-fd=8 --zip-location=base.apk --oat-fd=9 --oat-location=/data/app/~~NBfvUthiiCEjuqFIYrf6jg==/com.roadsquad.game-nHQzVJA2fK_t4xRL_1nsOw==/oat/x86_64/base.odex --input-vdex-fd=-1 --output-vdex-fd=10 --swap-fd=11 --classpath-dir=/data/app/~~NBfvUthiiCEjuqFIYrf6jg==/com.roadsquad.game-nHQzVJA2fK_t4xRL_1nsOw== --class-loader-context=PCL[]{} --compact-dex-level=none --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=speed-profile --compilation-reason=install --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:35 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m
+12-29 23:55:16.668 I/dex2oat64( 4324): /apex/com.android.art/bin/dex2oat64 --input-vdex-fd=-1 --output-vdex-fd=10 --classpath-dir=/data/app/~~NBfvUthiiCEjuqFIYrf6jg==/com.roadsquad.game-nHQzVJA2fK_t4xRL_1nsOw== --class-loader-context=PCL[]{} --compact-dex-level=none --compiler-filter=speed-profile --compilation-reason=install --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info
+12-29 23:55:16.773 V/installd(  447): DexInv: --- END '/data/app/~~NBfvUthiiCEjuqFIYrf6jg==/com.roadsquad.game-nHQzVJA2fK_t4xRL_1nsOw==/base.apk' (success) ---
+12-29 23:55:16.775 V/BackupManagerService(  513): [UserID:0] restoreAtInstall pkg=com.roadsquad.game token=1 restoreSet=0
+12-29 23:55:16.792 I/SdkSandboxManager(  513): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10174, mPackageName='com.roadsquad.game'}
+12-29 23:55:16.792 D/MediaPlayerList( 1029): Name of package changed: com.roadsquad.game
+12-29 23:55:16.795 D/CarrierSvcBindHelper( 1060): onPackageAdded: com.roadsquad.game
+12-29 23:55:16.824 D/MediaPlayerList( 1029): Name of package changed: com.roadsquad.game
+12-29 23:55:16.825 W/BackupTransportManager(  513): Package com.roadsquad.game enabled setting: 0
+12-29 23:55:16.880 I/FontLog ( 1149): Package com.roadsquad.game has no metadata [CONTEXT service_id=132 ]
+12-29 23:55:16.887 I/BlockstoreStorage( 1393): Clearing Blockstore Data for package com.roadsquad.game [CONTEXT service_id=258 ]
+12-29 23:55:16.923 D/CarrierSvcBindHelper( 1060): onPackageModified: com.roadsquad.game
+12-29 23:55:16.923 D/ImsResolver( 1060): maybeAddedImsService, packageName: com.roadsquad.game
+12-29 23:55:16.965 D/ImsResolver( 1060): maybeAddedImsService, packageName: com.roadsquad.game
+12-29 23:55:17.920 D/SystemServerTimingAsync(  513): ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.webkit.WebViewUpdateService
+12-29 23:55:17.920 V/SystemServerTimingAsync(  513): ssm.onCompletedEventUser-0_{|Unlocked|}_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+12-29 23:55:18.758 I/AiAiEcho( 1699): EchoSearch: AppFetcherImpl is initialized with [19] apps [time=48, reason=com.roadsquad.game is added]
+12-29 23:55:19.340 I/Launcher.IconCache( 1101): Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.roadsquad.game/com.roadsquad.game.Main}
+12-29 23:55:20.526 I/ActivityTaskManager(  513): START u0 {flg=0x10000000 cmp=com.roadsquad.game/.Main} from uid 2000
+12-29 23:55:20.576 D/CoreBackPreview(  513): Window{35b1a7e u0 Splash Screen com.roadsquad.game}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8b5fb56, mPriority=0}
+12-29 23:55:20.588 I/ActivityManager(  513): Start proc 4579:com.roadsquad.game/u0a174 for next-top-activity {com.roadsquad.game/com.roadsquad.game.Main}
+12-29 23:55:20.609 I/.roadsquad.game( 4579): Using CollectorTypeCC GC.
+12-29 23:55:20.609 W/.roadsquad.game( 4579): Unexpected CPU variant for x86: x86_64.
+12-29 23:55:20.609 W/.roadsquad.game( 4579): Known variants: atom, sandybridge, silvermont, kabylake, default
+12-29 23:55:20.681 D/nativeloader( 4579): Configuring classloader-namespace for other apk /data/app/~~NBfvUthiiCEjuqFIYrf6jg==/com.roadsquad.game-nHQzVJA2fK_t4xRL_1nsOw==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~NBfvUthiiCEjuqFIYrf6jg==/com.roadsquad.game-nHQzVJA2fK_t4xRL_1nsOw==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.roadsquad.game
+12-29 23:55:20.728 V/GraphicsEnvironment( 4579): ANGLE Developer option for 'com.roadsquad.game' set to: 'default'
+12-29 23:55:20.729 V/GraphicsEnvironment( 4579): ANGLE GameManagerService for com.roadsquad.game: false
+12-29 23:55:20.849 I/WebViewFactory( 4579): Loading com.google.android.webview version 109.0.5414.123 (code 541412337)
+12-29 23:55:20.858 W/.roadsquad.game( 4579): Entry not found
+12-29 23:55:20.858 D/nativeloader( 4579): Configuring classloader-namespace for other apk /data/app/~~GiPNJePdxcNVQSg7FAWlDQ==/com.google.android.trichromelibrary_541412337-EYkih3SpyqLhYTYQtj4EYQ==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/lib/x86_64:/data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~GiPNJePdxcNVQSg7FAWlDQ==/com.google.android.trichromelibrary_541412337-EYkih3SpyqLhYTYQtj4EYQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-29 23:55:20.903 D/nativeloader( 4579): Configuring classloader-namespace for other apk /data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/lib/x86_64:/data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~GiPNJePdxcNVQSg7FAWlDQ==/com.google.android.trichromelibrary_541412337-EYkih3SpyqLhYTYQtj4EYQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-29 23:55:21.177 I/cr_VariationsUtils( 4579): Failed reading seed file "/data/user/0/com.roadsquad.game/app_webview/variations_seed_new"
+12-29 23:55:21.177 I/cr_VariationsUtils( 4579): Failed reading seed file "/data/user/0/com.roadsquad.game/app_webview/variations_seed"
+12-29 23:55:21.226 I/ActivityManager(  513): Start proc 4615:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.roadsquad.game/org.chromium.content.app.SandboxedProcessService0:0}
+12-29 23:55:21.303 W/chromium( 4579): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-29 23:55:21.316 I/cr_WebViewApkApp( 4615): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-29 23:55:21.404 I/ActivityManager(  513): Start proc 4675:com.google.android.webview:webview_apk/u0a123 for service {com.google.android.webview/org.chromium.android_webview.nonembedded.AwComponentUpdateService}
+12-29 23:55:21.408 I/iew:webview_apk( 4675): Using CollectorTypeCC GC.
+12-29 23:55:21.408 W/iew:webview_apk( 4675): Unexpected CPU variant for x86: x86_64.
+12-29 23:55:21.408 W/iew:webview_apk( 4675): Known variants: atom, sandybridge, silvermont, kabylake, default
+12-29 23:55:21.423 W/iew:webview_apk( 4675): Entry not found
+12-29 23:55:21.423 D/nativeloader( 4675): Configuring classloader-namespace for other apk /data/app/~~GiPNJePdxcNVQSg7FAWlDQ==/com.google.android.trichromelibrary_541412337-EYkih3SpyqLhYTYQtj4EYQ==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/lib/x86_64:/data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~GiPNJePdxcNVQSg7FAWlDQ==/com.google.android.trichromelibrary_541412337-EYkih3SpyqLhYTYQtj4EYQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
+12-29 23:55:21.428 D/nativeloader( 4675): Configuring classloader-namespace for other apk /data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/lib/x86_64:/data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~GiPNJePdxcNVQSg7FAWlDQ==/com.google.android.trichromelibrary_541412337-EYkih3SpyqLhYTYQtj4EYQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
+12-29 23:55:21.445 V/GraphicsEnvironment( 4675): ANGLE Developer option for 'com.google.android.webview' set to: 'default'
+12-29 23:55:21.446 V/GraphicsEnvironment( 4675): ANGLE GameManagerService for com.google.android.webview: false
+12-29 23:55:21.465 I/cr_WebViewApkApp( 4675): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:webview_apk
+12-29 23:55:21.487 D/CoreBackPreview(  513): Window{9c0a3c7 u0 com.roadsquad.game/com.roadsquad.game.Main}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a2b0a19, mPriority=0}
+12-29 23:55:21.984 W/cr_AWNetworkFetcherTask( 4675): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+12-29 23:55:22.032 I/ActivityTaskManager(  513): Displayed com.roadsquad.game/.Main: +1s499ms
+12-29 23:55:22.171 I/GoogleInputMethodService( 1600): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.roadsquad.game fieldId=-1 fieldName=null extras=null}, false)
+12-29 23:55:22.336 W/cr_AWNetworkFetcherTask( 4675): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+12-29 23:55:22.337 W/cr_AWNetworkFetcherTask( 4675): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+12-29 23:55:22.431 W/cr_AWNetworkFetcherTask( 4675): 	at org.chromium.android_webview.nonembedded.NetworkFetcherTask.download(chromium-TrichromeWebViewGoogle6432.apk-stable-541412337:48)
+12-29 23:55:23.018 D/CoreBackPreview(  513): Window{35b1a7e u0 Splash Screen com.roadsquad.game EXITING}: Setting back callback null
+12-29 23:55:23.019 W/InputManager-JNI(  513): Input channel object '35b1a7e Splash Screen com.roadsquad.game (client)' was disposed without first being removed with the input manager!
+12-29 23:55:26.847 D/StrictMode( 3013): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+12-29 23:55:26.847 D/StrictMode( 3013): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+12-29 23:55:26.847 D/StrictMode( 3013): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-29 23:55:26.847 D/StrictMode( 3013): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-29 23:55:26.855 D/StrictMode( 3013): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+12-29 23:55:26.855 D/StrictMode( 3013): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+12-29 23:55:26.855 D/StrictMode( 3013): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-29 23:55:26.855 D/StrictMode( 3013): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-29 23:55:26.856 D/StrictMode( 3013): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+12-29 23:55:26.856 D/StrictMode( 3013): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+12-29 23:55:26.856 D/StrictMode( 3013): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-29 23:55:26.856 D/StrictMode( 3013): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-29 23:55:26.856 D/StrictMode( 3013): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+12-29 23:55:26.856 D/StrictMode( 3013): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+12-29 23:55:26.856 D/StrictMode( 3013): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-29 23:55:26.856 D/StrictMode( 3013): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-29 23:55:26.857 D/StrictMode( 3013): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+12-29 23:55:26.857 D/StrictMode( 3013): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+12-29 23:55:26.857 D/StrictMode( 3013): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-29 23:55:26.857 D/StrictMode( 3013): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-29 23:55:26.857 D/StrictMode( 3013): 	at org.chromium.net.CronetEngine$Builder.getEnabledCronetProviders(PG:5)
+12-29 23:55:26.857 D/StrictMode( 3013): 	at org.chromium.net.CronetEngine$Builder.createBuilderDelegate(PG:2)
+12-29 23:55:26.857 D/StrictMode( 3013): 	at org.chromium.net.CronetEngine$Builder.<init>(PG:1)
+12-29 23:55:26.857 D/StrictMode( 3013): 	at org.chromium.net.ExperimentalCronetEngine$Builder.<init>(PG:1)
+12-29 23:55:27.596 I/cr_CronetUrlRequestContext( 3013): destroyNativeStreamLocked org.chromium.net.impl.CronetBidirectionalStream@4d04c33
+12-29 23:55:28.436 D/PrefCtrlListHelper( 1237): Could not find Context-only controller for pref: com.android.settings.deviceinfo.legal.WebViewLicensePreferenceController
+12-29 23:55:29.145 I/AndroidRuntime( 4668): VM exiting with result code 0, cleanup skipped.
+12-29 23:55:29.465 I/chromium( 4615): [INFO:audio_latency.cc(179)] audioHardwareBufferSize = 2116
+12-29 23:55:29.572 I/AndroidRuntime( 5219): VM exiting with result code 0, cleanup skipped.
+12-29 23:55:29.589 D/.roadsquad.game( 4579): PlayerBase::PlayerBase()
+12-29 23:55:50.824 I/ActivityManager(  513): Start proc 5716:com.google.android.webview/u0a123 for broadcast {com.google.android.webview/com.google.android.libraries.phenotype.client.stable.PhenotypeUpdateBackgroundBroadcastReceiver}
+12-29 23:55:50.856 I/android.webview( 5716): Using CollectorTypeCC GC.
+12-29 23:55:50.857 W/android.webview( 5716): Unexpected CPU variant for x86: x86_64.
+12-29 23:55:50.857 W/android.webview( 5716): Known variants: atom, sandybridge, silvermont, kabylake, default
+12-29 23:55:50.910 W/android.webview( 5716): Entry not found
+12-29 23:55:50.911 D/nativeloader( 5716): Configuring classloader-namespace for other apk /data/app/~~GiPNJePdxcNVQSg7FAWlDQ==/com.google.android.trichromelibrary_541412337-EYkih3SpyqLhYTYQtj4EYQ==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/lib/x86_64:/data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~GiPNJePdxcNVQSg7FAWlDQ==/com.google.android.trichromelibrary_541412337-EYkih3SpyqLhYTYQtj4EYQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
+12-29 23:55:50.912 D/nativeloader( 5716): Configuring classloader-namespace for other apk /data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/lib/x86_64:/data/app/~~qyYpj94FztD_E00dDlJzWA==/com.google.android.webview-nPm0pjhtPsLwd9pYinHK0g==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~GiPNJePdxcNVQSg7FAWlDQ==/com.google.android.trichromelibrary_541412337-EYkih3SpyqLhYTYQtj4EYQ==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
+12-29 23:55:50.925 V/GraphicsEnvironment( 5716): ANGLE Developer option for 'com.google.android.webview' set to: 'default'
+12-29 23:55:50.925 V/GraphicsEnvironment( 5716): ANGLE GameManagerService for com.google.android.webview: false
+12-29 23:55:50.926 I/cr_WebViewApkApp( 5716): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview
+12-29 23:55:52.413 D/PrefCtrlListHelper( 1237): Could not find Context-only controller for pref: com.android.settings.deviceinfo.legal.WebViewLicensePreferenceController
+12-29 23:55:52.735 D/PrefCtrlListHelper( 1237): Could not find Context-only controller for pref: com.android.settings.deviceinfo.legal.WebViewLicensePreferenceController
+12-29 23:55:52.783 I/AndroidRuntime( 5671): VM exiting with result code 0, cleanup skipped.
+12-29 23:55:53.974 I/.roadsquad.game( 4579): Background concurrent copying GC freed 36149(1933KB) AllocSpace objects, 6(184KB) LOS objects, 49% free, 2451KB/4902KB, paused 33us,11us total 225.239ms
+12-29 23:55:54.676 I/AndroidRuntime( 5865): VM exiting with result code 0, cleanup skipped.
+12-29 23:55:56.593 I/AndroidRuntime( 5899): VM exiting with result code 0, cleanup skipped.
+12-29 23:55:58.131 I/AndroidRuntime( 5932): VM exiting with result code 0, cleanup skipped.
+12-29 23:55:59.380 I/AndroidRuntime( 5960): VM exiting with result code 0, cleanup skipped.
+12-29 23:56:00.404 I/AndroidRuntime( 5991): VM exiting with result code 0, cleanup skipped.
+12-29 23:56:00.961 I/AndroidRuntime( 6010): VM exiting with result code 0, cleanup skipped.
+12-29 23:56:01.419 I/AndroidRuntime( 6032): VM exiting with result code 0, cleanup skipped.
+12-29 23:56:01.923 I/AndroidRuntime( 6054): VM exiting with result code 0, cleanup skipped.
+12-29 23:56:02.060 I/AndroidRuntime( 6079): VM exiting with result code 0, cleanup skipped.
+12-29 23:56:02.209 I/AndroidRuntime( 6101): VM exiting with result code 0, cleanup skipped.
+12-29 23:56:02.352 I/AndroidRuntime( 6120): VM exiting with result code 0, cleanup skipped.
+12-29 23:56:02.536 I/AndroidRuntime( 6141): VM exiting with result code 0, cleanup skipped.
+12-29 23:56:02.675 I/AndroidRuntime( 6160): VM exiting with result code 0, cleanup skipped.
+12-29 23:56:02.932 I/AndroidRuntime( 6187): VM exiting with result code 0, cleanup skipped.
+12-29 23:56:03.079 I/AndroidRuntime( 6206): VM exiting with result code 0, cleanup skipped.
+12-29 23:56:03.231 I/AndroidRuntime( 6225): VM exiting with result code 0, cleanup skipped.
+12-29 23:56:03.371 I/AndroidRuntime( 6244): VM exiting with result code 0, cleanup skipped.
+12-29 23:56:03.555 I/AndroidRuntime( 6263): VM exiting with result code 0, cleanup skipped.
+12-29 23:56:03.691 I/AndroidRuntime( 6282): VM exiting with result code 0, cleanup skipped.
+12-29 23:56:03.867 I/AndroidRuntime( 6301): VM exiting with result code 0, cleanup skipped.
+12-29 23:56:06.683 I/AndroidRuntime( 6345): VM exiting with result code 0, cleanup skipped.
+12-29 23:56:09.592 I/AndroidRuntime( 6377): VM exiting with result code 0, cleanup skipped.
+12-29 23:56:09.976 I/AndroidRuntime( 6398): VM exiting with result code 0, cleanup skipped.
+12-29 23:56:10.128 I/AndroidRuntime( 6417): VM exiting with result code 0, cleanup skipped.
+12-29 23:56:10.231 I/AndroidRuntime( 6436): VM exiting with result code 0, cleanup skipped.
