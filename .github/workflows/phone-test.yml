@@ -1,0 +1,34 @@
+# installs the app on virtual Android phones, plays with it, and leaves pictures and notes in the phone-results branches
+name: Phone test
+on:
+  push:
+    branches: [phone-test]
+permissions:
+  contents: write
+jobs:
+  phone:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [30, 33, 35, 36]
+    steps:
+      - uses: actions/checkout@v6
+      - name: Let the virtual phone use the processor directly
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Test
+        run: bash test/run.sh ${{ matrix.api }} || true
+        timeout-minutes: 32
+        continue-on-error: true
+      - name: Keep the results
+        if: always()
+        run: |
+          mkdir -p out && cd out
+          for f in *.png; do [ -f "$f" ] && convert "$f" -resize 540x -quality 84 "${f%.png}.jpg" && rm "$f"; done
+          git init -q . && git config user.name "Phone test" && git config user.email "noreply@github.com"
+          git add -A && git commit -qm "Phone test, Android API ${{ matrix.api }}, run ${{ github.run_number }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/phone-results-${{ matrix.api }}
