@@ -1,14 +1,37 @@
-# what makes version 4 slower in a run? four variants take turns, each with a photo of the screen
+# what survives when the app is closed soon after saving? small and big things, two kinds of storage, several ways of closing
 import sys
 src=open('test/phone.py').read();src=src[:src.index("try:main()")];exec(src)
-WRAP="(()=>{if(self.__w)return;self.__w=1;self.__js=0;self.__n=0;const q=requestAnimationFrame;self.requestAnimationFrame=f=>q(t=>{const a=performance.now();f(t);__js+=performance.now()-a;__n++})})()"
-FPS="new Promise(r=>{__js=0;__n=0;const t=performance.now();setTimeout(()=>{const d=performance.now()-t;r([+(__n/d*1000).toFixed(2),Math.round(__js/Math.max(1,__n))].join(' /s, js ms '))},%d)})"
-LOOK="(()=>{const g=document.getElementById('gl').getContext('webgl2'),q=new Uint8Array(4);game.render();const t=performance.now();g.readPixels(200,600,1,1,g.RGBA,g.UNSIGNED_BYTE,q);return[...q].join('/')+' in '+Math.round(performance.now()-t)+' ms'})()"
-sh('settings put secure immersive_mode_confirmations confirmed');small();online(False)
-def go(name,apk,look=False):
-    adb('uninstall',PKG);adb('install',apk);launch();time.sleep(4);p=Page();p.until(READY,60);p.js(WRAP);p.js("(()=>{if(!document.getElementById('duel').hidden)document.getElementById('dn').click();const P=game.P;P.lv=12;P.up=[60,60,40];P.look=null;P.plain='';P.seen={...P.seen,app:1,slime:1,bomber:1,shield:1,bat:1,spitter:1,healer:1};game.menu('menu')})()");time.sleep(4)
-    a=p.js(FPS%6000);x=p.js(LOOK) if look else '';p.js("game.start();game.S.picks=99");time.sleep(1);b=p.js(FPS%10000);shot(name.replace(' ','-'));import glob;from PIL import Image
-    f=sorted(glob.glob(f'{OUT}/*{name.replace(" ","-")}.png'))[-1];i=Image.open(f).convert('RGB');w,h=i.size;d=[i.getpixel((int(w*x_),int(h*y))) for x_,y in((.5,.42),(.3,.5),(.7,.5),(.15,.35),(.85,.4))]
-    say(f'{name:22s} title {a:22s} run {b:22s} black {sum(sum(q)<9 for q in d)} of 5  repaired {p.js("game.clarity.sick")} plain {p.js("game.clarity.plain")} step {p.js("game.clarity.level")} t {p.js("game.S.t.toFixed(1)")} {x}');p.w.close()
-for k in range(3):
-    go('version 3','test/new.apk');go('version 3 one look','test/new.apk',True);go('version 4','test/final.apk');go('version 4 no look','test/nolook.apk')
+sh('settings put secure immersive_mode_confirmations confirmed');sh('wm size 540x1170');sh('wm density 220');time.sleep(3);online(False);adb('uninstall',PKG);say(adb('install','test/final.apk'))
+DB="""(()=>{self.db=(m,k,v)=>new Promise((ok,no)=>{const r=indexedDB.open('t',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onerror=()=>no(r.error);r.onsuccess=()=>{const x=r.result.transaction('s',m=='put'?'readwrite':'readonly',{durability:'strict'}),q=m=='put'?x.objectStore('s').put(v,k):x.objectStore('s').get(k);x.oncomplete=()=>{r.result.close();ok(m=='put'?'saved':q.result)};x.onerror=()=>no(x.error)}})})()"""
+def up():
+    launch();time.sleep(3);p=Page();p.until(READY,60);p.js(DB);p.js("(()=>{if(!document.getElementById('duel').hidden)document.getElementById('dn').click();self.__stop=1})()");return p
+def ask(p,k):
+    a=p.js(f"(localStorage.getItem('{k}')||'').length")
+    try:b=p.js(f"db('get','{k}').then(v=>(v||'').length)")
+    except Exception as e:b=str(e)[-120:]
+    return f'localStorage {a}, IndexedDB {b}'
+p=up()
+def case(n,js,close):
+    global p
+    try:say('   ',p.js(js))
+    except Exception as e:say('   ',str(e)[-200:])
+    close();time.sleep(3)
+    try:p.w.close()
+    except Exception:pass
+    p=up();return n
+kill=lambda:sh('am','force-stop',PKG)
+def after(s):
+    def f():time.sleep(s);kill()
+    return f
+def home():sh('input keyevent 3');time.sleep(1.5);kill()
+def recents():sh('input keyevent 187');time.sleep(2.5);sh('input swipe 270 600 270 60 180');time.sleep(2);say('    still running:',sh('pidof',PKG) or 'no')
+S="localStorage.setItem('%s','x'.repeat(%d));"
+say('waiting so the first saves are done');time.sleep(5)
+for name,close in(('killed at once',after(0)),('killed after 7 s',after(7)),('home screen 1.5 s, then killed',home),('swiped away from the recent apps',recents)):
+    k='k'+str(abs(hash(name))%9999);case(name,"(()=>{"+S%(k,50)+f"return db('put','{k}','y'.repeat(50))"+"})()",close);say(name,'->',ask(p,k))
+# a big page first, then the player's progress
+case('big',"(()=>{"+S%('big',256000)+"return db('put','big','\\u2026'+'y'.repeat(255999))})()",after(7));say('big page, killed after 7 s ->',ask(p,'big'))
+say(p.js("(()=>{"+S%('big2',256000)+"return db('put','big2','\\u2026'+'y'.repeat(255999))})()"));time.sleep(7);case('small after big',"(()=>{"+S%('after',50)+"return db('put','after','y'.repeat(50))})()",after(8));say('progress saved 7 s after a big page, killed 8 s later ->',ask(p,'after'),'| the big page',ask(p,'big2'))
+for k in range(3):p.js("(()=>{"+S%(f'r{k}',50)+"return db('put','r%d','y'.repeat(50))})()"%k);time.sleep(8)
+kill();time.sleep(2);p=up();say('three saves, 8 s apart ->',' | '.join(ask(p,f'r{k}') for k in range(3)))
+say(p.js("navigator.storage&&navigator.storage.estimate?navigator.storage.estimate().then(e=>JSON.stringify(e)):'no estimate'"));say(p.errs[:5])
