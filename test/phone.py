@@ -67,8 +67,12 @@ def online(on):
 def small():sh('wm','size','540x1170');sh('wm','density','220');time.sleep(3) # a quarter of the dots, so the game runs faster here
 def main():
     say('Android',sh('getprop','ro.build.version.release'),sh('wm','size'),sh('wm','density'));sh('settings','put','system','font_scale','1.3')
-    try:want=json.load(urllib.request.urlopen('https://raw.githubusercontent.com/XM7md0GoX/road-squad/main/version.json?t='+str(time.time()),timeout=20))
-    except Exception as e:want={'v':3};say('version.json',e)
+    want={'v':0};least=int(open('test/expect.txt').read())
+    for k in range(45): # GitHub hands out the old file for up to five minutes after a push
+        try:want=json.load(urllib.request.urlopen('https://raw.githubusercontent.com/XM7md0GoX/road-squad/main/version.json?t='+str(time.time()),timeout=20))
+        except Exception as e:say('version.json',e)
+        if want['v']>=least:break
+        time.sleep(10)
     say('newest published version',want.get('v'),want.get('note'))
     # 1. the app he has now
     ok('the old app installs','Success' in adb('install','-r','test/old.apk'));say(launch());time.sleep(5);p=Page();old=p.js("!Object.hasOwn");say(p.js("navigator.userAgent"));
@@ -93,16 +97,16 @@ def main():
     p.js("(()=>{document.getElementById('sheet').hidden=true;game.P.up=[60,60,40];game.menu('menu')})()");time.sleep(1);ok('a tap starts the level',p.tap('#go',"game.mode=='play'"));time.sleep(1);p.js("game.S.picks=99");x=p.js("game.S.x");sh('input swipe 270 850 480 850 900');time.sleep(1.5);y=p.js("game.S.x");ok('a drag moves the squad',abs((y or 0)-(x or 0))>.3,(x,y));ok('the speed button works',p.tap('#spd',"game.speed()==2"))
     f=p.js("new Promise(r=>{let n=0,t=performance.now();const q=()=>{n++;performance.now()-t<4000?requestAnimationFrame(q):r(n/4)};q()})");say('pictures a second here, drawn without a graphics chip:',f,'picture step',p.js("game.clarity.level"));road(p,'run')
     PAUSED="!document.getElementById('menu').hidden&&game.mode=='play'"
-    say('soldiers',p.js("game.S.n+' '+game.mode"));sh('input keyevent 4');ok('Back pauses',p.until(PAUSED,12));time.sleep(1);shot('paused');sh('input keyevent 4');ok('Back goes on',p.until("document.getElementById('menu').hidden",12))
+    ok('shots hit and enemies fall',p.until('game.S.kills>2',60),p.js("'soldiers '+game.S.n+', beaten '+game.S.kills+', '+game.mode"));sh('input keyevent 4');ok('Back pauses',p.until(PAUSED,12));time.sleep(1);shot('paused');sh('input keyevent 4');ok('Back goes on',p.until("document.getElementById('menu').hidden",12))
     sh('input keyevent 3');time.sleep(3);say('home:',front());say(launch());ok('the run is still there after a visit to the home screen',p.until("game.mode=='play'",15),p.js("game.mode"));time.sleep(2);sh('input keyevent 4');time.sleep(3);road(p,'back-from-home')
     # 5. the page's engine is shut down by the phone
-    p.js("game.save()");time.sleep(8)
+    say('run so far:',p.js("game.S.t.toFixed(1)+' s, '+game.mode"));p.js("game.pause(true);game.save()");time.sleep(8)
     for k in range(4):
         x=adb('root',t=40);say(x);time.sleep(4);adb('wait-for-device',t=60);time.sleep(2)
         if sh('id -u')=='0':break
     q=sh("ps -A -o PID,NAME | grep -i sandboxed");say('engines:',q.replace('\n',' | '));k=[l.split()[0] for l in q.splitlines() if 'webview' in l.lower()];before=sh('pidof',PKG)
     if k:
-        x=sh('kill -9',*k);say('kill',x or 'done');time.sleep(8);say('app process before and after:',before,sh('pidof',PKG),'front:',front());p=Page();ok('starts again after its engine was shut down',p.until(READY,60));ok('and offers the run back',p.until("!!game.card",10),p.js("document.getElementById('dt').textContent"));shot('engine-restarted')
+        x=sh('kill -9',*k);say('kill',x or 'done');time.sleep(8);say('app process before and after:',before,sh('pidof',PKG),'front:',front());p=Page();ok('starts again after its engine was shut down',p.until(READY,60));ok('and offers the run back',p.until("!!game.card",10),p.js("document.getElementById('dt').textContent+' / '+JSON.stringify(game.P.open&&game.P.open.c)"));shot('engine-restarted')
     # 6. leaving, sharing, a link in the browser
     HOME="(()=>{if(!document.getElementById('duel').hidden)document.getElementById('dn').click();if(!document.getElementById('loot').hidden)document.getElementById('lok').click();document.getElementById('sheet').hidden=true;if(!document.getElementById('pick').hidden)document.getElementById('pick').hidden=true;if(game.mode!='menu')game.menu('menu')})()"
     p.js(HOME);time.sleep(2);p.js("game.P.name='Omar';game.sheet('rank',true)");time.sleep(1);p.js("self.__b=0;addEventListener('click',e=>{if(e.target.closest('#send'))__b++},true)");p.tap('#send','__b>0');time.sleep(5);f=front();shot('share');ok('the share sheet opens','roadsquad' not in f and f!='',f);sh('input keyevent 4');time.sleep(2)
@@ -111,7 +115,7 @@ def main():
     p=Page();p.js(HOME);time.sleep(2);sh('input keyevent 4');time.sleep(4);f=front();ok('Back on the title screen leaves the app',PKG not in f and f!='',f);launch();time.sleep(2);p=Page();ok('and it is still running when opened again',p.until("game.mode=='menu'",10))
     say('page errors so far:',p.errs[:10])
     # 7. no internet
-    v=p.js("ROADV");stop();online(False);say(launch());time.sleep(3);p=Page();ok('starts without internet',p.until(READY,60) and p.js("ROADV")==v,p.js("ROADV"));p.js("(()=>{if(!document.getElementById('duel').hidden)document.getElementById('dn').click();game.sheet('set',true);self.__b=0;addEventListener('click',e=>{if(e.target.id=='upd')__b++},true)})()");time.sleep(1);p.tap('#upd','__b>0');ok('says so when asked',p.until("/Check your internet/.test(document.getElementById('updn').textContent)",40),p.js("document.getElementById('updn').textContent"));ok('the lettering is there without internet',p.js("document.fonts.check('20px \"Lilita One\"')&&[...document.fonts].some(f=>f.status=='loaded')"));shot('offline');online(True)
+    v=p.js("ROADV");stop();online(False);say(launch());time.sleep(3);p=Page();ok('starts without internet, same version',p.until(READY,60) and p.js("ROADV")==v,p.js("ROADV+' '+localStorage.getItem('roadsquad-app').slice(0,260)"));p.js("(()=>{if(!document.getElementById('duel').hidden)document.getElementById('dn').click();game.sheet('set',true);self.__b=0;addEventListener('click',e=>{if(e.target.id=='upd')__b++},true)})()");time.sleep(1);p.tap('#upd','__b>0');ok('says so when asked',p.until("/Check your internet/.test(document.getElementById('updn').textContent)",40),p.js("document.getElementById('updn').textContent"));ok('the lettering is there without internet',p.js("document.fonts.check('20px \"Lilita One\"')&&[...document.fonts].some(f=>f.status=='loaded')"));shot('offline');online(True)
     # 8. the finished app over all that, at full size again
     sh('wm size reset');sh('wm density reset');time.sleep(3);stop();ok('the finished app installs over it','Success' in adb('install','-r','test/final.apk'));launch();time.sleep(4);p=Page();ok('it starts',p.until(READY,60));say('version',p.js("ROADV"),p.js("location.href"),p.js("localStorage.getItem('roadsquad-app').slice(0,200)"));ok('nothing old left behind',p.js("Object.keys(localStorage).filter(k=>k.startsWith('roadsquad-page')).length")==0);ok('progress survived everything',p.js("game.P.lv==12&&game.P.coins>=4321&&game.P.name=='Omar'"),p.js("JSON.stringify([game.P.lv,game.P.coins,game.P.name])"));p.js("(()=>{if(!document.getElementById('duel').hidden)document.getElementById('dn').click()})()");time.sleep(3);road(p,'finished-app');p.js("game.start()");time.sleep(5);road(p,'finished-app-run')
     # 9. a new phone
