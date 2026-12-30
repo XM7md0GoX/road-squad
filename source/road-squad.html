@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Road squad</title>
-<meta name="claude:search" content="A 3D lane shooter game played by dragging left and right. One soldier runs down a road firing nonstop: shoot number gates to grow into an army, break crates for better weapons, and pick powers such as chain lightning, drones or a tank. Eight bosses, ten unlockable heroes, a shop with free crates, bundles and legendary gear, daily, weekly and nonstop quests, an endless road, a boss rush, and a friends leaderboard built from challenge links. Bright cartoon look. Also known as a crowd runner, army runner or gate shooter, like the games in mobile ads.">
+<meta name="claude:search" content="A 3D lane shooter game played by dragging left and right. One soldier runs down a road firing nonstop: shoot number gates to grow into an army, break crates for better weapons, and pick powers such as chain lightning, drones or a tank. Nine pairs of powers combine into something new. Eight bosses, ten unlockable heroes, a road map with stars and chests, a shop with free crates, bundles and legendary gear, daily, weekly and nonstop quests, a special road every day, an endless road, a boss rush, and a friends leaderboard built from challenge links. Bright cartoon look. Also known as a crowd runner, army runner or gate shooter, like the games in mobile ads.">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
 <style>
@@ -80,9 +80,9 @@ h1{font-size:calc(clamp(44px,13vw,52px)*var(--t,1));line-height:1.05;margin:0;fo
 @media(max-height:520px) and (min-aspect-ratio:1/1){#menu{flex-direction:row;align-items:center;gap:22px;padding:calc(62px/var(--k,1)) max(20px,4vw) 10px}#head{flex:1}#dock{flex:1.25;gap:8px}#tools button{min-height:54px}#go,#end{min-height:52px}#perks{top:70px;max-height:calc(100% - 140px)}#pick{padding-top:14px;gap:8px}#pick h2{font-size:calc(26px*var(--t,1))}#cards{max-width:760px;grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <div id="menu">
-  <div id="head"><div id="stars" hidden></div><h1 id="ttl">Road squad</h1><p id="sub">Drag to move. Your squad never stops firing. Shoot gates for soldiers, crates for weapons, and pick new powers on the way.</p><div id="path" aria-hidden="true"></div><div id="res"></div></div>
-  <div id="dock"><div id="shop"></div>
-  <div id="tools"><button id="bh"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="5.500"/><path d="M2 23c0-13 20-13 20 0z"/></svg>Heroes</button><button id="bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 2h4c1 4 7 4 8 0h4l2 8-3 1.500V22H5V11.500L2 10zM8 14h8v2.500H8z"/></svg>Gear</button><button id="bs"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h18l2.500 8c0 2-1.300 3.300-2.500 3.500V23H3V12.500C1.800 12.300.5 11 .5 9zM6 14v6h6v-6zM15 14v9h3.500v-9z"/></svg>Shop<i id="bsn" hidden></i></button><button id="bm"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M8 1h8v3h4v19H4V4h4zM6.500 13l4.500 5 7-8.500-2.300-1.900-4.900 6-2.200-2.500z"/></svg>Quests<i id="bmn" hidden></i></button><button id="bl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6 1h12v3h5c0 5.500-2 8-5.500 8.800-.9 1.900-2.200 3-4 3.500V19H18v4H6v-4h4.500v-2.700c-1.800-.5-3.100-1.600-4-3.500C3 12 1 9.500 1 4h5zM6 6.500H3.700c.3 1.900 1 3 2.300 3.600zM18 6.500v3.600c1.300-.6 2-1.700 2.300-3.600z"/></svg>Ranks</button></div>
+  <div id="head"><div id="stars" hidden></div><h1 id="ttl">Road squad</h1><p id="sub">Drag to move. Your squad never stops firing. Shoot gates for soldiers, crates for weapons, and pick new powers on the way.</p><button id="path" aria-label="Road map"></button><div id="res"></div></div>
+  <div id="dock"><button id="goal" hidden></button><div id="shop"></div>
+  <div id="tools"><button id="bh"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="5.500"/><path d="M2 23c0-13 20-13 20 0z"/></svg>Heroes<i class="dot" id="bhn" hidden></i></button><button id="bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 2h4c1 4 7 4 8 0h4l2 8-3 1.500V22H5V11.500L2 10zM8 14h8v2.500H8z"/></svg>Gear<i class="dot" id="bgn" hidden></i></button><button id="bs"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h18l2.500 8c0 2-1.300 3.300-2.500 3.500V23H3V12.500C1.800 12.300.5 11 .5 9zM6 14v6h6v-6zM15 14v9h3.500v-9z"/></svg>Shop<i id="bsn" hidden></i></button><button id="bm"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M8 1h8v3h4v19H4V4h4zM6.500 13l4.500 5 7-8.500-2.300-1.900-4.900 6-2.200-2.500z"/></svg>Quests<i id="bmn" hidden></i></button><button id="bl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6 1h12v3h5c0 5.500-2 8-5.500 8.800-.9 1.900-2.200 3-4 3.500V19H18v4H6v-4h4.500v-2.700c-1.800-.5-3.100-1.600-4-3.500C3 12 1 9.500 1 4h5zM6 6.500H3.700c.3 1.900 1 3 2.300 3.600zM18 6.500v3.600c1.300-.6 2-1.700 2.300-3.600z"/></svg>Ranks</button></div>
   <button id="share" hidden>Challenge friends</button>
   <div id="play"><button id="end">Endless<small></small></button><button id="rush">Boss rush<small></small></button><button id="go">Start level 1</button></div>
   <div id="rest"><button id="opt" hidden>Settings</button><button id="quit" hidden>Quit to main menu</button></div></div>
@@ -184,7 +184,7 @@ button{transition:transform .07s,filter .07s}button:active{filter:brightness(.94
 #cards b{font-weight:400;font-size:calc(21px*var(--t,1));align-self:end}
 #cards small{font-size:calc(15px*var(--t,1));color:#4a6480;align-self:start}
 </style>
-<div id="pick" hidden><h2>Pick a power</h2><div id="cards"></div></div>
+<div id="pick" hidden><h2>Pick a power</h2><div id="cards"></div><button id="shuf">Shuffle</button></div>
 <style>
 #duel{position:fixed;inset:0;display:grid;place-items:center;padding:20px;background:#10273fb0;overflow-y:auto}
 #duel>div{width:100%;max-width:390px;background:#fff;color:var(--ink);border-radius:24px;padding:22px 18px 18px;text-align:center;box-shadow:0 8px 0 #9db6cb}
@@ -236,6 +236,32 @@ button{transition:transform .07s,filter .07s}button:active{filter:brightness(.94
 @media(max-height:760px) and (min-height:661px){#dock{gap:8px}#play{gap:7px 10px}#end,#rush{min-height:46px;margin-bottom:5px}}
 @media(max-height:520px) and (min-aspect-ratio:1/1){#go{font-size:calc(19px*var(--t,1));min-height:44px!important}#end,#rush{font-size:calc(17px*var(--t,1));min-height:44px}#dock{gap:7px}#play{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1.5fr);gap:8px}#play #go{grid-column:3;grid-row:1}#play.one #go{grid-column:1/4}#play small{display:none!important}#lb{height:150px}#lb svg{width:100px;height:96px}}
 </style>
+<style>
+/* next goal, road map, combos and sorted lists */
+#goal{display:grid;grid-template-columns:38px minmax(0,1fr);gap:0 11px;align-items:center;background:#fff;color:var(--ink);border-radius:16px;padding:7px 12px 8px 8px;text-align:start;box-shadow:0 5px 0 #9db6cb;width:100%}#goal:active{transform:translateY(4px);box-shadow:none}
+#goal span{width:38px;height:38px;border-radius:11px;display:grid;place-items:center}#goal span svg{width:26px;height:26px}#goal b{font-weight:400;display:block;font-size:calc(16px*var(--t,1));line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#goal .pb{margin:5px 0 0;height:11px}#goal small{display:block;font-size:calc(14px*var(--t,1));color:#40597a;line-height:1.15;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pb i{transition:width .9s cubic-bezier(.2,.7,.3,1)}#goal.ready .pb i{background:#1f9d4d}
+#go small{display:block;font-size:calc(14px*var(--t,1));line-height:1.15;margin-top:4px;color:#5d4300}
+button#path{background:none;padding:0;color:#fff;font-size:inherit}#path b{font-weight:400;position:relative;display:flex;align-items:center;gap:5px;background:#fff;color:var(--ink);border-radius:13px;height:38px;padding:0 11px 0 8px;margin-left:12px;font-size:calc(17px*var(--t,1));box-shadow:0 4px 0 #9db6cb;white-space:nowrap}#path b svg{width:21px;height:21px;fill:#f0a500}#path:active b{transform:translateY(3px);box-shadow:none}
+#path em,.dot{position:absolute;right:-7px;top:-9px;min-width:24px;height:24px;border-radius:12px;background:var(--red);color:#fff;font-style:normal;font-size:calc(15px*var(--t,1));line-height:24px;padding:0 5px;text-align:center}.dot{min-width:18px;width:18px;height:18px;padding:0;right:-1px;top:-5px;background:#2ec463;border:3px solid var(--ink)}
+#cards .duo{background:#fff6d6;outline:4px solid var(--gold)}#cards em{font-style:normal;color:#a34700;display:block}
+#shuf{background:var(--ink);border-radius:14px;min-height:48px;padding:8px 20px;font-size:calc(18px*var(--t,1));box-shadow:0 5px 0 #06182a}#shuf:active{transform:translateY(4px);box-shadow:none}
+.tabs.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#sheet h3:has(small){display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 12px}#sheet h3 small{font-size:calc(17px*var(--t,1));opacity:.9}
+.lvs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}#sheet .lvs button{background:#fff;color:var(--ink);border-radius:14px;min-height:64px;padding:5px 2px 6px;font-size:calc(21px*var(--t,1));line-height:1.1}#sheet .lvs button.now{background:var(--gold);outline:4px solid #fff}#sheet .lvs button:disabled{background:#0f3151;color:#8fb0cd}
+.lvs i,.st3{display:flex;justify-content:center;gap:1px;margin-top:3px}.lvs i svg{width:16px;height:16px;fill:#c3cfda}.lvs i .on{fill:#f0a500}.st3{gap:6px}.st3 svg{width:46px!important;height:46px!important;fill:#c3cfda}.st3 .on{fill:#f0a500}
+.two{display:flex;gap:6px}.two span{width:46px;height:46px;border-radius:12px;display:grid;place-items:center}.two svg{width:30px;height:30px}.mis.duo2{grid-template-columns:98px minmax(0,1fr)}.mis.no{background:#b4c6d6}.mis.no small{color:var(--ink)}.mis.foe{grid-template-columns:34px minmax(0,1fr);padding:10px 12px;margin-bottom:8px}.mis.foe>span{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 -5px 0 #0002}
+.git{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:#fff;color:var(--ink);border-radius:18px;padding:5px 10px 5px 5px;margin-bottom:10px;border:4px solid #fff}.git.t1{border-color:#8a45d6}.git.t2{border-color:#f0a500}.git.sel{outline:5px solid var(--gold);outline-offset:0}
+#sheet .git .wear{background:none;display:grid;grid-template-columns:48px minmax(0,1fr);gap:11px;align-items:center;text-align:start;padding:5px;color:var(--ink);line-height:1.25}.git .wear span{width:48px;height:48px;border-radius:12px;display:grid;place-items:center}.git .wear svg{width:32px;height:32px}.git b{font-weight:400;font-size:calc(18px*var(--t,1));display:block}.git small{font-size:calc(15px*var(--t,1));color:#40597a;display:block;line-height:1.25}.git .max{text-align:center;min-width:64px}
+#sheet .pay{display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 11px;white-space:nowrap}#sheet .pay::before,.hero .pay::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:inset 0 0 0 3px #b87a08,0 0 0 2px #10273f33;flex:none}
+.empty{border:3px dashed #ffffff66;border-radius:18px;padding:13px;margin-bottom:10px;text-align:center;font-size:calc(16px*var(--t,1))}
+.bag{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:9px}.bag div{background:#a9bccd;color:var(--ink);border-radius:14px;padding:9px 4px 7px;text-align:center;font-size:calc(15px*var(--t,1));line-height:1.15}.bag span{display:grid;place-items:center;width:42px;height:42px;border-radius:11px;background:#5d7a94;margin:0 auto 5px}.bag svg{width:28px;height:28px}
+.hero.slim{grid-template-columns:66px minmax(0,1fr);gap:4px 12px;padding:10px 12px 11px 10px}.hero.slim>svg{width:66px;height:75px;grid-row:auto}.hero.slim>div:last-child{grid-column:1/3;margin-top:5px;flex-wrap:nowrap}.hero.slim button{flex:1;white-space:nowrap}.hero.slim .pb{margin:7px 0 2px}
+@media(max-height:660px) and (max-aspect-ratio:1/1){#goal{display:none!important}}
+@media(max-height:600px){#path b{height:30px;margin-left:9px;font-size:calc(15px*var(--t,1))}}
+@media(max-height:520px) and (min-aspect-ratio:1/1){#goal{padding:4px 10px 5px 5px}#goal span{width:30px;height:30px}#pick{gap:9px}#pick #cards{max-width:820px;grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}#shuf{min-height:40px;padding:5px 16px}#go small{display:none!important}}
+@media(max-width:350px){#sheet h2{font-size:calc(27px*var(--t,1))}.lvs{gap:6px}.tabs.four{gap:4px}#sheet .tabs.four button{font-size:calc(15px*var(--t,1));padding:6px 1px}#path b{margin-left:8px;padding:0 8px 0 6px}}
+</style>
 <div id="loot" role="dialog" aria-labelledby="lt" hidden><div><h2 id="lt"></h2><div id="lb"></div><div id="lr"></div><button id="lok">Collect</button></div></div>
 <div id="duel" role="dialog" aria-labelledby="dt" hidden><div><div id="db"></div><h2 id="dt"></h2><p id="dp"></p><button id="dy">Take the challenge</button><button id="dn">Later</button></div></div>
 
@@ -247,12 +273,12 @@ const HALF=4.6,LANE=2.25,FAR=-64,SHOW=60;
 /* ---------- saved progress ---------- */
 // lv..best are the original save; everything after was added later, so an old save simply picks up these defaults
 let P={lv:1,coins:0,up:[0,0,0],mute:false,seen:{},hero:'rook',heroes:{rook:1},items:{},gear:[],best:0,
- id:0,name:'',runs:[],board:[],gone:[],duel:'',day:null,streak:{n:0,d:''},tunes:false,gift:0,buzz:true,week:null,q:{},free:{s:0,b:''},box:{big:0,epic:0},deals:null,suit:'blue',suits:['blue'],spd:1,rush:0,rd:{d:'',n:0},ver:0,fast:false,st:{k:0,b:0,r:0}};
+ id:0,name:'',runs:[],board:[],gone:[],duel:'',day:null,streak:{n:0,d:''},tunes:false,gift:0,buzz:true,week:null,q:{},free:{s:0,b:''},box:{big:0,epic:0},deals:null,suit:'blue',suits:['blue'],spd:1,rush:0,rd:{d:'',n:0},ver:0,fast:false,st:{k:0,b:0,r:0},sr:'',sc:0,fu:{},fail:[0,0],dr:''};
 const BLANK=JSON.parse(JSON.stringify(P));
-const load=d=>{if(d&&d.lv)P={...P,...d};if(!P.id)P.id=1+R()*16777213|0;if(!P.runs.length&&P.best)P.runs=[{m:P.best}]};
+const load=d=>{if(d&&d.lv)P={...P,...d};if(!P.id)P.id=1+R()*16777213|0;if(!P.runs.length&&P.best)P.runs=[{m:P.best}];P.sr=String(P.sr||'').padEnd(P.lv-1,'1')}; // levels beaten before stars were kept count as one star
 try{load(JSON.parse(localStorage.getItem('roadsquad')))}catch(e){load()}
 // what an unfinished run is worth so far, so closing or reloading the page mid-run still pays it out
-const KEEP=['endless','lv','tw','stage','stT','t','len','n','gun','rate','dmg','pk','earned','scroll','picks','next','k','gobs','loot','ab','abMax','back','kills','top','passed','done','br','off','ord'];
+const KEEP=['endless','lv','tw','stage','stT','t','len','n','gun','rate','dmg','pk','earned','scroll','picks','next','k','gobs','loot','ab','abMax','back','kills','top','passed','done','br','off','ord','day','sec','sh'];
 let waiting=null; // an interrupted run the player hasn't decided about yet
 const openRun=()=>mode=='play'&&S&&!S.paid?{r:S.over||S.t<5?null:{hero:P.hero,...Object.fromEntries(KEEP.map(k=>[k,S[k]])),picks:S.picks-(picking?1:0)},c:S.over?S.earned:Math.round((S.earned+(S.endless&&!S.br?S.scroll/25|0:0))*(1+.15*it('coin')+.25*pk('greed'))),m:S.endless&&!S.br?S.scroll|0:0}:waiting;
 let dry=false; // true during the practice fight on the title screen: it must not save, sound or show anything
@@ -299,13 +325,25 @@ const PERKS={
  laser:['Laser beam','#0b9a8d',ic('<path d="M10 1h4v9h-4zM11 11h2v12h-2z"/><path fill="none" stroke-width="2.200" d="M5 6v5M19 6v5M7 15v4M17 15v4"/>'),l=>`A laser burns everything straight ahead, every ${8-l} seconds`],
  wall:['Force wall','#4b63d6',ic('<path d="M2 5h20v4H2zM2 15h20v4H2z"/><path fill="none" stroke-width="2.200" d="M5 9v6M12 9v6M19 9v6"/>'),l=>`A wall of light holds enemies back for ${2+l} seconds, every 13 seconds`],
  nado:['Tornado','#5b7fa6',ic('<path d="M2 2h20v3.500H2zM5 7.500h15V11H5zM8 13h9v3.500H8zM10 18.500h4.500L12 23z"/>'),l=>`A whirlwind carries enemies away every ${12-l*2} seconds`]};
+const FUSE={ // name, the two powers, what they do together
+ storm:['Firestorm','nado','burn','The tornado sets everything it touches on fire'],
+ ice:['Ice mines','mine','frost','Mines freeze everything around them'],
+ thunder:['Thunder tank','tank','chain','Every tank shell hits three more enemies with lightning'],
+ beam:['Beam drones','drone','laser','Drones fire strong beams that go through enemies'],
+ spike:['Spiked shield','bubble','blade','When the shield breaks, it blasts everything close'],
+ trick:['Trick shots','bounce','crit','Shots that jump always hit for triple damage'],
+ camp:['Base camp','medic','join','Twice as many soldiers rejoin or switch sides'],
+ gold:['Gold bombs','strike','greed','Every bomb from the plane drops coins'],
+ post:['Checkpoint','recruit','wall','The force wall stands twice as long, and number gates grow faster']};
+const MATE={};for(const f in FUSE){const[,a,b]=FUSE[f];MATE[a]=[f,b];MATE[b]=[f,a]}
+const fu=f=>S.pk[FUSE[f][1]]>0&&S.pk[FUSE[f][2]]>0,fused=()=>{let n=0;for(const f in FUSE)if(fu(f))n++;return n};
 const LORE={slime:['Slime','splits into three when shot'],bomber:['Bomber','shoot it in a crowd to blow them all up'],shield:['Shield carrier','break the shield, or hit it with explosions'],bat:['Bat','swerves across the whole road'],spitter:['Spitter','move off the red circles'],healer:['Healer','heals everyone around it, so shoot it first'],runner:['Runner','fast, heads straight for you'],brute:['Brute','slow and tough, crushes four soldiers'],frog:['Leaper','hops over your shots, so hit it when it lands'],flag:['Flag bearer','speeds up everyone around it, so shoot it first'],truck:['Carrier','breaks open and lets a whole squad out'],roller:['Roller','thunders straight down its lane, so step aside'],mole:['Mole','digs under the road and pops up close to you'],ghost:['Ghost','can only be hit while it is solid'],goblin:['Gold goblin','drops a pile of coins, so catch it before it runs']};
 const BOSSES=['Stomper','Slime king','Goo cannon','Iron ram','Night queen','Laser golem','Star saucer','Sand scorpion'],
  BOSSTIP=['Calls in helpers','Sheds slimes when hit','Move off the red circles','Leave the red lane before it charges','Shoot her eggs before they hatch','Get out of the glowing half','Stand in the gap between the lights','Red lanes get hit. Move to the clear one'],
  BOSSC=[[.58,.20,.62],[.36,.80,.30],[.15,.60,.55],[.74,.25,.22],[.46,.24,.72],[.45,.50,.60],[.66,.70,.84],[.82,.40,.18]];
 // special levels from level 4 on: name, what changes
-const TWISTS={swarm:['Swarm','Twice the enemies, half as tough'],treasure:['Treasure road','Gold goblins everywhere'],rush:['Rush hour','Everything moves faster'],heavy:['Heavy guard','Brutes lead the waves'],arsenal:['Arsenal','You start with a stronger weapon'],meteor:['Meteor shower','Fireballs hit the marked spots'],bombs:['Bomb squad','Bombers everywhere'],fog:['Thick fog','You can\'t see far ahead']};
-const twistOf=lv=>lv<4?'':lv>11?['meteor','','bombs','swarm','treasure','fog','rush','','heavy','arsenal','meteor','bombs'][(lv-12)%12]:['swarm','','treasure','rush','','heavy','arsenal',''][(lv-4)%8];
+const TWISTS={swarm:['Swarm','Twice the enemies, half as tough'],treasure:['Treasure road','Gold goblins everywhere'],rush:['Rush hour','Everything moves faster'],heavy:['Heavy guard','Brutes lead the waves'],arsenal:['Arsenal','You start with a stronger weapon'],meteor:['Meteor shower','Fireballs hit the marked spots'],bombs:['Bomb squad','Bombers everywhere'],fog:['Thick fog','You can\'t see far ahead'],gates:['Gate rush','Gates come twice as often'],surge:['Power surge','Four powers to pick instead of two'],haunt:['Ghost town','Ghosts everywhere']};
+const twistOf=lv=>lv<4?'':lv>11?['meteor','surge','bombs','swarm','treasure','fog','rush','gates','heavy','arsenal','haunt','surge'][(lv-12)%12]:['swarm','','treasure','rush','','heavy','arsenal',''][(lv-4)%8];
 // heroes lead the squad: price, colours, starting power, cooldown, ability
 const HEROES={
  rook:{n:'Captain Rook',cost:0,c:[1,.70,.10],h:[.80,.16,.18],cd:20,ab:'Rally',tx:l=>`Double fire rate for ${(4.5+l*.5).toFixed(1)} seconds`,ic:ic('<path d="M4 2h2.500v20H4zM8 3c5-2 7 3 13 0v10c-6 3-8-2-13 0z"/>')},
@@ -341,7 +379,12 @@ const ITEMS={
  gen:['Force field','#2b62d9',ic('<path d="M12 1l9 3.500V12c0 6-5 9-9 11-4-2-9-5-9-11V4.500z"/><path stroke="#2b62d9" stroke-width="3" d="M12 7v9M7.500 11.500h9"/>'),l=>`Blocks one hit completely, then recharges for ${30-l*3} seconds`,2,6500]};
 const IMAX=5,SLOTS=3,it=k=>P.gear.includes(k)?P.items[k]||0:0,hl=()=>P.heroes[P.hero]||1;
 const HIDS=Object.keys(HEROES),upCost=k=>Math.round((HEROES[k].cost||200)*.6*(P.heroes[k]||1)/10)*10;
-const cost=i=>Math.round(40*Math.pow(1.5,P.up[i])/10)*10;
+const cost=i=>Math.round(40*Math.pow(1.5,Math.min(P.up[i],8))*Math.pow(1.22,Math.max(0,P.up[i]-8))/10)*10;
+// strength: one number for everything a player has collected. It decides how tough the enemies feel, see lead(): each road suits a certain strength
+const tally=o=>Object.values(o).reduce((a,b)=>a+b,0),strength=()=>Math.round(100*(1+.15*P.up[1])*(1+.08*P.up[2])*(1+.03*P.up[0])*(1+.01*(tally(P.heroes)-1))*(1+.01*tally(P.items)));
+const suits=lv=>Math.round(WANT(lv)/5)*5,lead=lv=>{const q=strength()/WANT(lv);return cl(Math.pow(q,q<1?.15:.3),.88,1.35)}; // too weak for a road is only a little harder, strong is clearly easier
+const WANT=lv=>100+27*(lv-1);
+const rich=()=>1+.04*(P.lv-1); // coins in crates and quests grow with the level
 // sky top and horizon, fog, land, road, rail, light tint, music speed
 const THEMES=[
  {n:'Harbor bridge',sky:['#2f9fe8','#c4ecfa'],fog:[.77,.925,.98],land:[.10,.58,.80],road:[.52,.56,.62],rail:[.95,.96,.98],light:[[.60,.66,.79],[.41,.43,.54],[.66,.60,.47],0],pace:1,ground:0,prop:'sea'},
@@ -579,41 +622,53 @@ let S,mode='menu',paused=false,time=0,shake=0,side=1,theme=THEMES[0];
 const army=t=>2+56*Math.pow(t,1.35),power=t=>army(t)*(2.8+8*t);
 function look(n){side=n%2?1:-1;theme=THEMES[place(n)];buildSky();document.body.style.background=`linear-gradient(${theme.sky[0]},${theme.sky[1]} 18.5%)`}
 // br: boss rush, short legs with a boss at the end of each. off: endless roads start in a different place every time
-function reset(endless=false,br=false){
- const lv=endless?1:P.lv,tw=endless?'':twistOf(lv),off=endless&&(br||P.best)?R()*THEMES.length|0:0;if(!dry)look(lv+off);
- S={lv,endless,br:br?1:0,ord:br?[0,1,2,3,4,5,6,7].map(k=>[R(),k]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]):null,off,tw,stage:0,stT:0,loot:[],ab:4,rally:0,titan:0,storm:0,fire:null,hole:null,bolts:[],tur:[],base:3,t:br?45:0,len:endless?75:Math.min(50+lv*3,75),x:0,tx:0,n:1+P.up[0]+it('tags')*2+(br?24:0),gun:(br?2:lv>21?4:lv>10?3:(lv-1)/4|0)+(it('rifle')?1:0),rate:1,dmg:1,cd:0,
+function reset(endless=false,br=false,at=0,day=false){
+ const D=day&&dayRoad(),lv=endless?1:at||P.lv,tw=endless?'':D?D.tw:twistOf(lv),off=D?D.off:endless&&(br||P.best)?R()*THEMES.length|0:0;if(!dry)look(lv+off);
+ S={lv,endless,day:day?1:0,sec:0,sh:0,aid:0,ks:0,kt:-9,lead:lead(endless?10:lv),br:br?1:0,ord:br?[0,1,2,3,4,5,6,7].map(k=>[R(),k]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]):null,off,tw,stage:0,stT:0,loot:[],ab:4,rally:0,titan:0,storm:0,fire:null,hole:null,bolts:[],tur:[],base:3,t:br?45:0,len:endless?75:Math.min(50+lv*3,75),x:0,tx:0,n:1+P.up[0]+it('tags')*2+(br?24:0),gun:(br?2:lv>21?4:lv>10?3:(lv-1)/4|0)+(it('rifle')?1:0),rate:1,dmg:1,cd:0,
   men:[],foes:[],shots:[],items:[],mines:[],bits:[],fx:[],pops:[],fly:[],souls:[],pk:{},goo:[],arcs:[],rings:[],plane:null,bub:0,bubT:0,medT:3,airT:4,tankT:1,droneT:0,mineT:1,sawA:0,lzT:2,lz:0,wallT:4,wall:0,nadT:3,nado:null,sand:0,mirror:0,radT:9,draT:9,corT:5,genT:0,dps:3,picks:0,next:.2,wave:3,k:0,gobs:[],
   boss:null,dying:null,slowT:0,stop:0,earned:0,scroll:0,hurt:0,bump:0,warn:0,loud:0,over:0,kills:0,top:0,touched:false,cheer:0,critT:0,ban:null,marks:[],passed:[],done:[],paid:false};
  S.men.push({x:0,z:0,f:0,v:0,y:0,k:0,grow:0});
  const hp=HEROES[P.hero].pk;if(hp)S.pk[hp]=1;
  if(it('medal')&&R()<.2+.16*it('medal')){const k=pool()[0];S.pk[k]=pk(k)+1}
  {const l=it('crown');for(let n=l?1+(l>2)+(l>4)+(l%2<1&&R()<.5?1:0):0;n>0;n--){const k=pool()[0];if(k)S.pk[k]=pk(k)+1}}
+ if(D)for(const k of FUSE[D.f].slice(1,3))S.pk[k]=pk(k)+1;
+ // stuck on a level: from the third try on it starts with a free power, from the fourth with two
+ if(!endless&&!D&&!dry&&P.fail[0]==lv)for(;S.aid<Math.min(2,P.fail[1]-1);S.aid++){const k=pool()[0];if(k)S.pk[k]=pk(k)+1}
  if(tw=='arsenal')S.gun=Math.max(4,S.gun+1);
  goblins();
  // arches on the endless road: every friend's distance, and your own best
  if(endless&&!br)S.marks=[...P.board.filter(b=>b.m>=30).map(b=>({m:b.m,n:b.n})),...(P.best>=30?[{m:P.best,me:1}]:[])].sort((a,b)=>a.m-b.m);
  if(dry)return;
  toastT=0;sayQ=[];$('toast').hidden=true;chips();
- $('lv').textContent=br?'Boss 1':endless?'0 m':'Level '+lv;gunText()}
+ $('lv').textContent=br?'Boss 1':endless?'0 m':day?'Today':'Level '+lv;gunText()}
+// one special road a day, the same for everybody: what is different on it, a combo to start with, and the place
+function dayRoad(d=today()){const q=seeded('road'+d),pickOf=o=>o[q()*o.length|0];return{tw:pickOf(Object.keys(TWISTS)),f:pickOf(Object.keys(FUSE)),off:q()*THEMES.length|0}}
 const leg=()=>S.br?13:52;
 const banner=(a,b='',c='#fff')=>{S.ban={a,b,c,t:0}};
 // gold goblins turn up at these points of a level or stage
 function goblins(){const n=S.tw=='treasure'?4:S.endless||S.lv>1?(P.seen.goblin?(R()<.5?1:0):1):0;S.gobs=Array.from({length:n},(_,i)=>n==1?.25+R()*.45:.12+i*.2+R()*.08)}
-const hard=()=>S.br?.45*Math.pow(1.5,S.stage):S.endless?.42*Math.pow(1.55,S.stage)*Math.pow(1.035,Math.max(0,S.stage-4)**2):S.lv<2?.28:.36+.16*(Math.min(S.lv,12)-1)+.11*Math.max(0,S.lv-12);
+const hard=()=>rough()/S.lead,rough=()=>S.br?.45*Math.pow(1.5,S.stage):S.endless?.42*Math.pow(1.55,S.stage)*Math.pow(1.035,Math.max(0,S.stage-4)**2):S.lv<2?.28:.36+.17*(Math.min(S.lv,12)-1)+.13*cl(S.lv-12,0,8)+.07*cl(S.lv-20,0,20)+.025*Math.max(0,S.lv-40);
 // enemies toughen when the squad is ahead of the curve, by most of the lead: upgrades still help, but don't trivialise a level
-const catchUp=(k=.93)=>{const q=S.base*(1+.09*Object.entries(S.pk).reduce((a,[k,l])=>a+(k=='greed'?0:l),0))*(1+.015*P.gear.reduce((a,k)=>a+(ITEMS[k][4]?it(k):0),0))/power(cl(S.t/S.len,0,1));return q>1?Math.pow(q,S.br?k*.9:k):1};
+const catchUp=(k=.93)=>{const q=S.base*(1+.09*Object.entries(S.pk).reduce((a,[k,l])=>a+(k=='greed'?0:l),0)+.05*fused())*(1+.015*P.gear.reduce((a,k)=>a+(ITEMS[k][4]?it(k):0),0))/power(cl(S.t/S.len,0,1));return q>1?Math.pow(q,S.br?k*.9:k):1};
 function gunText(){if(dry)return;const b=[];if(S.rate>1)b.push('rate +'+Math.round((S.rate-1)*100)+'%');if(S.dmg>1)b.push('damage +'+Math.round((S.dmg-1)*100)+'%');$('gun').textContent=[GUNS[S.gun].n,...b].join(', ')}
 const pop=(s,x,y,z,c,big=1)=>{S.pops.push({s,x,y,z,c,big,t:0});if(S.pops.length>26)S.pops.shift()};
 function burst(x,y,z,c,n,v=3){for(let i=0;i<n&&S.bits.length<300;i++)S.bits.push({x,y,z,vx:(R()-.5)*v*2,vy:R()*v+1.5,vz:(R()-.5)*v*2,c,t:.35+R()*.35,s:.1+R()*.16,p:0})}
 const pk=k=>S.pk[k]||0;
 const badges=o=>Object.keys(o).map(k=>`<span style="background:${PERKS[k][1]}">${PERKS[k][2]}${o[k]>1?`<i>${o[k]}</i>`:''}</span>`).join('');
 function chips(){if(!dry)$('perks').innerHTML=badges(S.pk)}
-function grant(k){S.pk[k]=pk(k)+1;if(k=='bubble')S.bubT=0;chips();chime();track('power');pop(PERKS[k][0]+(S.pk[k]>1?' '+S.pk[k]:''),S.x,3.4,-1,'#ffd43b',1.2)}
+function grant(k){S.pk[k]=pk(k)+1;if(k=='bubble')S.bubT=0;chips();chime();track('power');pop(PERKS[k][0]+(S.pk[k]>1?' '+S.pk[k]:''),S.x,3.4,-1,'#ffd43b',1.2);if(S.pk[k]<2&&pk(MATE[k][1]))combine(MATE[k][0])}
+// two partners have met. The first time ever pays coins, and all nine an epic crate
+function combine(f){if(dry)return;const[n,,,t]=FUSE[f];track('fuse');pop(n+'!',S.x,4.6,-2,'#ff9a3c',1.7);for(let i=0;i<4;i++)blip(520+i*170,900+i*220,.16,.06,'triangle',i*.07);if(!calm)shake=.25;ring(S.x,-1,7,[1,.75,.25]);
+ if(P.fu[f]){say(`<b>${n}</b> ${t}`);return}P.fu={...P.fu,[f]:1};const c=Math.round(100*rich()/10)*10;S.earned+=c;coins(S.x,-2,10);say(`<b>New combo: ${n}</b> ${t}. +${num(c)} coins`);if(Object.keys(P.fu).length==Object.keys(FUSE).length){P.box.epic++;S.loot.push('an epic crate');say('<b>All nine combos found</b> An epic crate is in the shop')}save()}
 const pool=()=>{const o=Object.keys(PERKS).filter(k=>pk(k)<3);for(let i=o.length-1;i>0;i--){const j=R()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}return o};
-const cardOf=(k,i)=>`<button id="card${i}"><span style="background:${PERKS[k][1]}">${PERKS[k][2]}</span><b>${PERKS[k][0]}${pk(k)?' '+(pk(k)+1):''}</b><small>${PERKS[k][3](pk(k)+1)}</small></button>`;
+const cardOf=(k,i)=>{const[f,m]=MATE[k],go=!pk(k)&&pk(m);return`<button id="card${i}" ${go?'class="duo"':''}><span style="background:${PERKS[k][1]}">${PERKS[k][2]}</span><b>${PERKS[k][0]}${pk(k)?' '+(pk(k)+1):''}</b><small>${go?`<em>With ${PERKS[m][0].toLowerCase()}: ${FUSE[f][0]}</em>${FUSE[f][3]}`:PERKS[k][3](pk(k)+1)}</small></button>`};
+// three or four powers to pick from; the partner of one you already have comes up more often
+function offer(n){const o=pool(),w=o.find(k=>!pk(k)&&pk(MATE[k][1]));if(w&&R()<.5){o.splice(o.indexOf(w),1);o.splice(R()*n|0,0,w)}return o.slice(0,n)}
+// coins spent in the middle of a run: from the purse first, then from what the run has earned
+const canPay=c=>P.coins+S.earned>=c,payNow=c=>{const u=Math.min(P.coins,c);P.coins-=u;S.earned-=c-u;bump('spend',c)};
 let picking=false;
-function pick(){if(dry)return;const o=pool().slice(0,R()<.2*it('orb')?4:3);if(!o.length)return;picking=paused=true;pid=null;S.ban=null;
- $('cards').innerHTML=o.map(cardOf).join('');
+function pick(n=R()<.2*it('orb')?4:3){if(dry)return;const o=offer(n),c=Math.round((10+S.lv*2)/5)*5*2**(S.sh||0);if(!o.length)return;picking=paused=true;pid=null;S.ban=null;
+ $('cards').innerHTML=o.map(cardOf).join('');$('shuf').hidden=!canPay(c)||pool().length<=n;$('shuf').textContent=`Shuffle, ${c} coins`;$('shuf').onclick=()=>{if(!picking||!canPay(c))return;payNow(c);S.sh=(S.sh||0)+1;$('pick').hidden=true;$('pick').offsetWidth;pick(n)};
  o.forEach((k,i)=>$('card'+i).onclick=()=>{if(!picking)return;picking=paused=false;$('pick').hidden=true;grant(k)});$('pick').hidden=false}
 let toastT=0,sayQ=[];
 function say(html){if(dry)return;if(toastT>0){if(sayQ.length<4)sayQ.push(html);return}$('toast').innerHTML=html;$('toast').hidden=false;toastT=3.2}
@@ -622,7 +677,7 @@ function meet(t){if(dry||mode!='play'||!LORE[t]||P.seen[t])return;P.seen={...P.s
 function rushPrize(){if(P.rd.d!=today())P.rd={d:today(),n:0};const g=S.stage>7&&P.rd.n<2?'epic':S.stage>3&&P.rd.n<1?'big':'';if(!g)return;P.rd.n=g=='epic'?2:1;P.box[g]++;S.loot.push(CRATES[g][0].toLowerCase());save();say(`<b>${CRATES[g][0]}</b> It is waiting in the shop`)}
 function nextStage(){S.stage++;S.lv=S.stage+1;S.stT=0;S.boss=null;if(S.br){S.earned+=30+S.stage*5;look(S.lv+S.off);rushPrize();banner('Boss '+(S.stage+1),BOSSES[kindNow()]);blip(240,900,.4,.07,'sine');return}
  S.earned+=15+S.stage*10;const c=chest();if(c){S.loot.push(c);save();say('Chest: '+esc(c))}
- const o=Object.keys(TWISTS).filter(k=>k!='arsenal'&&k!=S.tw);S.tw=R()<.55?o[R()*o.length|0]:'';look(S.lv+S.off);goblins();
+ const o=Object.keys(TWISTS).filter(k=>k!='arsenal'&&k!='surge'&&k!=S.tw);S.tw=R()<.55?o[R()*o.length|0]:'';look(S.lv+S.off);goblins();
  banner('Stage '+(S.stage+1),S.tw?TWISTS[S.tw][0]+': '+TWISTS[S.tw][1].toLowerCase():theme.n);blip(240,900,.4,.07,'sine')}
 
 /* ---------- quests: three a day, five a week, and nonstop ones that come back bigger ---------- */
@@ -650,16 +705,17 @@ const MIS={ // g: group, n: goal by tier, max: keeps the best value instead of a
  days:{t:n=>`Finish all three daily quests on ${n} days`,i:'medal'},
  rush:{lv:4,t:n=>n>1?`Beat ${n} bosses in Boss rush`:'Beat a boss in Boss rush',i:'fang'},
  spend:{t:n=>`Spend ${num(n)} coins`,i:'greed'},
+ fuse:{lv:2,t:n=>`Make ${n} power combos`,i:'burn'},
  level:{t:n=>`Reach level ${n}`,i:'seed'},
  best:{t:n=>`Reach ${num(n)} m on the endless road`,i:'strike'}};
-const PAY=[[80,140,220],[100,180,280],[120,220,340]],PAYW=[250,400,650];
+const PAY=[[80,140,220],[100,180,280],[120,220,340]],PAYW=[250,400,650],grown=()=>Math.max(1,rich()/1.4); // from level 9 on the pay grows with every level
 // weekly goals by tier, and the five pots the week's quests are drawn from
 const WEEK={kill:[900,2200,4500],crate:[30,60,100],gates:[45,90,150],slime:[50,110,200],bomber:[35,75,130],shield:[25,60,110],bat:[50,110,190],healer:[12,30,55],abil:[30,50,80],power:[25,45,70],frog:[20,45,80],truck:[8,14,24],boss:[7,12,20],clean:[3,5,8],goblin:[4,8,12],army:[90,220,420],run:[7000,14000,22000],days:[3,3,4],rush:[4,8,14]},
  POTS=[['kill','crate','gates'],['slime','bomber','shield','healer','frog','truck'],['abil','power','bat'],['boss','clean','goblin','army'],['run','days','rush']];
 // nonstop quests: t counts how often each was finished; v: reads a record instead of counting. Every fourth one adds a big crate
 const LINES={
  kill:{n:t=>250*(t+1),r:t=>100+50*t},boss:{n:t=>3+2*t,r:t=>120+70*t},run:{n:t=>2000+1000*t,r:t=>150+70*t},crate:{n:t=>15+10*t,r:t=>110+50*t},gates:{n:t=>20+12*t,r:t=>110+60*t},
- power:{n:t=>15+8*t,r:t=>110+50*t},abil:{n:t=>20+10*t,r:t=>110+50*t},goblin:{n:t=>2+2*t,r:t=>120+80*t},rush:{n:t=>3+2*t,r:t=>150+100*t},spend:{n:t=>1000*(t+1),r:t=>100+80*t},
+ power:{n:t=>15+8*t,r:t=>110+50*t},abil:{n:t=>20+10*t,r:t=>110+50*t},goblin:{n:t=>2+2*t,r:t=>120+80*t},rush:{n:t=>3+2*t,r:t=>150+100*t},spend:{n:t=>1000*(t+1),r:t=>100+80*t},fuse:{n:t=>3+2*t,r:t=>120+80*t},
  level:{v:()=>P.lv,n:t=>5*(t+1),r:t=>200+150*t},best:{v:()=>P.best,n:t=>500*(t+1),r:t=>150+120*t}};
 const line=k=>P.q[k]||(P.q[k]={t:0,p:0}),at=k=>LINES[k].v?LINES[k].v():line(k).p,goal=k=>LINES[k].n(line(k).t);
 const today=(d=new Date)=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
@@ -674,12 +730,13 @@ const owed=d=>{let c=0;for(const m of d.m)if(m.p>=m.n&&!m.c)c+=m.r;return c};
 function dayCheck(){const d=today(),w=weekOf(),tier=P.lv<4?0:P.lv<9?1:2;let c;
  if(!P.day||P.day.d!=d){
   if(P.day){P.coins+=c=owed(P.day);if(allDone(P.day)&&!P.day.x)dayPrize();if(c)NEWS.push(`Yesterday's quests paid ${num(c)} coins`)}
-  const q=seeded(d);P.day={d,x:false,m:[0,1,2].map(g=>{const o=Object.keys(MIS).filter(k=>MIS[k].g===g&&P.lv>=(MIS[k].lv||1)),k=o[q()*o.length|0];return{k,n:MIS[k].n[tier],p:0,r:PAY[g][tier],c:false}})};save()}
+  const q=seeded(d);P.day={d,x:false,m:[0,1,2].map(g=>{const o=Object.keys(MIS).filter(k=>MIS[k].g===g&&P.lv>=(MIS[k].lv||1)),k=o[q()*o.length|0];return{k,n:MIS[k].n[tier],p:0,r:Math.round(PAY[g][tier]*grown()/10)*10,c:false}})};save()}
  if(!P.week||P.week.d!=w){
   if(P.week){P.coins+=c=owed(P.week);if(allDone(P.week)&&!P.week.x){P.box.epic++;NEWS.push('Last week\'s epic crate is in the shop')}if(c)NEWS.push(`Last week's quests paid ${num(c)} coins`)}
   const q=seeded('week'+w),got=[];for(const pot of POTS){const o=pot.filter(k=>!got.includes(k)&&P.lv>=(MIS[k].lv||1));got.push(o[q()*o.length|0])}
-  P.week={d:w,x:false,m:got.map(k=>({k,n:WEEK[k][tier],p:0,r:PAYW[tier],c:false}))};save()}}
-function dayPrize(){const d=P.day;d.x=true;P.streak={n:P.streak.d==before(d.d)?P.streak.n+1:1,d:d.d};const c=40+20*Math.min(P.streak.n,7);P.coins+=c;bump('days');return[c,roll()]}
+  P.week={d:w,x:false,m:got.map(k=>({k,n:WEEK[k][tier],p:0,r:Math.round(PAYW[tier]*grown()/10)*10,c:false}))};save()}}
+const chestPay=n=>Math.round((40+20*Math.min(n,7))*rich()/10)*10,nextStreak=d=>P.streak.d==before(d)?P.streak.n+1:1+(P.streak.n>>1); // a missed day halves the streak, it does not end it
+function dayPrize(){const d=P.day;d.x=true;P.streak={n:nextStreak(d.d),d:d.d};const c=chestPay(P.streak.n);P.coins+=c;bump('days');return[c,roll()]}
 const streak=()=>P.streak.d==today()||P.streak.d==before(today())?P.streak.n:0;
 function questDone(t){if(mode=='play'){S.done.push(t);say(`<b>Quest done</b> ${esc(t)}`)}chime();save()}
 // adds progress to every list the quest is on
@@ -697,10 +754,10 @@ function claim(id){let r=0;const a=id[0],k=id.slice(1);
 function pay(c){if(P.coins<c)return false;P.coins-=c;bump('spend',c);return true}
 
 /* ---------- the shop: free crates, bundles, high-tier gear, uniforms ---------- */
-const FREE=3*36e5,CRATES={ // what is inside, wood colours: body, frame, light
- free:['Supply crate','60 to 160 coins, and gear half the time',['#c08044','#8a5526','#e8b06a']],
- big:['Big crate','200 to 350 coins and a gear level',['#3f7fd8','#24508f','#8fbcf5']],
- epic:['Epic crate','500 to 800 coins, two gear levels and an epic item',['#8a45d6','#55249a','#ffc928']]};
+const FREE=3*36e5,span=(a,b)=>`${num(Math.round(a*rich()/10)*10)} to ${num(Math.round(b*rich()/10)*10)} coins`,CRATES={ // what is inside, wood colours: body, frame, light
+ free:['Supply crate',()=>span(60,160)+', and gear half the time',['#c08044','#8a5526','#e8b06a']],
+ big:['Big crate',()=>span(200,350)+' and a gear level',['#3f7fd8','#24508f','#8fbcf5']],
+ epic:['Epic crate',()=>span(500,800)+', two gear levels and an epic item',['#8a45d6','#55249a','#ffc928']]};
 const crateArt=k=>{const[b,f,l]=CRATES[k][2];return`<svg class="crate" viewBox="0 0 96 92" aria-hidden="true"><g class="bx"><path fill="${b}" d="M10 38h76v46a6 6 0 0 1-6 6H16a6 6 0 0 1-6-6z"/><path fill="${f}" d="M10 38h10v52h-4a6 6 0 0 1-6-6zM76 38h10v46a6 6 0 0 1-6 6h-4zM20 60h56v7H20z"/><path fill="${l}" d="M39 40h18v20H39z"/><path fill="${f}" d="M45 45h6v9h-6z"/></g><g class="lid"><path fill="${b}" d="M12 10h72a8 8 0 0 1 8 8v20H4V18a8 8 0 0 1 8-8z"/><path fill="${f}" d="M4 30h88v9H4zM12 10h10v20H4V18a8 8 0 0 1 8-8zM74 10h10a8 8 0 0 1 8 8v12H74z"/><path fill="${l}" d="M37 8h22v26H37z"/></g></svg>`};
 const ready=k=>k=='free'?(Date.now()>=P.free.s||P.free.s>Date.now()+FREE?1:0):k=='big'?(P.free.b!=today()?1:0)+P.box.big:P.box.epic,crates=()=>ready('free')+ready('big')+ready('epic');
 // one more level of a random item of this tier: 0 ordinary, 1 epic, 2 legendary
@@ -709,8 +766,9 @@ function gain(k){P.items={...P.items,[k]:(P.items[k]||0)+1};if(P.gear.length<SLO
 function chest(){const k=roll();return k&&ITEMS[k][0]+(P.items[k]>1?' level '+P.items[k]:'')}
 const TIER=['','Epic','Legendary'],aCoin=c=>({bg:'#c48a00',ic:ITEMS.coin[2],n:num(c)+' coins',s:''}),aGear=k=>({bg:ITEMS[k][1],ic:ITEMS[k][2],n:ITEMS[k][0],s:(TIER[ITEMS[k][4]||0]+' level '+P.items[k]).trim().replace(/^l/,'L'),t:ITEMS[k][4]||0});
 // opens a crate: returns what was in it
-function crack(kind){const L=[],coin=(a,b)=>{const c=Math.round((a+R()*(b-a))/10)*10;P.coins+=c;L.push(aCoin(c))},gear=(t,else_)=>{const k=roll(t);k?L.push(aGear(k)):coin(else_,else_)};
+function crack(kind){const L=[],coin=(a,b)=>{const c=Math.round((a+R()*(b-a))*rich()/10)*10;P.coins+=c;L.push(aCoin(c))},gear=(t,else_)=>{const k=roll(t);k?L.push(aGear(k)):coin(else_,else_)};
  if(kind=='free'){coin(60,160);if(R()<.5)gear(0,100)}if(kind=='big'){coin(200,350);gear(0,200)}if(kind=='epic'){coin(500,800);gear(0,200);gear(0,200);gear(1,1000)}return L}
+function starChest(){if(!chestsDue())return;P.sc++;const k=P.sc%3?'big':'epic';loot('Star chest',k,crack(k))}
 function takeCrate(k){if(!ready(k))return;if(k=='free')P.free.s=Date.now()+FREE;else if(k=='epic')P.box.epic--;else if(P.free.b!=today())P.free.b=today();else P.box.big--;loot(CRATES[k][0],k,crack(k))}
 // prices: the next level of an item, whatever its tier
 const GP=[120,180,260,360,480],price=k=>{const I=ITEMS[k],l=P.items[k]||0;return I[4]?(l?Math.round(I[5]*(.3+.1*l)/50)*50:I[5]):GP[l]},LOCK=[1,5,10];
@@ -825,11 +883,18 @@ function item(kind){const p=cl(S.t/S.len,0,1),e=power(p)*Math.pow(hard(),.5)*cat
  if(kind=='mult'){S.items.push({kind,x:side*LANE,z:FAR,v:.8,step:e*.95,acc:0,hit:0});return}
  if(kind=='gate'){const neg=it('seed')*2-Math.round(2+army(p)*.12),gain=6+army(p)*.42;S.items.push({kind,x:side*LANE,z:S.k<2?-40:FAR,v:neg,gain,step:e*4.5/(gain+2+army(p)*.12)*2.2,acc:0,hit:0})}
  else S.items.push({kind,x:side*LANE,z:FAR,hp:Math.ceil(e*4.6*(1-.08*it('bar'))),max:e*4.6,hit:0})}
-function hurt(n,x,z){if(S.over||S.dying)return;if(S.titan>0){pop('Blocked',x,2.2,z,'#9df0a8',.8);return}
+// the squad is gone. Once per run, and only when it was a good one, coins bring part of it back
+const chancePrice=()=>Math.round((S.endless?60+S.scroll/10:60+S.lv*12)/10)*10;let asking=false,asked=0;
+function down(){const c=chancePrice(),B=S.boss&&!S.boss.dead?S.boss:null;if(dry||S.sec||S.br||!canPay(c)||(S.endless?S.scroll<200:S.t<S.len*.4))return finish(false);
+ const n=Math.max(6,Math.round(S.top*.25)),far=B?`${BOSSES[B.kind]} has ${Math.max(1,Math.round(B.hp/B.max*100))}% of its health left.`:S.endless?`You are at ${num(S.scroll)} m.`:`You are ${Math.min(99,Math.round(S.t/S.len*100))}% of the way.`;
+ S.sec=1;asking=paused=true;asked=performance.now();pid=null;speedTag();ask({pic:bust(P.hero,1),title:'Second chance?',text:`${far} ${n} soldiers can come back, once in this run.`,yes:`Fight on, ${num(c)} coins`,no:'End the run',
+  onYes(){asking=paused=false;speedTag();payNow(c);S.n=n;S.hurt=0;S.titan=2;S.goo=[];for(const f of S.foes)if(f.type!='boss'&&f.z>-34)strike(f,f.max+f.sh+1,3,true);else if(f.type=='boss'&&f.kind<3)f.z=Math.min(f.z,-17);for(const z of[-2,-14,-28])ring(0,z,9,[1,.8,.3]);boom(.6,500);chime();pop('They are back!',S.x,3.6,-1,'#ffd43b',1.7);save()},
+  onNo(){asking=paused=false;finish(false);S.over=1.2}})}
+function hurt(n,x,z){if(S.over||S.dying||asking)return;if(S.titan>0){pop('Blocked',x,2.2,z,'#9df0a8',.8);return}
  if(it('gen')&&time>S.genT){S.genT=time+30-3*it('gen');ring(S.x,0,3.8,[.4,.7,1]);S.bubHit=.3;pop('Force field!',x,2.4,z,'#8fd0ff',1);blip(700,240,.25,.05,'sine');return}
  if(it('vest')){n*=1-.07*it('vest');n=Math.floor(n)+(R()<n%1?1:0);if(!n)return}
- if(S.bub>0){const b=Math.min(S.bub,n);S.bub-=b;n-=b;S.bubHit=.2;if(S.bub<=0){S.bubT=9;blip(700,120,.3,.07,'sine');ring(S.x,0,3.5,[.4,.7,1])}if(n<=0){pop('Blocked',x,2.2,z,'#8fd0ff',.8);return}}
- n=Math.min(n,S.n);S.n-=n;S.hurt=.25;buzz(28);if(!calm)shake=.25;burst(x,.7,z,[.2,.5,.95],Math.min(10,3+n));pop('-'+fmt(n),x,2.2,z,'#ff4b45');boom(.25,700);if(S.n<=0){if(it('wing')&&!S.back){S.back=true;S.n=5+5*it('wing');S.titan=1.6;pop('Phoenix!',x,3.4,z,'#ff9a3c',1.6);blast(S.x,-3,7,S.dps*2+5);chime()}else finish(false)}}
+ if(S.bub>0){const b=Math.min(S.bub,n);S.bub-=b;n-=b;S.bubHit=.2;if(S.bub<=0){S.bubT=9;blip(700,120,.3,.07,'sine');ring(S.x,0,3.5,[.4,.7,1]);if(fu('spike'))blast(S.x,-1.5,5.5,S.dps*1.1+3,[.55,.8,1])}if(n<=0){pop('Blocked',x,2.2,z,'#8fd0ff',.8);return}}
+ n=Math.min(n,S.n);S.n-=n;S.hurt=.25;buzz(28);if(!calm)shake=.25;burst(x,.7,z,[.2,.5,.95],Math.min(10,3+n));pop('-'+fmt(n),x,2.2,z,'#ff4b45');boom(.25,700);if(S.n<=0){if(it('wing')&&!S.back){S.back=true;S.n=5+5*it('wing');S.titan=1.6;pop('Phoenix!',x,3.4,z,'#ff9a3c',1.6);blast(S.x,-3,7,S.dps*2+5);chime()}else down()}}
 function join(n){S.n+=n;S.bump=.3;track('gates');track('big',n);pop('+'+fmt(n),S.x,2.8,-1,'#5ff06a',1.5);chime()}
 let popT=0;
 const bullet=(x,z,vx,d,g,left)=>({x,z,vx,d,g,left,seen:null,tg:null,dead:false,bn:0});
@@ -845,15 +910,17 @@ function strike(f,d,depth=0,ign=false){if(f.dead||f.under||f.gone)return;
   if(f.kind==1){const q=Math.floor(f.hp/f.max*8);if(q<f.q){f.q=q;for(const k of[-1,1])foe('mini',f.x+k*1.6,f.z+1)}}
   if(f.kind==5){const q=f.hp<f.max*.34?2:f.hp<f.max*.67?1:0;if(q>f.q2){f.q2=q;ring(f.x,f.z,8,[.4,.9,1]);bang(f.x,f.z+1,1.4,[.4,.85,1],2.2);for(const k of[-1,1])foe('shield',f.x+k*2.2,f.z+1.5)}}}
  if(f.hp>0)return;f.dead=true;if(B)return bossDown(f);
- const g=f.type=='goblin';S.kills++;P.st.k++;S.earned+=f.type=='brute'||f.type=='truck'?4:g?Math.min(100,22+S.lv*4):1;track('kill');track(f.type);
+ const g=f.type=='goblin';S.kills++;P.st.k++;streaks();S.earned+=f.type=='brute'||f.type=='truck'?4:g?Math.min(100,22+S.lv*4):1;track('kill');track(f.type);
  burst(f.x,.8*f.s,f.z,f.c,f.type=='brute'||g?14:6,3);if(time>popT){popT=time+.25+R()*.4;boom(.05,1000)}
  if(f.type=='brute'||f.type=='roller'){bang(f.x,f.z,.9);coins(f.x,f.z,4)}
  if(g){coins(f.x,f.z,18);confetti(f.x,f.z,14);pop('+'+Math.min(100,22+S.lv*4)+' coins',f.x,2.6,f.z,'#ffd43b',1.2);for(let i=0;i<3;i++)blip(1500+R()*700,2300,.05,.045,'sine',i*.07)}
  if(f.type=='slime')for(const k of[-1,0,1])foe('mini',f.x+k*.8,f.z-Math.abs(k)*.3);
  if(f.type=='bomber')blast(f.x,f.z,2.7,f.max*4,[1,.55,.1],depth);
  if(f.type=='truck'){bang(f.x,f.z,1.3);coins(f.x,f.z,4);for(let i=0;i<5;i++)foe('walker',f.x+(i-2)*.75,f.z-(i%2)*.9)}
- if(pk('join')&&f.type!='mini'&&f.type!='egg'&&R()<.05*pk('join'))S.souls.push({x:f.x,z:f.z,t:0,n:Math.max(1,Math.round(S.n*.004))});
+ if(pk('join')&&f.type!='mini'&&f.type!='egg'&&R()<(fu('camp')?.1:.05)*pk('join'))S.souls.push({x:f.x,z:f.z,t:0,n:Math.max(1,Math.round(S.n*.004))});
  if(pk('chain')&&depth<3)for(const o of near(f.x,f.z,5.5,f).slice(0,1+pk('chain'))){S.arcs.push({a:f.x,b:f.z,c:o.x,d:o.z,t:.16});strike(o,S.dps*.16,depth+1,true)}}
+const RUNS=[30,75,150,300,600];
+function streaks(){S.ks=time-S.kt<1.1?S.ks+1:1;S.kt=time;const i=RUNS.indexOf(S.ks);if(i<0||dry)return;const c=[5,10,20,40,80][i];S.earned+=c;pop(`${S.ks} in a row! +${c}`,0,4.4,-6,'#ffd43b',1.15+i*.12);coins(0,-6,5+i*2);blip(700+i*120,1500+i*200,.18,.05,'triangle')}
 // a beaten boss comes apart in slow motion; step() finishes the job
 function bossDown(f){S.earned+=30;P.st.b++;track('boss');if(S.br)track('rush');if(!S.touched)track('clean');S.touched=false;
  for(const o of S.foes)if(!o.dead){o.dead=true;burst(o.x,.8,o.z,o.c,4)}
@@ -864,7 +931,7 @@ function confetti(x,z,n){for(let i=0;i<n&&S.bits.length<300;i++)S.bits.push({x:x
 function coins(x,z,n){if(mode!='play')return;const a=proj(x,1.2,z);for(let i=0;i<n&&S.fly.length<50;i++)S.fly.push({x:a[0]+(R()-.5)*44,y:a[1]+(R()-.5)*30,t:-i*.035,d:.5+R()*.25,a:(R()-.5)*120})}
 function struck(i,d){i.hit=.08;
  if(i.kind=='mult'){i.acc+=d;while(i.v<2&&i.acc>=i.step*(1+Math.max(0,i.v-1)*2)){i.acc-=i.step*(1+Math.max(0,i.v-1)*2);i.v=Math.round(i.v*10+1)/10}return}
- if(i.kind=='gate'){i.acc+=d*(1+.4*pk('recruit'));let c,was=i.v; // each extra soldier costs more, so a huge army can't snowball
+ if(i.kind=='gate'){i.acc+=d*(1+.4*pk('recruit'))*(fu('post')?1.5:1);let c,was=i.v; // each extra soldier costs more, so a huge army can't snowball
   while(i.acc>=(c=i.step*(1+Math.pow(Math.max(0,i.v)/i.gain,2)*3))){i.acc-=c;i.v++}
   if(i.v>=0&&was<0)blip(500,900,.12,.05,'triangle');return}
  i.hp-=d;if(i.hp>0||i.dead)return;i.dead=true;track('crate');burst(i.x,1.1,i.z,[.85,.55,.22],22,4.5);bang(i.x,i.z,1.1);coins(i.x,i.z,3);boom(.35,900);
@@ -878,24 +945,24 @@ const itemHit=(i,x)=>Math.abs(x-i.x)<(i.kind=='gate'||i.kind=='mult'?2.1:1.35);
 
 function lob(x,z,tx,wait,boss){S.goo.push({x,z,tx:cl(tx,-HALF+.6,HALF-.6),t:0,d:wait,boss})}
 function powers(dt,rad){let l;
- if(l=pk('medic')){S.medT-=dt;if(S.medT<=0){S.medT=3;const n=Math.ceil(l+S.n*.012*l);S.n+=n;pop('+'+fmt(n),S.x+rad,2,0,'#5ff06a',.8)}}
+ if(l=pk('medic')){S.medT-=dt;if(S.medT<=0){S.medT=3;const n=Math.ceil(l+S.n*.012*l)*(fu('camp')?2:1);S.n+=n;pop('+'+fmt(n),S.x+rad,2,0,'#5ff06a',.8)}}
  if(l=pk('bubble')){if(S.bub<=0&&(S.bubT-=dt)<=0){S.bub=Math.ceil(2+S.n*.15*l);blip(200,800,.25,.04,'sine')}}
  if(l=pk('strike')){S.airT-=dt;if(S.airT<=0&&!S.plane){S.airT=12-l*2;S.plane={x:0,z:12,left:near(S.x,-20,45).filter(f=>f.z<-6).sort((a,b)=>b.z-a.z).filter((f,i,a)=>i%Math.ceil(a.length/5)==0).slice(0,5)};if(S.plane.left[0])S.plane.x=S.plane.left[0].x*.5;boom(.25,300)}}
  if(l=pk('tank')){S.tankT-=dt;if(S.tankT<=0&&S.foes.length){S.tankT=1.3;S.tankK=.12;const f=near(S.x,-10,34)[0]||{x:S.x,z:-30},z=rad+.2;S.shots.push(bullet(S.x,z,(f.x-S.x)/Math.max(.2,(z-f.z)/30),S.dps*.3*l,SHELL,1));boom(.2,450)}}
- if(l=pk('drone')){S.droneT-=dt;if(S.droneT<=0){S.droneT=.4;for(let i=0;i<l*2;i++){const q=drone(i,rad),f=near(q[0],-8,38)[i%3]||near(q[0],-8,38)[0];if(f)S.shots.push(bullet(q[0],q[1],(f.x-q[0])/Math.max(.15,(q[1]-f.z)/(46+f.v)),S.dps*.035+.4,BEAM,1))}}}
+ if(l=pk('drone')){S.droneT-=dt;if(S.droneT<=0){S.droneT=.4;const duo=fu('beam');for(let i=0;i<l*2;i++){const q=drone(i,rad),f=near(q[0],-8,38)[i%3]||near(q[0],-8,38)[0];if(f)S.shots.push(bullet(q[0],q[1],(f.x-q[0])/Math.max(.15,(q[1]-f.z)/(46+f.v)),(S.dps*.035+.4)*(duo?1.6:1),duo?RAY:BEAM,duo?5:1))}}}
  const nb=(pk('blade')?1+pk('blade'):0)+(S.storm>0?6:0);
  if(nb){S.sawA+=dt*(S.storm>0?7:4.4);for(let i=0;i<nb;i++){const[x,z,big]=saw(i,nb,rad);for(const f of S.foes)if(!f.dead&&!f.under&&!f.gone&&f.bl<time&&Math.hypot(f.x-x,f.z-z)<(big?1.2:.65)+f.s*.35){f.bl=time+.2;strike(f,S.dps*(big?.2:.09),1,true);burst(x,.7,z,[1,.9,.5],3,3)}}}
  if(l=pk('mine')){S.mineT-=dt;if(S.mineT<=0){S.mineT=3.4-l*.6;const f=near(S.x,-34,18)[0];S.mines.push({x:f?f.x:(R()-.5)*7,z:f?Math.min(-10,f.z+9):-20,t:0})}}
  if(l=pk('laser')){if(S.lz<=0&&(S.lzT-=dt)<=0&&S.foes.length){S.lzT=8-l;S.lz=1.5;blip(900,300,.5,.04,'sawtooth')}if(S.lz>0)for(const f of [...S.foes])if(!f.dead&&f.z<0&&Math.abs(f.x-S.x)<.5+f.s*.4)strike(f,S.dps*(.25+.15*l)*dt,2,true)}
- if(l=pk('wall')){S.wallT-=dt;if(S.wallT<=0&&S.foes.length){S.wallT=13;S.wall=2+l;blip(200,700,.3,.05,'sine')}}
- if(l=pk('nado')){S.nadT-=dt;if(S.nadT<=0&&S.foes.length&&!S.nado){S.nadT=12-l*2;S.nado={x:S.x,z:-3,t:0};boom(.2,500)}}
- if(S.nado){const q=S.nado;q.t+=dt;q.z-=12*dt;q.x=cl(q.x+Math.sin(q.t*2.6)*4*dt,-3.2,3.2);for(const f of [...S.foes])if(!f.dead&&!f.under&&f.type!='boss'&&f.type!='roller'&&Math.hypot(f.x-q.x,f.z-q.z)<2.9){f.z=Math.max(FAR+5,f.z-17*dt);f.x=cl(f.x+Math.sin(time*13+f.ph)*9*dt,-HALF+.4,HALF-.4);if(!(f.nt>time)){f.nt=time+.25;strike(f,S.dps*(.05+.04*l),2,true)}}if(q.z<-50)S.nado=null}
- for(const m of S.mines){m.z+=5.2*dt;m.t+=dt;if(m.z>-1.2)m.dead=true;else if(m.t>.25)for(const f of S.foes)if(!f.dead&&!f.under&&!f.gone&&Math.hypot(f.x-m.x,f.z-m.z)<.8+f.s*.35){m.dead=true;blast(m.x,m.z,2.5,S.dps*(.22+.12*l));break}}
+ if(l=pk('wall')){S.wallT-=dt;if(S.wallT<=0&&S.foes.length){S.wallT=13;S.wall=(2+l)*(fu('post')?2:1);blip(200,700,.3,.05,'sine')}}
+ if(l=pk('nado')){S.nadT-=dt;if(S.nadT<=0&&S.foes.length&&!S.nado){S.nadT=12-l*2;S.nado={x:S.x,z:-3,t:0,hot:fu('storm')};boom(.2,500)}}
+ if(S.nado){const q=S.nado;q.t+=dt;q.z-=12*dt;q.x=cl(q.x+Math.sin(q.t*2.6)*4*dt,-3.2,3.2);for(const f of [...S.foes])if(!f.dead&&!f.under&&f.type!='boss'&&f.type!='roller'&&Math.hypot(f.x-q.x,f.z-q.z)<2.9){f.z=Math.max(FAR+5,f.z-17*dt);f.x=cl(f.x+Math.sin(time*13+f.ph)*9*dt,-HALF+.4,HALF-.4);if(!(f.nt>time)){f.nt=time+.25;if(q.hot)f.bt=3;strike(f,S.dps*(.05+.04*l)*(q.hot?2.2:1),2,true)}}if(q.z<-50)S.nado=null}
+ for(const m of S.mines){m.z+=5.2*dt;m.t+=dt;if(m.z>-1.2)m.dead=true;else if(m.t>.25)for(const f of S.foes)if(!f.dead&&!f.under&&!f.gone&&Math.hypot(f.x-m.x,f.z-m.z)<.8+f.s*.35){m.dead=true;blast(m.x,m.z,2.5,S.dps*(.22+.12*l));if(fu('ice')){ring(m.x,m.z,4,[.55,.85,1]);for(const o of near(m.x,m.z,4)){if(o.type!='boss')o.fz=1.6;o.sl=2.6}}break}}
  keep(S.mines,alive)
 }
 const WALL=-9; // where the force wall stands
 const saw=(i,n,rad)=>{const big=S.storm>0,a=S.sawA+i*6.2832/n,q=rad+(big?1.6+Math.sin(time*5)*.8:.7);return[S.x+Math.cos(a)*q,Math.sin(a)*q*.95,big]};
-const SHELL=full({c:[1,.85,.3],s:.32,len:.45,splash:2.4,p:1}),BEAM=full({c:[.35,1,.6],s:.13,len:.4,p:1}),BOLT=full({c:[1,.5,.78],s:.14,len:.42,p:1});
+const SHELL=full({c:[1,.85,.3],s:.32,len:.45,splash:2.4,p:1}),BEAM=full({c:[.35,1,.6],s:.13,len:.4,p:1}),RAY=full({c:[1,.40,.55],s:.15,len:1.5,p:1,pierce:5}),BOLT=full({c:[1,.5,.78],s:.14,len:.42,p:1});
 const drone=(i,rad)=>{const s=i%2?1:-1,k=i>>1;return[cl(S.x+s*(rad+.6+k*.5),-HALF-.6,HALF+.6),.2+k*1.1+Math.sin(time*3+i)*.15,1.9+Math.sin(time*4+i*2)*.12]};
 // the ram, the queen and the golem steer themselves; dt is already slowed by frost
 function bossStep(f,dt,rad){f.age=(f.age||0)+dt;f.fight+=dt;if(f.age>35){if(!f.mad){f.mad=1;pop('Enraged!',f.x,4.6,f.z,'#ff655c',1.5);blip(120,60,.6,.12,'sawtooth')}dt*=1+Math.min(1.6,(f.age-35)/25)}f.f+=dt*(f.st=='run'?17:5);f.dz=Math.max(0,(f.dz||0)-dt);f.act-=dt;
@@ -932,7 +999,7 @@ function bossStep(f,dt,rad){f.age=(f.age||0)+dt;f.fight+=dt;if(f.age>35){if(!f.m
   else{f.slam-=dt;if(f.act<=0){if(++f.k<(f.n>1?3:2))aim();else{f.st='in';f.act=Math.max(1.4,2.7-f.n*.12);f.n++}}}}}
 function spawn(dt,p){const tw=S.tw,k=tw=='swarm'?1.8:tw=='heavy'?.64:S.br?.6:1;
  if(tw=='meteor'&&(S.met=(S.met||2)-dt)<=.01){S.met=1.4+R()*.8;const x=R()<.6?S.x:(R()-.5)*8;S.goo.push({x:0,z:0,tx:cl(x,-HALF+.6,HALF-.6),t:0,d:0,met:1})}
- S.wave-=dt;if(S.wave<=0){if(tw=='bombs'&&p>.08&&R()<.55)foe('bomber',lane(R()<.5?-1:1,3),FAR-4);const n=Math.max(1,Math.round((1+(p*5+R()*2|0))*k));S.wave=(1.5-.35*p)*(n/(1+4.2*p))/k;
+ S.wave-=dt;if(S.wave<=0){if(tw=='bombs'&&p>.08&&R()<.55)foe('bomber',lane(R()<.5?-1:1,3),FAR-4);if(tw=='haunt'&&p>.06&&R()<.6)foe('ghost',lane(R()<.5?-1:1,3),FAR-4);const n=Math.max(1,Math.round((1+(p*5+R()*2|0))*k));S.wave=(1.5-.35*p)*(n/(1+4.2*p))/k;
   const s=p>.35&&R()<.25?side:-side,run=S.t>12&&R()<.18;
   for(let i=0;i<n;i++)foe(run?'runner':'walker',lane(s,3.8),FAR-R()*5);
   if(tw=='heavy'?p>.1&&R()<.13+.14*p:p>.3&&R()<.05+.12*p)foe('brute',lane(-side,2.4),FAR-3);
@@ -940,11 +1007,11 @@ function spawn(dt,p){const tw=S.tw,k=tw=='swarm'?1.8:tw=='heavy'?.64:S.br?.6:1;
   if(p>.13&&R()<.45){const set=SPECIAL.slice(0,S.lv*2),k=set.find(k=>!P.seen[k])||set[R()*set.length|0],cap={healer:2,spitter:2,roller:1,mole:3,ghost:3,frog:3,flag:1,truck:1}[k];
    if(!cap||S.foes.filter(f=>f.type==k).length<cap)for(let i=0,c=k=='bat'?3:(k=='slime'||k=='ghost'||k=='mole'||k=='frog')&&p>.5?2:1;i<c;i++)foe(k,k=='roller'?(R()<.5?-2.6:2.6):lane(k=='bat'?0:s,k=='bat'?7:2.6),FAR-2-i*1.5)}}
  const q=S.endless?S.stT/leg():p;if(S.gobs.length&&q>S.gobs[0]){S.gobs.shift();foe('goblin',R()<.5?-3:3,FAR)}
- if(S.endless?S.t>14+S.picks*26:p>[.27,.66][S.picks]){S.picks++;pick()}
- S.next-=dt;if(S.next<=0&&p<.93){S.next=S.k?5.7:4.5;const seq=['gate','gun','gate','box','mult','rate','gate','nuke','gun','gate','dmg','mult'];item(seq[S.k++%12])}}
+ if(S.endless?S.t>14+S.picks*26:p>(tw=='surge'?[.12,.32,.52,.72]:[.27,.66])[S.picks]){S.picks++;pick()}
+ S.next-=dt;if(S.next<=0&&p<.93){S.next=(S.k?5.7:4.5)*(tw=='gates'?.55:1);const seq=tw=='gates'?['gate','gate','gun','gate','mult','gate','box','gate','rate','mult','gate','dmg']:['gate','gun','gate','box','mult','rate','gate','nuke','gun','gate','dmg','mult'];item(seq[S.k++%12])}}
 // the first three have to be beaten before they arrive, so their health grows more slowly than the rest
 const kindNow=()=>S.br?S.ord[S.stage%8]:bossOf(S.lv);
-function callBoss(){const kind=kindNow(),h=hard(),hp=power(1)*6.5*h*catchUp()*[1,1,.8,.8,.8,.9,.85,.85][kind]*(kind<3?Math.min(1,Math.sqrt(1.8/h)):1)*(S.lv<2&&!S.endless?.65:1);
+function callBoss(){const kind=kindNow(),h=rough(),hp=power(1)*6.5*h/S.lead*catchUp()*[1,1,.7,.8,.8,.9,.85,.85][kind]*(kind<3?Math.min(1,Math.pow(1.8/h,.72)):1)*(S.lv<2&&!S.endless?.65:1);
  S.boss={...FOE,type:'boss',kind,q:8,q2:0,sl:0,bt:0,fz:0,bl:0,ph:0,act:3,st:'in',n:0,egg:1,age:0,y:0,hp,max:hp,s:kind==4?3.6:4.2,v:3.6,bite:0,c:BOSSC[kind],x:0,z:FAR,f:0,hit:0,cd:0};S.foes.push(S.boss);S.touched=false;S.warn=1.7;
  banner(BOSSES[kind],BOSSTIP[kind],'#ff655c');for(let i=0;i<3;i++)blip(420,260,.32,.11,'sawtooth',i*.42);boom(.4,300)}
 function step(dt){
@@ -987,11 +1054,11 @@ function step(dt){
   if(b.dead)continue;
   for(let i=touch(b.x,b.z,pz,0);i>=0;i=touch(b.x,b.z,pz,i+1)){const f=FO[i];if(f.dead||f.under||f.gone||b.seen&&b.seen.includes(f))continue;
    let d=b.d;if(lucky&&R()<lucky){d*=3;if(S.critT<=0){S.critT=.13;pop('x3',f.x+(R()-.5),1.7*Math.min(2,f.s),f.z,'#ffe45c',.72);burst(b.x,1,b.z,[1,.9,.35],4,4)}}
-   if(b.g.splash){fx('flash',b.x,.8,b.z,b.g.splash*.6,.1,[1,.9,.6]);if(R()<.4)fx('fire',b.x,.7,b.z,b.g.splash*.55,.26,b.g.c,{vy:1});burst(b.x,.8,b.z,[1,.6,.15],2,4);if(b.g===SHELL){ring(b.x,b.z,b.g.splash,b.g.c);bang(b.x,b.z,1)}for(const o of [...S.foes])if(!o.dead&&o!==f&&Math.hypot(o.x-b.x,o.z-b.z)<b.g.splash+o.s*.3)strike(o,d*.6,1,true)}
+   if(b.g.splash){fx('flash',b.x,.8,b.z,b.g.splash*.6,.1,[1,.9,.6]);if(R()<.4)fx('fire',b.x,.7,b.z,b.g.splash*.55,.26,b.g.c,{vy:1});burst(b.x,.8,b.z,[1,.6,.15],2,4);if(b.g===SHELL){ring(b.x,b.z,b.g.splash,b.g.c);bang(b.x,b.z,1);if(fu('thunder'))for(const o of near(b.x,b.z,8,f).slice(0,3)){S.arcs.push({a:b.x,b:b.z,c:o.x,d:o.z,t:.18});strike(o,d*.7,2,true)}}for(const o of [...S.foes])if(!o.dead&&o!==f&&Math.hypot(o.x-b.x,o.z-b.z)<b.g.splash+o.s*.3)strike(o,d*.6,1,true)}
    if(pk('frost')&&R()<.2*pk('frost'))f.sl=1.6;if(pk('burn'))f.bt=2;
    if(b.g.arc)for(const o of near(f.x,f.z,4.5,f).slice(0,b.g.arc)){if(S.arcs.length<40)S.arcs.push({a:f.x,b:f.z,c:o.x,d:o.z,t:.09});strike(o,d*.4,2,true)}
    strike(f,d,0,!!b.g.splash);
-   if(!b.bn&&pk('bounce')&&R()<.25*pk('bounce')){const o=near(b.x,b.z-3,6,f).find(o=>o.z<b.z-1.2);if(o){b.bn=1;b.left++;b.vx=(o.x-b.x)/((b.z-o.z)/v(b.g))}}
+   if(!b.bn&&pk('bounce')&&R()<.25*pk('bounce')){const o=near(b.x,b.z-3,6,f).find(o=>o.z<b.z-1.2);if(o){b.bn=1;b.left++;b.vx=(o.x-b.x)/((b.z-o.z)/v(b.g));if(fu('trick'))b.d*=3}}
    if(--b.left<=0){b.dead=true;break}(b.seen||(b.seen=[])).push(f)}}
  keep(S.shots,alive);
 
@@ -1032,7 +1099,7 @@ function step(dt){
  keep(S.goo,alive);
  for(const a of S.arcs)a.t-=dt;keep(S.arcs,lasts);for(const a of S.rings)a.t+=dt*3;keep(S.rings,a=>a.t<1);
  S.bubHit=Math.max(0,(S.bubHit||0)-dt);S.tankK=Math.max(0,(S.tankK||0)-dt);
- if(S.plane){const q=S.plane;q.z-=42*dt;for(const f of q.left)if(!f.gone2&&q.z<f.z){f.gone2=1;if(!f.dead)blast(f.x,f.z,2.6,S.dps*(.5+.25*pk('strike')))}if(q.z<-75){for(const f of q.left)f.gone2=0;S.plane=null}}
+ if(S.plane){const q=S.plane;q.z-=42*dt;for(const f of q.left)if(!f.gone2&&q.z<f.z){f.gone2=1;if(fu('gold')){S.earned+=2+(S.lv/8|0);coins(f.x,f.z,3)}if(!f.dead)blast(f.x,f.z,2.6,S.dps*(.5+.25*pk('strike')))}if(q.z<-75){for(const f of q.left)f.gone2=0;S.plane=null}}
  if(S.dying){const d=S.dying,f=d.f;d.t+=dt;f.hit=Math.sin(d.t*70)>0?.05:-1;if(d.t>d.n*.06){d.n++;bang(f.x+(R()-.5)*f.s*.8,f.z+(R()-.5)*f.s*.5+.5,1+R()*.8,PARTY[R()*2|0],(f.kind==4?2:.6)+R()*f.s*.7);boom(.3,500+R()*500)}
   if(d.t>.5){S.dying=null;S.slowT=Math.min(S.slowT,.25);bang(f.x,f.z,3.6);bang(f.x,f.z,2.4,[1,.8,.3],2.5);ring(f.x,f.z,9,[1,.85,.4]);ring(f.x,f.z,15,[1,.6,.2]);burst(f.x,2,f.z,f.c,40,8);confetti(f.x,f.z,60);coins(f.x,f.z,24);boom(.9,420);if(!calm)shake=.7;S.endless?nextStage():finish(true)}}
  for(const p of S.fx){p.t+=dt;p.y+=p.vy*dt;p.z+=5.2*dt}keep(S.fx,p=>p.t<p.life&&p.z<9);
@@ -1181,7 +1248,7 @@ function extras(){
  for(const b of S.bolts)if(b.hit&&b.x!=null){let x=b.x,y=0;for(let i=0;i<5;i++){const n=(R()-.5)*.8;put(BOX,b.x+n,y+1,b.z,.2,2.2,.2,[.88,.80,1],0,0,1);y+=2}}const rad=.36*Math.sqrt(S.men.length)+.35;
  for(const m of S.marks){const z=S.scroll-m.m;if(z<-74||z>7)continue;const c=m.me?[1,.72,.08]:[.93,.24,.46];for(const k of[-1,1]){put(TUBE,k*(HALF+.2),2.9,z,.28,5.8,.28,WHITE);put(BALL,k*(HALF+.2),5.95,z,.55,.55,.55,c)}
   const al=cl(-(z+3)/9,0,1);if(al>.02)put(GLASS,0,5.25,z,HALF*2+.3,1.2,.18,c,0,0,.3,al*.95);if(al>.6)for(let i=0;i<13;i++)put(BOX,-4.62+i*.77,4.55,z,.4,.24,.2,i%2?WHITE:DARK);put(BOX,0,.02,z,HALF*2,.02,.5,c,0,0,.6)}
- for(const m of S.mines){const w=Math.sin(time*12+m.x)>0;put(TUBE,m.x,.1,m.z,1,.16,1,[.25,.27,.34]);put(TUBE,m.x,.2,m.z,.62,.1,.62,[.42,.45,.54]);put(BALL,m.x,.3,m.z,.28,.24,.28,w?[1,.25,.2]:[.5,.12,.12],0,0,w?1:0)}
+ for(const m of S.mines){const w=Math.sin(time*12+m.x)>0;put(TUBE,m.x,.1,m.z,1,.16,1,[.25,.27,.34]);put(TUBE,m.x,.2,m.z,.62,.1,.62,[.42,.45,.54]);put(BALL,m.x,.3,m.z,.28,.24,.28,fu('ice')?w?[.6,.95,1]:[.2,.5,.8]:w?[1,.25,.2]:[.5,.12,.12],0,0,w?1:0)}
  for(const u of S.tur){const y=(u.up-1)*1.3,sx=Math.sin(u.a),cz=Math.cos(u.a);put(SHADE,u.x,.03,u.z,1.3,.01,1.1,GLOOM,0,0,1,.28);for(let i=0;i<3;i++){const a=i*2.094+.52;put(BOX,u.x+Math.cos(a)*.36,.22+y,u.z+Math.sin(a)*.36,.13,.5,.13,[.30,.32,.40],1.571-a,-.5)}put(TUBE,u.x,.5+y,u.z,.4,.3,.4,[.40,.43,.52]);put(BALL,u.x,.88+y,u.z,.78,.66,.78,[.98,.45,.62]);
   for(const e of[-1,1])put(TUBE,u.x-sx*.6+cz*e*.16,.9+y,u.z-cz*.6-sx*e*.16,.15,.85,.15,DARK,u.a,1.571);put(BALL,u.x+sx*.1,1.2+y,u.z+cz*.1,.16,.16,.16,[.4,1,.7],0,0,1);if(u.k>0)put(BALL,u.x-sx*1.15,.9,u.z-cz*1.15,.4,.4,.4,[1,.9,.6],0,0,1)}
  const nb=S.n>0&&mode!='menu'?(pk('blade')?1+pk('blade'):0)+(S.storm>0?6:0):0;
@@ -1190,7 +1257,7 @@ function extras(){
   for(let i=0;i<18;i++){const u=(time*.9+i/18)%1,a=i*2.4+time*6,q=(1-u)*4.8+.9;put(BALL,h.x+Math.cos(a)*q,1.5-(1-u)*1.1,h.z+Math.sin(a)*q,.25,.25,.25,i%2?[.78,.55,1]:[.5,.82,1],0,0,1)}}
  if(S.lz>0&&S.n>0&&mode=='play'){const a=Math.min(1,S.lz*5),z=-rad-.6;put(GLASS,S.x,.9,z-30,1.1*a,.7*a,60,[1,.30,.42],0,0,1,.42);put(BOX,S.x,.9,z-30,.24*a,.24*a,60,[1,.92,.95],0,0,1);put(BALL,S.x,.9,z,.9*a,.9*a,.9*a,[1,.55,.62],0,0,1)}
  if(S.wall>0&&mode=='play'){const a=Math.min(1,S.wall*3),C=[.35,.70,1];put(GLASS,0,1.3,WALL,HALF*2,2.6*a,.16,C,0,0,1,.36+.06*Math.sin(time*9));for(let i=0;i<4;i++)put(BOX,0,(.3+i*.72+time*.35%.72)*a%2.6,WALL,HALF*2,.05,.2,[.80,.95,1],0,0,1);for(const k of[-1,1])put(TUBE,k*HALF,1.35*a,WALL,.34,2.8*a,.34,WHITE)}
- if(S.nado){const q=S.nado,g=Math.min(1,q.t*4,(q.z+52)*.25);for(let i=0;i<10;i++){const r=(.5+i*.2)*g;put(SHADE,q.x+Math.sin(time*5+i*.7)*.05*i,.25+i*.42,q.z+Math.cos(time*5+i*.7)*.05*i,r*2,.4,r*2,i%2?[.86,.91,.97]:[.66,.74,.84],0,0,.5,.5)}for(let i=0;i<10;i++){const a=time*9+i*.628,h=(i*.37+time*.8)%1,r=(.7+h*2)*g;put(BOX,q.x+Math.cos(a)*r,.3+h*3.8,q.z+Math.sin(a)*r,.2,.2,.2,i%2?[.62,.46,.32]:[.90,.92,.96],a,a)}}
+ if(S.nado){const q=S.nado,g=Math.min(1,q.t*4,(q.z+52)*.25);for(let i=0;i<10;i++){const r=(.5+i*.2)*g;put(SHADE,q.x+Math.sin(time*5+i*.7)*.05*i,.25+i*.42,q.z+Math.cos(time*5+i*.7)*.05*i,r*2,.4,r*2,q.hot?i%2?[1,.62,.16]:[1,.34,.10]:i%2?[.86,.91,.97]:[.66,.74,.84],0,0,q.hot?.9:.5,.5)}for(let i=0;i<10;i++){const a=time*9+i*.628,h=(i*.37+time*.8)%1,r=(.7+h*2)*g;put(BOX,q.x+Math.cos(a)*r,.3+h*3.8,q.z+Math.sin(a)*r,.2,.2,.2,q.hot?[1,.85,.3]:i%2?[.62,.46,.32]:[.90,.92,.96],a,a,q.hot?1:0)}}
  if(S.sand>0&&mode=='play'){const al=Math.min(1,S.sand);for(let i=0;i<8;i++)put(GLASS,0,7,-5-i*6,90,17,.1,[.94,.76,.46],0,0,1,.09*al);for(let i=0;i<70;i++){const a=i*73%101/101,b=i*37%97/97;put(BOX,(a*18+time*(15+b*9))%18-9,.3+b*4.2,-3-(i*59%89/89)*40,1.1,.1,.1,i%3?[1,.93,.72]:[.72,.50,.24],0,0,1)}}
  if(S.mirror>0&&mode=='play')for(let i=0;i<Math.min(28,S.men.length);i++){const m=S.men[i],x=m.x+twinX(),k=i?1:1.35,b=Math.abs(Math.cos(m.f))*.06,c=[.42,.95,1],al=.5*Math.min(1,S.mirror);put(GLASS,x,.62*k+b,m.z,.46*k,.95*k,.34*k,c,0,0,.8,al);put(ORB,x,1.12*k+b,m.z,.46*k,.46*k,.46*k,c,0,0,.8,al)}
  for(const q of S.souls)put(BALL,q.x+(S.x-q.x)*q.t,.8+Math.sin(q.t*3.14)*2.2,q.z*(1-q.t),.42,.42,.42,[.40,.68,1],0,0,.8);
@@ -1371,13 +1438,27 @@ function words(){
 let bar=-1,cn=-1,abK='',nx='',vg=0,dg=false;
 function hud(){const b=S.boss?1-cl(S.boss.hp/S.boss.max,0,1):cl(S.endless?S.stT/leg():S.t/S.len,0,1),m=S.br?S.stage+1:S.scroll|0,k=Math.round(b*200)+(S.boss?1e3:0)+(S.endless?m*1e4:0),play=mode=='play';
  if(play){const a=Math.ceil(S.ab*8)+P.hero;if(a!=abK){abK=a;const i=$('abil').querySelector('i');i.hidden=S.ab<=0;i.textContent=Math.ceil(S.ab);i.style.setProperty('--p',cl(S.ab/(S.abMax||4),0,.996).toFixed(3));$('abil').classList.toggle('on',S.ab<=0)}}
- if(k!=bar){bar=k;$('bar').style.transform=`scaleX(${S.boss?1-b:b})`;$('bar').style.background=S.boss?'var(--red)':'';$('lv').textContent=S.boss&&!S.won?BOSSES[S.boss.kind]:S.br?'Boss '+m:S.endless?num(m)+' m':'Level '+S.lv}
+ if(k!=bar){bar=k;$('bar').style.transform=`scaleX(${S.boss?1-b:b})`;$('bar').style.background=S.boss?'var(--red)':'';$('lv').textContent=S.boss&&!S.won?BOSSES[S.boss.kind]:S.br?'Boss '+m:S.endless?num(m)+' m':S.day?'Today':'Level '+S.lv}
  const c=P.coins+(play&&!S.paid?S.earned:0);if(c!=cn){cn=cn<0?c:cn+Math.sign(c-cn)*Math.min(Math.abs(c-cn),Math.max(1,Math.ceil(Math.abs(c-cn)*.14)));$('coins').textContent=cn<1e5?num(cn):fmt(cn)}
  // who is next to beat on the endless road
  const t=play&&S.endless&&!S.over&&$('menu').hidden?S.marks.find(m=>!m.done):null,x=t?`${t.me?'Your best':iso(t.n)}: ${num(Math.max(1,t.m-S.scroll))} m`:'';if(x!=nx){nx=x;$('next').textContent=x;$('next').hidden=!x}
  const g=play?Math.round(Math.max(S.hurt*3.2,S.warn>0?(.5+.5*Math.sin(time*13))*.75:0)*20)/20:0;vg=g
  const d=S.ding>0;if(d!=dg){dg=d;$('coins').classList.toggle('up',d)}}
-function shop(){SHOP.forEach(([n,f],i)=>{const b=$('buy'+i),c=cost(i);b.disabled=P.coins<c;b.children[1].textContent=f(P.up[i]);b.children[2].textContent=num(c)});const n=claimable();$('bmn').hidden=!n;$('bmn').textContent=n;const q=crates();$('bsn').hidden=!q;$('bsn').textContent=q}
+let again=0,goWord='Start',goalAt={k:'',p:0}; // again: the old level a lost run was on, -1 for today's road
+function goText(){if(paused||mode=='play')return;const lv=again>0?again:P.lv;$('go').innerHTML=(again<0?'Try again':`${goWord} level ${lv}`)+(P.st.r||P.lv>1?`<small>Strength: you ${num(strength())}, road ${num(suits(lv))}</small>`:'')}
+// what is closest: something to collect first, then whatever is nearest to done
+function goals(){const L=[],add=(p,k,bg,icon,text,go)=>L.push({p:cl(p,0,1),k,bg,icon,text,go}),h=HIDS.find(k=>!P.heroes[k]),H=HEROES[h],left=TEN*(P.sc+1)-starSum(),star=`<svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true">${STAR}</svg>`;
+ add(1-left/TEN,'star','#d99a00',star,left>0?`${left} star${left>1?'s':''} to a star chest`:'Your star chest is ready','map');
+ if(h&&(P.coins<H.cost||!P.seen['can-'+h]))add(P.coins/H.cost,'hero-'+h,rgb(H.c),H.ic,P.coins<H.cost?`${num(H.cost-P.coins)} coins until ${H.n} joins`:`${H.n} can join your squad now`,'hero');
+ if(P.lv>3&&P.dr!=today()&&P.seen.road!=today()){const D=dayRoad(),k=PERKS[FUSE[D.f][1]];L.push({p:.999,k:'road',bg:k[1],icon:k[2],text:`Today's road: win a big crate`,sub:`${TWISTS[D.tw][0]}, with ${FUSE[D.f][0].toLowerCase()}`,go:'day'})}
+ const q=(m,go)=>{const M=MIS[m.k];if(!M.max&&m.p<m.n&&m.p>=m.n*.3){const K=PERKS[M.i]||ITEMS[M.i];add(m.p/m.n,go+m.k,K[1],K[2],`${M.t(m.n)}: ${num(m.n-m.p)} to go`,go)}};
+ for(const m of P.day?P.day.m:[])q(m,'day');for(const m of P.week?P.week.m:[])q(m,'week');for(const k in LINES)if(open3(k)&&!LINES[k].v)q({k,p:at(k),n:goal(k)},'line');
+ return L.sort((a,b)=>b.p-a.p)}
+function goalBar(){const b=$('goal');if(mode=='play'){b.hidden=true;return}const g=!P.st.r&&P.lv<2?null:goals()[0];b.hidden=!g;if(!g)return;const from=goalAt.k==g.k?goalAt.p:0;goalAt={k:g.k,p:g.p};b.className=g.p<1?'':'ready';b.innerHTML=`<span style="background:${g.bg}">${g.icon}</span><div><b>${esc(g.text)}</b>${g.sub?`<small>${esc(g.sub)}</small>`:`<div class="pb"><i style="width:${from*100}%"></i></div>`}</div>`;
+ b.onclick=()=>{if(g.k=='road')P.seen={...P.seen,road:today()};if(g.go=='hero')P.seen={...P.seen,['can-'+g.k.slice(5)]:1};if(g.go=='map')mtab='lv';if(['day','week','line'].includes(g.go))qtab=g.go;sheet(g.go=='hero'||g.go=='map'?g.go:'mis',true)};const i=b.querySelector('i');if(i){i.offsetWidth;i.style.width=g.p*100+'%'}}
+// the strongest three: higher tiers first, then higher levels
+const might=k=>(ITEMS[k][4]||0)*2.6+P.items[k],strongest=()=>Object.keys(P.items).filter(k=>P.items[k]).sort((a,b)=>might(b)-might(a)).slice(0,SLOTS),canImprove=()=>{const w=strongest();return w.reduce((a,k)=>a+might(k),0)>P.gear.reduce((a,k)=>a+might(k),0)+.01};
+function shop(){goText();goalBar();const nh=HIDS.find(k=>!P.heroes[k]);$('bhn').hidden=!(nh&&P.coins>=HEROES[nh].cost);$('bgn').hidden=!canImprove();SHOP.forEach(([n,f],i)=>{const b=$('buy'+i),c=cost(i);b.disabled=P.coins<c;b.children[1].textContent=f(P.up[i]);b.children[2].textContent=num(c)});const n=claimable();$('bmn').hidden=!n;$('bmn').textContent=n;const q=crates();$('bsn').hidden=!q;$('bsn').textContent=q}
 $('shop').innerHTML=SHOP.map((s,i)=>`<button id="buy${i}"><b>${s[0]}</b><small></small><span class="c"></span></button>`).join('');
 SHOP.forEach((s,i)=>$('buy'+i).onclick=()=>{if(!pay(cost(i)))return;P.up[i]++;save();chime();if(mode=='menu')S.n=1+P.up[0]+it('tags')*2;shop()});
 // phones can enlarge all text: take back what goes beyond 12% on the play screen and menus, and 20% on the pages that scroll
@@ -1395,30 +1476,35 @@ const corner=menu=>{$('pi').setAttribute('d',menu?'M2 5h9v2.500H2zM17 5h5v2.500h
 function bank(won){if(S.paid)return;S.paid=true;P.coins+=S.earned;P.st.r++;
  if(S.br){S.rec=S.stage>P.rush;P.rush=Math.max(P.rush,S.stage)}
  else if(S.endless){const m=S.scroll|0;S.rec=m>P.best;P.best=Math.max(P.best,m);if(m>=20)P.runs=[...P.runs,{m,h:P.hero,n:S.top,d:today()}].sort((a,b)=>b.m-a.m).slice(0,10)}
- else if(won)P.lv++}
+ else if(S.day){if(won&&P.dr!=today()){P.dr=today();P.box.big++}}
+ else if(won){if(S.lv==P.lv)P.lv++;P.fail=[0,0]}
+ else if(S.t>12)P.fail=[S.lv,P.fail[0]==S.lv?P.fail[1]+1:1]}
+const starsAt=l=>+(P.sr[l-1]||0),starSum=()=>{let n=0;for(const c of P.sr)n+=+c;return n},TEN=10,chestsDue=()=>Math.max(0,(starSum()/TEN|0)-P.sc);
+function setStars(l,n){const a=[...P.sr.padEnd(l,'0')];a[l-1]=n;P.sr=a.join('')}
 const intro=$('sub').textContent;
 const fade=()=>{const f=$('fade');calm||f.animate&&f.animate([{opacity:1},{opacity:0}],{duration:400,easing:'ease'})};
 function headline(t,logo=false){const e=$('ttl');e.textContent=t;e.className=logo?'logo':'';e.offsetWidth;e.classList.add('in')}
-// the road ahead: last level, this one, the next three
-const path=()=>{$('path').innerHTML=[P.lv-1,P.lv,P.lv+1,P.lv+2,P.lv+3].filter(l=>l>0).map(l=>`<i class="${l<P.lv?'past':l==P.lv?'now':''}">${l}</i>`).join('')};
+// the road ahead: last level, this one, the next two
+const path=()=>{const n=chestsDue();$('path').innerHTML=[P.lv-1,P.lv,P.lv+1,P.lv+2].filter(l=>l>0).map(l=>`<i class="${l<P.lv?'past':l==P.lv?'now':''}">${l}</i>`).join('')+(P.lv<2?'':`<b><svg viewBox="0 0 24 24" aria-hidden="true">${STAR}</svg>${starSum()} Map${n?`<em>${n}</em>`:''}</b>`)};
+$('path').onclick=()=>{if(mode=='play'||P.lv<2)return;mtab='lv';sheet('map',true)};
 const ahead=()=>`${THEMES[place(P.lv)].n}. Boss: ${BOSSES[bossOf(P.lv)]}.`;
 const STAR='<path d="M12 1l3.200 7 7.800.8-5.800 5.200 1.700 7.600L12 17.700l-6.900 3.900 1.700-7.600L1 8.800 8.800 8z"/>';
 function menu(k){if(mode=='play'&&flow){flow.l=level;try{localStorage.setItem('roadsquad-flow',JSON.stringify(flow))}catch(e){}}mode=k;if(RW<cv.width)renew=true;practise();if(lateLetters)relabel();corner(true);$('hand').hidden=true;$('stars').hidden=k!='win';show(k!='lose','path');if(k=='menu')fade();
- show(false,'quit','opt','abil','gun','toast','next','share','res','spd');show(true,'tools','shop','end','rush','menu');$('play').className='';$('perks').innerHTML='';vg=0;
+ show(false,'quit','opt','abil','gun','toast','next','share','res','spd','goal');show(true,'tools','shop','end','rush','menu');$('play').className='';$('perks').innerHTML='';vg=0;
  const L=[],was=P.lv;
- if(k=='win'){bank(true);if(was==10||was==15)L.push(`x${topSpeed()} speed unlocked. Tap x${speed()} during a run`);const c=chest();const st=S.n>=S.top*.75?3:S.n>=S.top*.35?2:1;$('stars').innerHTML=[1,2,3].map(i=>`<svg viewBox="0 0 24 24" class="${i<=st?'on':''}">${STAR}</svg>`).join('');$('stars').setAttribute('role','img');$('stars').setAttribute('aria-label',st+' of 3 stars');for(let i=0;i<st;i++)blip(620,980,.1,.07,'sine',.1+i*.22);headline('Road cleared!');$('sub').textContent=`${num(S.n)} of ${num(S.top)} soldiers made it. You earned ${num(S.earned)} coins${c?` and found gear: ${c}`:''}.`}
- if(k=='lose'){bank(false);
+ if(k=='win'){const st=S.n>=S.top*.75?3:S.n>=S.top*.35?2:1,first=!S.day&&S.lv==was,more=S.day?0:Math.max(0,st-(first?0:starsAt(S.lv))),prize=S.day&&P.dr!=today(),due=chestsDue();bank(true);if(first&&(was==10||was==15))L.push(`x${topSpeed()} speed unlocked. Tap x${speed()} during a run`);const c=first||more?chest():null;if(more){setStars(S.lv,st);if(!first){const n=more*(20+S.lv*4);P.coins+=n;L.push(`${more} new star${more>1?'s':''}: ${num(n)} coins`)}}if(prize)L.push('Today\'s road won: a big crate is in the shop');if(chestsDue()>due)L.push('Star chest ready. Open it on the map');$('stars').innerHTML=[1,2,3].map(i=>`<svg viewBox="0 0 24 24" class="${i<=st?'on':''}">${STAR}</svg>`).join('');$('stars').setAttribute('role','img');$('stars').setAttribute('aria-label',st+' of 3 stars');for(let i=0;i<st;i++)blip(620,980,.1,.07,'sine',.1+i*.22);headline('Road cleared!');$('sub').textContent=`${num(S.n)} of ${num(S.top)} soldiers made it. You earned ${num(S.earned)} coins${c?` and found gear: ${c}`:''}.`}
+ if(k=='lose'){bank(false);if(!S.endless&&!S.day&&P.fail[1]>1)L.push(`Next try starts with ${P.fail[1]>2?'two free powers':'a free power'}`);
   if(S.br){headline(S.stage==1?'1 boss beaten':S.stage+' bosses beaten');$('sub').textContent=`${S.rec?'New best!':'Your best is '+P.rush+'.'} You earned ${num(S.earned)} coins${S.loot.length?' and won a '+S.loot.join(' and an '):''}.`}
   else if(S.endless){const m=S.scroll|0;headline(num(m)+' m');$('sub').textContent=`${S.rec?'New best!':'Your best is '+num(P.best)+' m.'} You earned ${num(S.earned)} coins${S.loot.length?' and found '+S.loot.join(', '):''}.`;
    if(S.passed.length)L.push('You passed '+S.passed.slice(-3).map(iso).join(', '));if(P.board.length)L.push(`Number ${1+P.board.filter(b=>b.m>P.best).length} of ${P.board.length+1} on your board`);show(m>=50,'share')}
-  else{headline('Squad down');$('sub').textContent=S.boss?`${BOSSES[S.boss.kind]} still had ${Math.max(1,Math.round(S.boss.hp/S.boss.max*100))}% of its health. You earned ${num(S.earned)} coins.`:`You got ${Math.min(99,Math.round(S.t/S.len*100))}% of the way and earned ${num(S.earned)} coins. Spend them and try again.`}}
+  else{headline('Squad down');$('sub').textContent=S.boss?`${BOSSES[S.boss.kind]} still had ${Math.max(1,Math.round(S.boss.hp/S.boss.max*100))}% of its health. You earned ${num(S.earned)} coins.`:`You got ${Math.min(99,Math.round(S.t/S.len*100))}% of the way and earned ${num(S.earned)} coins. Spend them and try again.`;if(strength()<suits(S.lv)*.93)L.push('Heroes and gear add strength too')}}
  if(k!='menu'&&S.done.length)L.push(S.done.length>1?`${S.done.length} quests done. Rewards are waiting.`:'Quest done: '+S.done[0]);
  dayCheck();save();
  if(k=='menu'){headline('Road squad',true);const d=P.day.m.filter(m=>m.p>=m.n).length,fresh=P.lv<2&&!P.st.r;$('sub').textContent=fresh?intro:ahead();if(!fresh)L.push(d>2?'All daily quests done':`Daily quests: ${d} of 3 done`)}
  path();
  if(P.lv==10||P.lv==15)L.push(`Beat level ${P.lv} to unlock x${P.lv==10?2:3} speed`);L.push(...NEWS.splice(0));
  note2(L.slice(0,4));$('res').hidden=!L.length;
- $('go').textContent=(k=='lose'&&!S.endless?'Retry':'Start')+' level '+P.lv;$('end').firstChild.textContent=k=='lose'&&S.endless&&!S.br?'Run again':'Endless';$('rush').firstChild.textContent=k=='lose'&&S.br?'Fight again':'Boss rush';$('rush').disabled=P.lv<4;$('rush').lastChild.textContent=P.lv<4?'From level 4':P.rush?`Best ${P.rush} boss${P.rush>1?'es':''}`:'';$('end').lastChild.textContent=P.best?'Best '+num(P.best)+' m':'';$('share').textContent='Challenge friends';shop();if(!card&&CARDS.length)nextCard()}
+ again=k=='lose'&&!S.endless?S.day?-1:S.lv<P.lv?S.lv:0:0;goWord=k=='lose'&&!S.endless?'Retry':'Start';$('end').firstChild.textContent=k=='lose'&&S.endless&&!S.br?'Run again':'Endless';$('rush').firstChild.textContent=k=='lose'&&S.br?'Fight again':'Boss rush';$('rush').disabled=P.lv<4;$('rush').lastChild.textContent=P.lv<4?'From level 4':P.rush?`Best ${P.rush} boss${P.rush>1?'es':''}`:'';$('end').lastChild.textContent=P.best?'Best '+num(P.best)+' m':'';$('share').textContent='Challenge friends';shop();if(!card&&CARDS.length)nextCard()}
 // the first time a kind of button, ring or pie is drawn, the phone's graphics chip has to get ready for it, and the whole picture waits. So the buttons of a run are drawn once on the title screen, far too faint to see: first with the ability loading, then with it ready and with the cards to pick from
 let warming=false;const frames=(n,f)=>requestAnimationFrame(()=>n>1?frames(n-1,f):f());
 function dress(){const h=HEROES[P.hero],a=$('abil');a.innerHTML=h.ic+'<i></i>';a.setAttribute('aria-label',h.ab);a.style.background=`rgb(${h.c.map(a=>a*190|0)})`}
@@ -1427,9 +1513,10 @@ function warm(n=0){if(mode=='play'||n>1){cool();practise();return}
  else{$('abil').querySelector('i').hidden=true;$('abil').className='on';$('cards').innerHTML=Object.keys(PERKS).slice(0,3).map(cardOf).join('')}
  frames(8,()=>warm(n+1))}
 function cool(){if(!warming)return;warming=false;document.body.classList.remove('warm');$('abil').className='';$('perks').innerHTML=$('cards').innerHTML=$('gun').textContent='';$('hand').hidden=true;abK='';speedTag()}
-function start(endless=false,br=false){cool();audio();dayCheck();reset(endless===true,br===true);abK='';bar=-1;dress();mode='play';paused=false;flow={t:0,n:0,s:0,w:0,a:0};noTrial();corner(false);show(false,'menu','duel');show(true,'abil','gun','perks');speedTag();S.tx=0;fade();$('hand').hidden=P.st.r>0||P.lv>1;
- banner(S.br?'Boss rush':S.endless?'Endless road':'Level '+S.lv,S.br?'Every boss, one after another':S.tw?TWISTS[S.tw][0]+': '+TWISTS[S.tw][1].toLowerCase():theme.n);blip(200,520,.25,.06,'sine')}
-$('go').onclick=()=>{if(paused){pause(false);return}start()};
+function start(endless=false,br=false,at=0,day=false){cool();audio();dayCheck();reset(endless===true,br===true,at,day===true);const twos=Object.keys(FUSE).filter(fu);abK='';bar=-1;dress();mode='play';paused=false;flow={t:0,n:0,s:0,w:0,a:0};noTrial();corner(false);show(false,'menu','duel');show(true,'abil','gun','perks');speedTag();S.tx=0;fade();$('hand').hidden=P.st.r>0||P.lv>1;
+ if(S.aid)say(`<b>Reinforcements</b> You start with ${S.aid>1?'two free powers':'a free power'}`);for(const f of twos)combine(f);
+ banner(S.br?'Boss rush':S.day?'Today\'s road':S.endless?'Endless road':'Level '+S.lv,S.br?'Every boss, one after another':S.tw?TWISTS[S.tw][0]+': '+TWISTS[S.tw][1].toLowerCase():theme.n);blip(200,520,.25,.06,'sine')}
+$('go').onclick=()=>{if(paused){pause(false);return}again<0?start(false,false,0,true):start(false,false,again)};
 $('end').onclick=()=>start(true);$('rush').onclick=()=>P.lv>3&&start(true,true);
 // abandon the run: pays out like a defeat, then back to the title screen
 // the first tap only asks, so a stray one can't end a long run
@@ -1450,27 +1537,38 @@ const bust=(k,own)=>{const h=HEROES[k]||HEROES.rook,a=rgb(h.c),b=rgb(h.h),ink='#
  cleo:`<path d="M15 66V34C15 6 69 6 69 34v32l-11-7V36H26v23z" fill="${b}"/><path d="M15 42h11v6H15zM15 54h11v6l-11 6zM58 42h11v6H58zM58 54h11v12l-11-6zM24 17h36l4 7H20z" fill="${a}"/><path d="M39 26c-3-9 9-9 6 0l1 6h-8z" fill="#e8443c"/><path d="M28 47l-5 2M56 47l5 2" stroke="${ink}" stroke-width="2.500" stroke-linecap="round"/>`,
  echo:`<path d="M18 50C12 6 72 6 66 50l-5-11H23z" fill="${a}"/><path d="M24 20 19 4l14 10zM60 20l5-16-14 10z" fill="${b}"/><rect x="22" y="39" width="40" height="17" rx="8" fill="${b}"/><path d="M27 43h12" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-opacity=".8"/>`}[k in HEROES?k:'rook']||`<path d="M19 44c-4-18 2-20 1-32l10 8 5-14 8 12 9-13 3 14 11-7c-2 12 4 16-1 32l-5-10H24z" fill="${b}"/>`;
  return`<svg class="bust" viewBox="0 0 84 96" aria-hidden="true"><path fill="${own?'#bfe6fb':'#b9c6d2'}" d="M0 0h84v96H0z"/><path d="M6 96c0-30 14-32 36-32s36 2 36 32z" fill="${a}"/><path d="M4 96c0-26 8-30 18-32v14zM80 96c0-26-8-30-18-32v14z" fill="${b}"/><circle cx="42" cy="46" r="21" fill="#f5c299"/><path d="M35 57q7 5 14 0" fill="none" stroke="${ink}" stroke-width="2.500" stroke-linecap="round"/>${top}<circle cx="35" cy="48" r="3" fill="${ink}"/><circle cx="49" cy="48" r="3" fill="${ink}"/></svg>`};
-let tab='',note='',qtab='day',view='m',copyBox='',cutOff=null;
+let tab='',note='',qtab='day',stab='crate',mtab='lv',view='m',copyBox='',cutOff=null;
 const CROSS='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>';
 const flowText=()=>!flow||!(flow.n>=120)?'<p>Play a run, and how smooth it was shows up here.</p>':`<p>${mode=='play'?'This run so far':'Your last run'}: ${Math.round(flow.n/flow.t)} pictures a second${flow.s?`, ${flow.s} short stop${flow.s>1?'s':''}. The longest took ${flow.w.toFixed(2)} s, ${Math.round(flow.a)} s after the start`:' and no stops'}. Picture level ${(mode=='play'||flow.l==null?level:flow.l)+1} of ${CLARITY.length}, 1 is the finest.</p>`;
 const SHEETS={
- hero:['Heroes',()=>'<p>Your hero leads the squad. Tap the round button during a run to use the ability.</p>'+Object.entries(HEROES).map(([k,h])=>{const l=P.heroes[k]||0,u=upCost(k),s=P.hero==k;return`<div class="hero ${s?'sel':''}">${bust(k,l)}<div><b>${h.n}${l?', level '+l:''}</b><small>${h.ab}: ${h.tx(l||1)}.${h.pk?` Starts every run with ${h.pk=='nado'||h.pk=='laser'?'a ':''}${PERKS[h.pk][0].toLowerCase()}.`:''}</small></div><div>${l?`<button data-use="${k}" ${s?'disabled':''}>${s?'Chosen':'Choose'}</button>${l<IMAX?`<button data-up="${k}" ${P.coins<u?'disabled':''}>Upgrade, ${num(u)} coins</button>`:''}`:`<button data-buy="${k}" ${P.coins<h.cost?'disabled':''}>Unlock, ${num(h.cost)} coins</button>`}</div></div>`}).join('')],
- gear:['Gear',()=>`<p>Wear up to ${SLOTS} items. Bosses and crates drop them, and finding one again makes it stronger.</p><p class="note" role="status">${esc(note)}</p><div id="items">`+Object.keys(ITEMS).filter(k=>!ITEMS[k][4]||P.items[k]).sort((a,b)=>(ITEMS[b][4]||0)-(ITEMS[a][4]||0)).map(k=>{const[n,c,i,f,t]=ITEMS[k],l=P.items[k]||0,s=P.gear.includes(k),p=price(k);
-  return`<div class="item t${t||0} ${s?'sel':''} ${l?'':'no'}"><button class="wear" data-item="${k}" aria-pressed="${s}" ${l?'':'disabled'}><span style="background:${c}">${i}</span><b>${n}</b><small>${f(l||1)}</small><small>${l?`${t?TIER[t]+', level':'Level'} ${l}${s?', wearing':''}`:'Not found yet'}</small></button>${l<IMAX?`<button data-lv="${k}" ${P.coins<p?'disabled':''}>${l?'Upgrade':'Buy'}, ${num(p)}</button>`:'<small class="max">Highest level</small>'}</div>`}).join('')+'</div><button class="wide" data-go="store">See high-tier gear in the shop</button>'],
- mis:['Quests',()=>{dayCheck();
+ hero:['Heroes',()=>{const own=HIDS.filter(k=>P.heroes[k]).sort((a,b)=>(b==P.hero)-(a==P.hero)||P.heroes[b]-P.heroes[a]||HEROES[b].cost-HEROES[a].cost),no=HIDS.filter(k=>!P.heroes[k]);
+  const row=(k,i)=>{const h=HEROES[k],l=P.heroes[k]||0,u=upCost(k),s=P.hero==k;return`<div class="hero slim ${s?'sel':''}">${bust(k,l)}<div><b>${h.n}${l?', level '+l:''}</b><small>${h.ab}: ${h.tx(l||1)}.${h.pk?` Starts with ${h.pk=='nado'||h.pk=='laser'?'a ':''}${PERKS[h.pk][0].toLowerCase()}.`:''}</small>${!l&&!i?`<div class="pb"><i style="width:${Math.min(100,100*P.coins/h.cost)}%"></i></div>`:''}</div><div>${l?`<button data-use="${k}" ${s?'disabled':''}>${s?'Chosen':'Choose'}</button>${l<IMAX?`<button class="pay" data-up="${k}" ${P.coins<u?'disabled':''}>Train, ${num(u)}</button>`:'<button disabled>Highest level</button>'}`:`<button class="pay" data-buy="${k}" ${P.coins<h.cost?'disabled':''}>Unlock, ${num(h.cost)}</button>`}</div></div>`};
+  return`<p>Tap the round button during a run to use the ability. Every hero level makes the whole squad 1% stronger, chosen or not.</p><h3>Yours <small>${own.length} of ${HIDS.length}</small></h3>${own.map(row).join('')}${no.length?`<h3>To unlock</h3>${no.map(row).join('')}`:''}`}],
+ gear:['Gear',()=>{const own=Object.keys(P.items).filter(k=>P.items[k]).sort((a,b)=>might(b)-might(a)),on=P.gear,bag=own.filter(k=>!on.includes(k)),no=Object.keys(ITEMS).filter(k=>!ITEMS[k][4]&&!P.items[k]);
+  const row=k=>{const[n,c,i,f,t]=ITEMS[k],l=P.items[k],s=on.includes(k),p=price(k);return`<div class="git t${t||0} ${s?'sel':''}"><button class="wear" data-item="${k}" aria-pressed="${s}"><span style="background:${c}">${i}</span><div><b>${n} ${l}</b><small>${f(l)}</small></div></button>${l<IMAX?`<button class="pay" data-lv="${k}" aria-label="Upgrade ${n}, ${num(p)} coins" ${P.coins<p?'disabled':''}>${num(p)}</button>`:'<small class="max">Highest level</small>'}</div>`};
+  return`<p>Tap an item to wear it or take it off. Every gear level you own makes the squad 1% stronger, worn or not.</p><p class="note" role="status">${esc(note)}</p><h3>Wearing <small>${on.length} of ${SLOTS}</small></h3>${on.map(row).join('')}${'<div class="empty">Empty place</div>'.repeat(SLOTS-on.length)}${canImprove()?'<button class="wide" data-best="1">Wear my strongest three</button>':''}${bag.length?`<h3>In your bag</h3>${bag.map(row).join('')}`:''}${no.length?`<h3>Not found yet</h3><p>Bosses and crates drop these.</p><div class="bag">${no.map(k=>`<div><span>${ITEMS[k][2]}</span>${ITEMS[k][0]}</div>`).join('')}</div>`:''}<button class="wide" data-go="store">High-tier gear in the shop</button>`}],
+ mis:['Quests',()=>{dayCheck();const at2=m=>m.c?-1:Math.min(1,m.p/m.n),order=l=>[...l].sort((a,b)=>at2(b)-at2(a));
   const row=(id,m,M)=>{const K=PERKS[M.i]||ITEMS[M.i],ok=m.p>=m.n;return`<div class="mis ${ok?'ok':''}"><span style="background:${K[1]}">${K[2]}</span><div><b>${M.t(m.n)}</b><div class="pb"><i style="width:${Math.min(100,100*m.p/m.n)}%"></i></div><small>${m.c?'Reward collected':`${num(Math.min(m.p,m.n))} of ${num(m.n)}`}${m.box?', plus a big crate':''}</small></div>${m.c?'':ok?`<button data-claim="${id}">Collect ${m.r}</button>`:`<span class="c" style="width:auto">${m.r}</span>`}</div>`};
   const prize=(L,id,a,b,c)=>`<div class="mis ${allDone(L)?'ok':''}"><span style="background:#c48a00">${ITEMS.coin[2]}</span><div><b>${L.x?a:b}</b><small>${c}</small></div>${!L.x&&allDone(L)?`<button data-claim="${id}">Open</button>`:''}</div>`;
   const tabs=`<div class="tabs">${[['day','Daily',ripe(P.day)],['week','Weekly',ripe(P.week)],['line','Nonstop',ripeLines().length]].map(([k,n,c])=>`<button data-qt="${k}" aria-pressed="${qtab==k}">${n}${c?`<i>${c}</i>`:''}</button>`).join('')}</div>`,all=ripeIds(),many=all.length>1?`<button class="wide" data-claim="all">Collect all ${all.length}</button>`:'',say=`<p class="note" role="status">${esc(note)}</p>`;
-  if(qtab=='day'){const d=P.day,q=streak(),bonus=40+20*Math.min((P.streak.d==before(d.d)?P.streak.n:0)+1,7);
-   return tabs+`<p>Three new quests in ${inTime(until(1))}. Progress counts in every run.</p>`+many+say+d.m.map((m,i)=>row('d'+i,m,MIS[m.k])).join('')+prize(d,'x','Daily chest opened','Finish all three',d.x?'Come back tomorrow to keep your streak.':`A gear chest and ${bonus} coins`)+`<p>${q?`Streak: ${q} day${q>1?'s':''}. `:''}Finish all three every day and the bonus grows for a week.</p>`}
+  if(qtab=='day'){const d=P.day,q=streak(),bonus=chestPay(nextStreak(d.d));
+   const D=dayRoad(),won=P.dr==today(),pw=PERKS[FUSE[D.f][1]],road=P.lv<4?'':`<div class="mis ${won?'':'ok'}"><span style="background:${pw[1]}">${pw[2]}</span><div><b>Today\'s road</b><small>${TWISTS[D.tw][0]}. You start with ${FUSE[D.f][0].toLowerCase()}. ${won?'Won, come back tomorrow.':'Win it for a big crate.'}</small></div><button data-road="1">Play</button></div>`;
+   return tabs+road+`<p>Three new quests in ${inTime(until(1))}. Progress counts in every run.</p>`+many+say+order(d.m).map(m=>row('d'+d.m.indexOf(m),m,MIS[m.k])).join('')+prize(d,'x','Daily chest opened','Finish all three',d.x?'New quests tomorrow.':`A gear chest and ${bonus} coins`)+`<p>${q?`Streak: ${q} day${q>1?'s':''}. `:''}Finish all three every day and the bonus grows for a week. A missed day halves the streak.</p>`}
   if(qtab=='week'){const w=P.week,left=7-Math.round((new Date(...today().split('-').map((v,i)=>i==1?v-1:+v))-new Date(...w.d.split('-').map((v,i)=>i==1?v-1:+v)))/864e5);
-   return tabs+`<p>Five bigger quests. New ones in ${inTime(until(left))}.</p>`+many+say+w.m.map((m,i)=>row('w'+i,m,MIS[m.k])).join('')+prize(w,'wx','Epic crate opened','Finish all five',w.x?'A new one comes with next week\'s quests.':'An epic crate: '+CRATES.epic[1])}
+   return tabs+`<p>Five bigger quests. New ones in ${inTime(until(left))}.</p>`+many+say+order(w.m).map(m=>row('w'+w.m.indexOf(m),m,MIS[m.k])).join('')+prize(w,'wx','Epic crate opened','Finish all five',w.x?'A new one comes with next week\'s quests.':'An epic crate: '+CRATES.epic[1]())}
   return tabs+'<p>These never run out. Finish one and a bigger one starts right away.</p>'+many+say+Object.keys(LINES).filter(open3).map(k=>{const q=line(k);return{k,p:at(k),n:goal(k),r:LINES[k].r(q.t),box:q.t%4==3}}).sort((a,b)=>Math.min(1,b.p/b.n)-Math.min(1,a.p/a.n)).map(m=>row('q'+m.k,m,MIS[m.k])).join('')}],
- store:['Shop',()=>`<h3>Free crates</h3>`+Object.entries(CRATES).map(([k,[n,t]])=>{const r=ready(k);return`<div class="mis cr ${r?'ok':''}">${crateArt(k)}<div><b>${n}</b><small>${t}</small></div>${r?`<button data-open="${k}">Open${r>1?` (${r})`:''}</button>`:`<small class="wait">${k=='epic'?'Win one in weekly quests or Boss rush':`Free in ${inTime(k=='free'?P.free.s-Date.now():until(1))}`}</small>`}</div>`}).join('')
-  +`<h3>Today's bundles</h3><p>25% cheaper than buying each part. New ones in ${inTime(until(1))}.</p>`+deals().map((d,i)=>{const c=d.c.filter(worth),p=dealPrice(d);return`<div class="deal"><b>${d.n}</b><div class="parts">${(d.x?d.c:c).map(k=>{const r=part(k);return`<div class="t${r.t||0}"><span style="background:${r.bg}">${r.ic}</span><b>${r.n}</b><small>${d.x?'':r.s}</small></div>`}).join('')}</div>${d.x?'<button disabled>Bought. Back tomorrow</button>':p?`<button data-deal="${i}" ${P.coins<p?'disabled':''}><s>${num(dealSum(d))}</s> ${num(p)} coins</button>`:'<button disabled>You already have all of it</button>'}</div>`}).join('')
-  +'<h3>High-tier gear</h3><p>Stronger than anything bosses drop. Each one takes one of your three gear places.</p>'+Object.entries(ITEMS).filter(([,I])=>I[4]).map(([k,[n,c,i,f,t]])=>{const l=P.items[k]||0,p=price(k),s=P.gear.includes(k),no=P.lv<LOCK[t]&&!l;
+ store:['Shop',()=>{const S1={crate:()=>Object.entries(CRATES).map(([k,[n,t]])=>{const r=ready(k);return`<div class="mis cr ${r?'ok':''}">${crateArt(k)}<div><b>${n}</b><small>${t()}</small></div>${r?`<button data-open="${k}">Open${r>1?` (${r})`:''}</button>`:`<small class="wait">${k=='epic'?'Win one in weekly quests or Boss rush':`Free in ${inTime(k=='free'?P.free.s-Date.now():until(1))}`}</small>`}</div>`}).join('')
+  ,deal:()=>`<p>25% cheaper than buying each part. New ones in ${inTime(until(1))}.</p>`+deals().map((d,i)=>{const c=d.c.filter(worth),p=dealPrice(d);return`<div class="deal"><b>${d.n}</b><div class="parts">${(d.x?d.c:c).map(k=>{const r=part(k);return`<div class="t${r.t||0}"><span style="background:${r.bg}">${r.ic}</span><b>${r.n}</b><small>${d.x?'':r.s}</small></div>`}).join('')}</div>${d.x?'<button disabled>Bought. Back tomorrow</button>':p?`<button data-deal="${i}" ${P.coins<p?'disabled':''}><s>${num(dealSum(d))}</s> ${num(p)} coins</button>`:'<button disabled>You already have all of it</button>'}</div>`}).join('')
+  ,gear:()=>`<p>Stronger than anything bosses drop. You can wear three pieces of gear.</p><p class="note" role="status">${esc(note)}</p>`+Object.entries(ITEMS).filter(([,I])=>I[4]).sort((a,b)=>(P.items[a[0]]>=IMAX)-(P.items[b[0]]>=IMAX)).map(([k,[n,c,i,f,t]])=>{const l=P.items[k]||0,p=price(k),s=P.gear.includes(k),no=P.lv<LOCK[t]&&!l;
    return`<div class="hero elite t${t} ${s?'sel':''}"><span class="big" style="background:${c}">${i}</span><div><b>${n}</b><small class="tier">${TIER[t]}${l?', level '+l:''}</small><small>${f(Math.max(1,l))}.${l&&l<IMAX?` Next: ${f(l+1)}.`:''}</small></div><div>${no?`<button disabled>Reach level ${LOCK[t]}</button>`:l<IMAX?`<button data-lv="${k}" ${P.coins<p?'disabled':''}>${l?'Upgrade':'Buy'}, ${num(p)} coins</button>`:'<button disabled>Highest level</button>'}${l?`<button class="plain" data-item="${k}" aria-pressed="${s}">${s?'Take off':'Wear'}</button>`:''}</div></div>`}).join('')
-  +'<h3>Squad uniforms</h3><p>These only change how your soldiers look.</p><div class="suits">'+Object.entries(SUITS).map(([k,[n,p]])=>{const own=!p||P.suits.includes(k),on=P.suit==k;return`<button class="${on?'sel':''}" data-suit="${k}" ${!own&&P.coins<p||on?'disabled':''}>${suitArt(k)}<b>${n}</b><small>${on?'Wearing':own?'Wear':num(p)+' coins'}</small></button>`}).join('')+'</div>'],
+  ,suit:()=>'<p>These only change how your soldiers look.</p><div class="suits">'+Object.entries(SUITS).sort((a,b)=>P.suits.includes(b[0])-P.suits.includes(a[0])).map(([k,[n,p]])=>{const own=!p||P.suits.includes(k),on=P.suit==k;return`<button class="${on?'sel':''}" data-suit="${k}" ${!own&&P.coins<p||on?'disabled':''}>${suitArt(k)}<b>${n}</b><small>${on?'Wearing':own?'Wear':num(p)+' coins'}</small></button>`}).join('')+'</div>'};
+  return`<div class="tabs four">${[['crate','Crates',crates()],['deal','Deals',0],['gear','Gear',0],['suit','Looks',0]].map(([k,n,c])=>`<button data-st="${k}" aria-pressed="${stab==k}">${n}${c?`<i>${c}</i>`:''}</button>`).join('')}</div>`+S1[stab]()}],
+ map:['Map',()=>{const n=chestsDue(),have=starSum(),sv=k=>`<svg viewBox="0 0 24 24" aria-hidden="true" class="${k?'on':''}">${STAR}</svg>`,tabs=`<div class="tabs">${[['lv','Levels',n],['fu','Combos',0],['foe','Enemies',0]].map(([k,t,c])=>`<button data-mt="${k}" aria-pressed="${mtab==k}">${t}${c?`<i>${c}</i>`:''}</button>`).join('')}</div>`;
+  if(mtab=='fu'){const l=Object.keys(FUSE).sort((a,b)=>(P.fu[b]||0)-(P.fu[a]||0)),got=l.filter(k=>P.fu[k]).length;return tabs+`<p>Every power has one partner. Get both in the same run and they do something new. ${got<l.length?'Find all nine for an epic crate.':'You found all nine.'}</p><h3>${got} of ${l.length} found</h3>`+l.map(k=>{const[t,a,b,x]=FUSE[k];return`<div class="mis duo2 ${P.fu[k]?'':'no'}"><div class="two"><span style="background:${PERKS[a][1]}">${PERKS[a][2]}</span><span style="background:${PERKS[b][1]}">${PERKS[b][2]}</span></div><div><b>${t}</b><small>${PERKS[a][0]} and ${PERKS[b][0].toLowerCase()}. ${x}.</small></div></div>`}).join('')}
+  if(mtab=='foe'){const s=Object.keys(LORE).sort((a,b)=>(P.seen[b]||0)-(P.seen[a]||0)),dot=(c,t,x,no)=>`<div class="mis foe ${no?'no':''}"><span style="background:${rgb(c)}"></span><div><b>${t}</b><small>${x}</small></div></div>`,up=t=>t[0].toUpperCase()+t.slice(1);return tabs+'<h3>Bosses</h3>'+BOSSES.map((b,i)=>dot(BOSSC[i],b,`${BOSSTIP[i]}. ${P.lv>i+1?'Beaten':'First met on level '+(i+1)}.`,P.lv<=i)).join('')+'<h3>Enemies</h3>'+s.map(k=>P.seen[k]?dot(KIND[k].c,LORE[k][0],up(LORE[k][1])+'.'):dot([.36,.47,.58],'Not met yet','Play on to find out.',1)).join('')}
+  const chest=`<div class="mis cr ${n?'ok':''}">${crateArt((P.sc+1)%3?'big':'epic')}<div><b>Star chest</b><div class="pb"><i style="width:${n?100:have%TEN*100/TEN}%"></i></div><small>${n?'Ready to open':`${have%TEN} of ${TEN} stars`}. ${(P.sc+1)%3?'Holds a big crate':'This one holds an epic crate'}.</small></div>${n?`<button data-stars="1">Open${n>1?` (${n})`:''}</button>`:''}</div>`;
+  let h='';for(let g=Math.ceil(P.lv/10);g>0;g--){const a=g*10-9;let sum=0,t='';for(let l=a;l<a+10;l++){const s=starsAt(l);sum+=s;t+=`<button data-play="${l}" class="${l==P.lv?'now':''}" ${l>P.lv?'disabled':''} aria-label="Level ${l}${l<P.lv?`, ${s} of 3 stars`:''}">${l}<i>${l<P.lv?sv(s>0)+sv(s>1)+sv(s>2):''}</i></button>`}h+=`<h3>Levels ${a} to ${a+9} <small>${sum} of 30 stars</small></h3><div class="lvs">${t}</div>`}
+  return tabs+chest+'<p>Play any level again for missing stars. Three stars: keep three quarters of your largest squad alive.</p>'+h}],
  rank:['Leaderboard',()=>{const me=myself(),all=[me,...P.board].sort((a,b)=>b[view]-a[view]||b.m-a.m);
   const rows=view=='runs'?P.runs.map((q,i)=>`<li><span class="no">${i+1}</span>${bust(q.h||'rook',1)}<b>${num(q.m)} m<small>${q.n?'Largest squad '+num(q.n):'Endless road'}${q.d?', '+q.d.split('-').reverse().slice(0,2).map(Number).join('/'):''}</small></b></li>`):all.map((e,i)=>`<li ${e.me?'class="me"':''}><span class="no">${i+1}</span>${bust(e.h,1)}<b><bdi>${esc(e.n)}</bdi>${e.me&&tidy(P.name)?'<small>You</small>':''}</b><span class="sc">${view=='m'?(e.m?num(e.m)+' m':'No run'):'Level '+e.l}</span>${e.me?'':`<button data-cut="${e.i}" aria-label="Remove ${esc(e.n)}">${CROSS}</button>`}</li>`);
   return`<label for="nick">Your name on the board</label><input id="nick" maxlength="24" autocomplete="off" value="${esc(P.name)}" placeholder="Type your name">
@@ -1487,11 +1585,11 @@ const SHEETS={
   <label for="mvi">Load a progress code</label><div class="pair"><input id="mvi" autocomplete="off" placeholder="Paste the code"><button id="mvl">Load</button></div>`)]};
 // everything ready to collect on the open quest tab
 const ripeIds=()=>qtab=='line'?ripeLines().map(k=>'q'+k):(qtab=='week'?P.week:P.day).m.flatMap((m,i)=>m.p>=m.n&&!m.c?[(qtab=='week'?'w':'d')+i]:[]);
-setInterval(()=>{if((tab=='store'||tab=='mis')&&!$('sheet').hidden&&$('loot').hidden)sheet()},2e4); // keeps the countdowns moving
+setInterval(()=>{if((tab=='store'&&stab!='suit'||tab=='mis')&&!$('sheet').hidden&&$('loot').hidden)sheet()},2e4); // keeps the countdowns moving
 function sheet(t=tab,fresh=false){tab=t;if(fresh){note='';copyBox='';cutOff=null}const E=$('sheet'),y=fresh?0:E.scrollTop,at=document.activeElement,key=!at||!E.contains(at)?'':at.id?'#'+at.id:Object.entries(at.dataset).map(([k,v])=>`[data-${k}="${v}"]`)[0];
  E.innerHTML=`<header><h2>${SHEETS[t][0]}</h2>${t=='rank'||t=='set'?'':`<span class="coin">${P.coins<1e5?num(P.coins):fmt(P.coins)}</span>`}<button id="shut">Done</button></header>`+SHEETS[t][1]();E.hidden=false;E.scrollTop=y;
  const f=key&&E.querySelector(key);if(f&&!f.disabled)f.focus({preventScroll:true});else if(fresh||key)$('shut').focus({preventScroll:true})}
-$('bh').onclick=()=>sheet('hero',true);$('bg').onclick=()=>sheet('gear',true);$('bm').onclick=()=>{qtab=ripe(P.day)?'day':ripe(P.week)?'week':ripeLines().length?'line':'day';sheet('mis',true)};$('bs').onclick=()=>sheet('store',true);$('lok').onclick=()=>{$('loot').hidden=true;if(!$('sheet').hidden)sheet();else shop()};$('bl').onclick=()=>{view='m';sheet('rank',true)};
+$('bh').onclick=()=>sheet('hero',true);$('bg').onclick=()=>sheet('gear',true);$('bm').onclick=()=>{qtab=ripe(P.day)?'day':ripe(P.week)?'week':ripeLines().length?'line':'day';sheet('mis',true)};$('bs').onclick=()=>{if(crates())stab='crate';sheet('store',true)};$('lok').onclick=()=>{$('loot').hidden=true;if(!$('sheet').hidden)sheet();else shop()};$('bl').onclick=()=>{view='m';sheet('rank',true)};
 $('sheet').addEventListener('input',e=>{if(e.target.id=='nick'){P.name=tidy(e.target.value);save()}});
 $('sheet').addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='code')add();if(e.key=='Enter'&&e.target.id=='mvi')takeCode();if(e.key=='Enter'&&e.target.id=='nick')e.target.blur()});
 $('sheet').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -1500,7 +1598,13 @@ $('sheet').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b
  if(d.use)P.hero=d.use;
  if(d.buy){const h=HEROES[d.buy];if(!pay(h.cost))return;P.heroes={...P.heroes,[d.buy]:1};P.hero=d.buy;chime()}
  if(d.up){const u=upCost(d.up);if(!pay(u))return;P.heroes={...P.heroes,[d.up]:P.heroes[d.up]+1};chime()}
- if(d.go){qtab='day';return sheet(d.go,true)}
+ if(d.go){qtab='day';if(d.go=='store')stab='gear';return sheet(d.go,true)}
+ if(d.st){stab=d.st;note='';$('sheet').scrollTop=0}
+ if(d.mt){mtab=d.mt;$('sheet').scrollTop=0}
+ if(d.stars)starChest();
+ if(d.best)P.gear=strongest();
+ if(d.road){$('sheet').hidden=true;return start(false,false,0,true)}
+ if(d.play){const l=+d.play,s=starsAt(l),old=l<P.lv,tw=twistOf(l);return ask({pic:`<div class="st3">${[1,2,3].map(i=>`<svg viewBox="0 0 24 24" class="${i<=s?'on':''}">${STAR}</svg>`).join('')}</div>`,title:'Level '+l,text:`${THEMES[place(l)].n}. Boss: ${BOSSES[bossOf(l)]}. Road strength ${num(suits(l))}.${tw?` ${TWISTS[tw][0]}: ${TWISTS[tw][1].toLowerCase()}.`:''}${old&&s<3?` Each new star pays ${num(20+l*4)} coins.`:''}`,yes:'Play',no:'Back',onYes(){$('sheet').hidden=true;start(false,false,old?l:0)},onNo(){}})}
  if(d.qt){qtab=d.qt;note=''}
  if(d.open)takeCrate(d.open);
  if(d.deal){const D=deals()[+d.deal],c=dealPrice(D);if(D.x||!c||!pay(c))return;const L=[];for(const p of D.c)if(worth(p)){const q=part(p);give(p);L.push(ITEMS[p]?aGear(p):q)}D.x=true;loot(D.n,'big',L)}
@@ -1543,7 +1647,7 @@ function sane(d){const n=(v,a,b)=>Number.isFinite(v)?Math.round(cl(v,a,b)):a,o={
  const row=e=>e&&e.m>=0&&{i:n(e.i,0,16777215),n:tidy(String(e.n||''))||'Friend',m:n(e.m,0,1e7),l:n(e.l,1,9999),h:Object.hasOwn(HEROES,e.h)?e.h:'rook'};o.board=(Array.isArray(d.board)?d.board:[]).map(row).filter(Boolean).slice(0,100);
  o.runs=(Array.isArray(d.runs)?d.runs:[]).filter(q=>q&&q.m>0).map(q=>({m:n(q.m,0,1e7),h:Object.hasOwn(HEROES,q.h)?q.h:'rook',n:n(q.n,0,1e9),d:/^\d{4}-\d\d-\d\d$/.test(q.d)?q.d:''})).slice(0,10);
  const fine=L=>L&&Array.isArray(L.m)&&typeof L.d=='string'&&L.m.every(m=>m&&Object.hasOwn(MIS,m.k)&&m.n>0&&m.p>=0&&m.r>=0);if(!fine(d.day))o.day=null;if(!fine(d.week))o.week=null;o.deals=null;o.open=null;
- o.q=Object.fromEntries(Object.entries(o.q||{}).filter(([k])=>Object.hasOwn(LINES,k)));o.st={k:n((d.st||{}).k,0,1e9),b:n((d.st||{}).b,0,1e9),r:n((d.st||{}).r,0,1e9)};return o}
+ o.q=Object.fromEntries(Object.entries(o.q||{}).filter(([k])=>Object.hasOwn(LINES,k)));o.sr=String(d.sr||'').replace(/[^0-3]/g,'1').slice(0,o.lv-1).padEnd(o.lv-1,'1');o.sc=n(d.sc,0,[...o.sr].reduce((a,c)=>a+ +c,0)/10|0);o.fu=Object.fromEntries(Object.keys(d.fu||{}).filter(k=>Object.hasOwn(FUSE,k)).map(k=>[k,1]));o.fail=[0,1].map(i=>n((Array.isArray(d.fail)?d.fail:[])[i],0,9999));o.dr=/^\d{4}-\d\d-\d\d$/.test(d.dr)?d.dr:'';o.st={k:n((d.st||{}).k,0,1e9),b:n((d.st||{}).b,0,1e9),r:n((d.st||{}).r,0,1e9)};return o}
 async function fromCode(text){const m=/ROADSQUAD\.([pc][\w-]+)\.([0-9a-z]{4})/.exec(String(text).replace(/\s+/g,''));if(!m||sumOf(m[1])!=m[2])return null;
  try{let b=Uint8Array.from(atob(m[1].slice(1).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt());if(m[1][0]=='c')b=await packed(b,false);return sane(JSON.parse(new TextDecoder().decode(b)))}catch(e){return null}}
 async function giveCode(){const t=await toCode(),ok=await toClipboard(t);note=ok?'Copied. Paste it in Settings on the other phone or in the app.':'Copy this code:';copyBox=ok?'':t;sheet('set');$('sheet').querySelector('.note').scrollIntoView({block:'center'});if(!ok){$('copy').focus();$('copy').select()}}
@@ -1557,7 +1661,7 @@ self.appBack=()=>{if(!$('loot').hidden)$('lok').click();else if(card)answer('onN
 const CARDS=[];let card=null;
 function ask(c){CARDS.push(c);if(!card)nextCard()}
 function nextCard(){card=CARDS.shift()||null;$('duel').hidden=true;if(!card)return;$('db').innerHTML=card.pic;$('dt').textContent=card.title;$('dp').textContent=card.text;$('dy').textContent=card.yes;$('dn').textContent=card.no;$('duel').offsetWidth;$('duel').hidden=false}
-const answer=k=>{const c=card;if(!c)return;card=null;$('duel').hidden=true;c[k]();if(mode!='play'&&!card)nextCard()};
+const answer=k=>{const c=card;if(!c||asking&&performance.now()-asked<450)return;card=null;$('duel').hidden=true;c[k]();if(mode!='play'&&!card)nextCard()};
 $('dy').onclick=()=>answer('onYes');$('dn').onclick=()=>answer('onNo');
 const stopRun=()=>{if(mode=='play'&&!S.over){settle();bank(false);paused=false}};
 function fromLink(){const e=incoming(location.hash);if(!e||e.mine||P.duel==e.code)return;if(mode=='play')pause(true);const run=e.m>=30,seen=()=>{P.duel=e.code;save()};
@@ -1565,11 +1669,11 @@ function fromLink(){const e=incoming(location.hash);if(!e||e.mine||P.duel==e.cod
   yes:run?'Take the challenge':'Play',no:'Later',onYes(){seen();$('sheet').hidden=true;stopRun();start(run)},onNo(){seen();if(mode!='play')shop()}})}
 function cutOffRun(o){waiting=o;const q=o.r,cash=()=>{waiting=null;P.coins+=o.c;if(o.m){P.best=Math.max(P.best,o.m);if(o.m>=20)P.runs=[...P.runs,{m:o.m,h:q.hero,n:q.top,d:today()}].sort((a,b)=>b.m-a.m).slice(0,10)}save()};
  ask({pic:bust(q.hero,1),title:'Your run is safe',text:q.br?`You were at boss ${q.stage+1} with ${num(q.n)} soldiers when the game closed.`:q.endless?`You were at ${num(o.m)} m with ${num(q.n)} soldiers when the game closed.`:`You were on level ${q.lv} with ${num(q.n)} soldiers when the game closed.`,yes:'Continue run',no:`End it, take ${num(o.c)} coins`,
-  onYes(){waiting=null;if(P.heroes[q.hero])P.hero=q.hero;start(q.endless,!!q.br);Object.assign(S,q,{wave:2.5,next:Math.max(2,q.next)});delete S.hero;S.off=q.off||0;look(S.lv+S.off);for(const m of S.marks)m.done=S.scroll>=m.m;chips();gunText();bar=-1;banner('Run continued',q.br?'Boss '+(q.stage+1):q.endless?num(o.m)+' m':'Level '+q.lv);save()},
+  onYes(){waiting=null;if(P.heroes[q.hero])P.hero=q.hero;start(q.endless,!!q.br);Object.assign(S,q,{wave:2.5,next:Math.max(2,q.next)});delete S.hero;S.off=q.off||0;S.lead=lead(q.endless?10:q.lv);look(S.lv+S.off);for(const m of S.marks)m.done=S.scroll>=m.m;chips();gunText();bar=-1;banner('Run continued',q.br?'Boss '+(q.stage+1):q.endless?num(o.m)+' m':'Level '+q.lv);save()},
   onNo(){cash();menu('menu');note2([`You got ${num(o.c)} coins`]);$('res').hidden=false}})}
 addEventListener('hashchange',fromLink);
 
-function pause(v){if(mode!='play'||S.over||picking||v==paused)return;paused=v;$('menu').hidden=!v;show(!v,'shop','tools','end','rush');$('play').className=v?'one':'';speedTag();show(false,'share','res');show(v,'quit','opt');show(!v,'abil','gun','perks');if(v){quitAt=0;$('quit').textContent='Quit to main menu';save();headline('Paused');show(false,'path','stars');$('sub').textContent='Your squad is holding position. If you quit, this run ends but you keep its coins.';$('go').textContent='Resume'}}
+function pause(v){if(mode!='play'||S.over||picking||asking||v==paused)return;paused=v;$('menu').hidden=!v;show(!v,'shop','tools','end','rush');if(v)$('goal').hidden=true;$('play').className=v?'one':'';speedTag();show(false,'share','res');show(v,'quit','opt');show(!v,'abil','gun','perks');if(v){quitAt=0;$('quit').textContent='Quit to main menu';save();headline('Paused');show(false,'path','stars');$('sub').textContent='Your squad is holding position. If you quit, this run ends but you keep its coins.';$('go').textContent='Resume'}}
 $('pause').onclick=()=>mode=='play'?pause(!paused):sheet('set',true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause(true);save();AC&&AC.suspend()}else{if(sick<5)peek=peekGap=2;AC&&audio()}});
 const mute=()=>{$('wave').style.display=P.mute?'none':''};
@@ -1651,7 +1755,7 @@ function boot(d){load(d);detail();const o=P.open;P.open=null;const whole=o&&o.r&
  // one time only: an update on 29 December cut off endless runs before they could pay out
  if(!P.gift){P.gift=1;if(P.best>=300||P.lv>=5){P.coins+=1500;NEWS.push('1,500 coins for runs the update cut off')}save()}
  reset();mute();menu('menu');if(whole)cutOffRun(o);fromLink();
- if(P.ver<2){if(P.st.r||P.lv>1)ask({pic:crateArt('epic'),title:'Big update',text:'New: a shop with free crates, weekly and nonstop quests, Boss rush, 2 heroes, 3 places, 2 bosses and more. Beat level 10 for x2 speed, level 15 for x3.',yes:'Open the shop',no:'Later',onYes(){sheet('store',true)},onNo(){}});P.ver=2;save()}
+ if(P.ver<3){if(P.st.r||P.lv>1)ask({pic:crateArt('epic'),title:'Big update',text:`New: a road map with stars and chests, powers that combine, a second chance in a run, and one special road a day. Your ${num(starSum())} levels already count as stars.`,yes:'Show me the map',no:'Later',onYes(){mtab='lv';sheet('map',true)},onNo(){}});P.ver=3;save()}
  if(self.ROADAPP&&!P.seen.app){P.seen={...P.seen,app:1};save();if(P.lv<2&&!P.coins)ask({pic:bust('rook',1),title:'Played before?',text:'Bring your level, coins and heroes along. In the link version, open Settings and tap Copy my progress code. Then paste it here.',yes:'Paste my code',no:'Start fresh',onYes(){sheet('set',true);$('mvi').scrollIntoView({block:'center'});$('mvi').focus()},onNo(){}})}
  gl?begin():wake(begin)}
 function begin(){initGL();resize();
@@ -1660,7 +1764,7 @@ function begin(){initGL();resize();
  // a preview scene behind the title
  if(mode=='menu'){S.items.push({kind:'gate',x:LANE,z:-17,v:12,step:9e9,acc:0,hit:0});for(let i=0;i<9;i++)foe('walker',lane(-1,3.6),-15-i*2.2);S.foes.length=6;foe('slime',-3.2,-12);foe('goblin',2.6,-24);foe('bomber',-1.4,-14);foe('shield',-2.6,-17);foe('brute',-1.6,-20);S.foes.forEach(f=>f.v=0);S.items.length=1;}
  requestAnimationFrame(frame)}
-self.game={fitAll,get clarity(){return{drilled,drillError:self.drillError,look:P.look,part:RW/cv.width,trial,trials,level,fixed,DPR,sick,asks,plain:P.plain,shadow:gfx.shadow,drawn:mesh.map(m=>m.c)}},pace,detail,toCode,fromCode,sane,get S(){return S},bump,claim,deals,dealPrice,crack,loot,roll,LINES,WEEK,SUITS,BUNDLES,speed,topSpeed,weekOf,price,get waiting(){return waiting},get card(){return card},save,get P(){return P},get mode(){return mode},step,start,ability,chips,cost,sheet,render,hud,reset,menu,pause,dayCheck,track,today,before,pack,unpack,merge,incoming,invite,fromLink,tidy,bake,LOOPS,foe,item,bossStep,look,get theme(){return theme},GUNS,PERKS,HEROES,ITEMS,MIS,BOSSES,TWISTS,frame};
+self.game={fitAll,pickNow:()=>pick(),strength,lead,suits,WANT,FUSE,MATE,dayRoad,setStars,starSum,chestsDue,combine,fused,offer,down,get asking(){return asking},get clarity(){return{drilled,drillError:self.drillError,look:P.look,part:RW/cv.width,trial,trials,level,fixed,DPR,sick,asks,plain:P.plain,shadow:gfx.shadow,drawn:mesh.map(m=>m.c)}},pace,detail,toCode,fromCode,sane,get S(){return S},bump,claim,deals,dealPrice,crack,loot,roll,LINES,WEEK,SUITS,BUNDLES,speed,topSpeed,weekOf,price,get waiting(){return waiting},get card(){return card},save,get P(){return P},get mode(){return mode},step,start,ability,chips,cost,sheet,render,hud,reset,menu,pause,dayCheck,track,today,before,pack,unpack,merge,incoming,invite,fromLink,tidy,bake,LOOPS,foe,item,bossStep,look,get theme(){return theme},GUNS,PERKS,HEROES,ITEMS,MIS,BOSSES,TWISTS,frame};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 }
 </script>
