@@ -1,0 +1,34 @@
+12-30 05:40:05.686 I/ActivityTaskManager(  515): START u0 {flg=0x10000000 cmp=com.roadsquad.game/.Main} from uid 2000
+12-30 05:40:05.692 D/CoreBackPreview(  515): Window{264929c u0 Splash Screen com.roadsquad.game}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@9f6602b, mPriority=0}
+12-30 05:40:05.698 I/ActivityManager(  515): Start proc 7617:com.roadsquad.game/u0a177 for next-top-activity {com.roadsquad.game/com.roadsquad.game.Main}
+12-30 05:40:05.702 I/.roadsquad.game( 7617): Using CollectorTypeCC GC.
+12-30 05:40:05.702 W/.roadsquad.game( 7617): Unexpected CPU variant for x86: x86_64.
+12-30 05:40:05.702 W/.roadsquad.game( 7617): Known variants: atom, sandybridge, silvermont, kabylake, default
+12-30 05:40:05.761 D/nativeloader( 7617): Configuring classloader-namespace for other apk /data/app/~~7_MyxsbEXyB3S4CdhHP6Fg==/com.roadsquad.game-zDqRIwKiz63A9ikoHbXPAg==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~7_MyxsbEXyB3S4CdhHP6Fg==/com.roadsquad.game-zDqRIwKiz63A9ikoHbXPAg==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.roadsquad.game
+12-30 05:40:05.778 V/GraphicsEnvironment( 7617): ANGLE Developer option for 'com.roadsquad.game' set to: 'default'
+12-30 05:40:05.778 V/GraphicsEnvironment( 7617): ANGLE GameManagerService for com.roadsquad.game: false
+12-30 05:40:05.786 I/WebViewFactory( 7617): Loading com.google.android.webview version 109.0.5414.123 (code 541412337)
+12-30 05:40:05.791 W/.roadsquad.game( 7617): Entry not found
+12-30 05:40:05.792 D/nativeloader( 7617): Configuring classloader-namespace for other apk /data/app/~~XFjpt5BEex7vCKwZeI6hyQ==/com.google.android.trichromelibrary_541412337-5P0e696RrJ7f16-xNZE1Jw==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~q8eBUZ1YgywA3kkghg_TvA==/com.google.android.webview-fQG4T4j46PzlRr_0Z5yXrA==/lib/x86_64:/data/app/~~q8eBUZ1YgywA3kkghg_TvA==/com.google.android.webview-fQG4T4j46PzlRr_0Z5yXrA==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~XFjpt5BEex7vCKwZeI6hyQ==/com.google.android.trichromelibrary_541412337-5P0e696RrJ7f16-xNZE1Jw==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-30 05:40:05.801 D/nativeloader( 7617): Configuring classloader-namespace for other apk /data/app/~~q8eBUZ1YgywA3kkghg_TvA==/com.google.android.webview-fQG4T4j46PzlRr_0Z5yXrA==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~q8eBUZ1YgywA3kkghg_TvA==/com.google.android.webview-fQG4T4j46PzlRr_0Z5yXrA==/lib/x86_64:/data/app/~~q8eBUZ1YgywA3kkghg_TvA==/com.google.android.webview-fQG4T4j46PzlRr_0Z5yXrA==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~XFjpt5BEex7vCKwZeI6hyQ==/com.google.android.trichromelibrary_541412337-5P0e696RrJ7f16-xNZE1Jw==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+12-30 05:40:05.843 I/cr_VariationsUtils( 7617): Failed reading seed file "/data/user/0/com.roadsquad.game/app_webview/variations_seed_new"
+12-30 05:40:05.879 I/ActivityManager(  515): Start proc 7646:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i13 for  {com.roadsquad.game/org.chromium.content.app.SandboxedProcessService0:0}
+12-30 05:40:05.897 W/chromium( 7617): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-30 05:40:05.947 I/cr_WebViewApkApp( 7646): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-30 05:40:06.013 D/CoreBackPreview(  515): Window{640d3b6 u0 com.roadsquad.game/com.roadsquad.game.Main}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8fa6824, mPriority=0}
+12-30 05:40:06.476 I/ActivityTaskManager(  515): Displayed com.roadsquad.game/.Main: +786ms
+12-30 05:40:06.498 I/GoogleInputMethodService( 2582): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.roadsquad.game fieldId=-1 fieldName=null extras=null}, false)
+12-30 05:40:07.015 D/CoreBackPreview(  515): Window{264929c u0 Splash Screen com.roadsquad.game EXITING}: Setting back callback null
+12-30 05:40:07.022 W/InputManager-JNI(  515): Input channel object '264929c Splash Screen com.roadsquad.game (client)' was disposed without first being removed with the input manager!
+12-30 05:40:10.231 I/chromium( 7646): [INFO:audio_latency.cc(179)] audioHardwareBufferSize = 2116
+12-30 05:40:10.408 D/.roadsquad.game( 7617): PlayerBase::PlayerBase()
+12-30 05:40:23.616 W/ActivityTaskManager(  515): Activity top resumed state loss timeout for ActivityRecord{696ab6e u0 com.roadsquad.game/.Main} t22}
+12-30 05:40:23.839 W/A       ( 1824): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-30 05:40:32.029 I/ActivityManager(  515): Force stopping com.roadsquad.game appid=10177 user=0: from pid 7741
+12-30 05:40:32.029 I/ActivityManager(  515): Killing 7617:com.roadsquad.game/u0a177 (adj 700): stop com.roadsquad.game due to from pid 7741
+12-30 05:40:32.030 I/ActivityManager(  515): Killing 7646:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a177i13 (adj 0): isolated not needed
+12-30 05:40:32.030 W/ActivityTaskManager(  515): Force removing ActivityRecord{696ab6e u0 com.roadsquad.game/.Main} t22 f}}: app died, no saved state
+12-30 05:40:32.030 W/InputManager-JNI(  515): Input channel object '640d3b6 com.roadsquad.game/com.roadsquad.game.Main (client)' was disposed without first being removed with the input manager!
+12-30 05:40:32.030 W/UsageStatsService(  515): Unexpected activity event reported! (com.roadsquad.game/com.roadsquad.game.Main event : 23 instanceId : 197477097)
+12-30 05:40:32.036 D/CarrierSvcBindHelper( 1065): onHandleForceStop: [com.roadsquad.game]
+12-30 05:40:32.049 V/ActivityManager(  515): Got obituary of 7617:com.roadsquad.game
