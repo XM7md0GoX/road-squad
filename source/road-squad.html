@@ -199,7 +199,7 @@ button{transition:transform .07s,filter .07s}button:active{filter:brightness(.94
 #bmn,#bsn{position:absolute;right:-3px;top:-8px;min-width:26px;height:26px;border-radius:13px;background:var(--red);font-style:normal;font-size:calc(16px*var(--t,1));line-height:26px;padding:0 6px}
 #play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px 10px}
 #play #go{grid-column:2;grid-row:1/3}#play.one #go{grid-column:1/3;min-height:66px}
-#rush{background:#7a3fe0;border-radius:18px;padding:6px;font-size:calc(21px*var(--t,1));line-height:1.1;box-shadow:0 6px 0 #4a2394;margin-bottom:6px;background-image:linear-gradient(#ffffff4d,#ffffff00 56%)}#rush:active{transform:translateY(4px);box-shadow:none}#rush:disabled{filter:saturate(.35);cursor:default}
+#rush{background:#7a3fe0;border-radius:18px;padding:6px;font-size:calc(21px*var(--t,1));line-height:1.1;box-shadow:0 6px 0 #4a2394;margin-bottom:6px;background-image:linear-gradient(#ffffff4d,#ffffff00 56%)}#rush:active{transform:translateY(4px);box-shadow:none}#go:disabled,#end:disabled{filter:grayscale(.8);opacity:.75}#rush:disabled{filter:saturate(.35);cursor:default}
 #end,#rush{min-height:52px}#rush small{display:block;font-size:calc(14px*var(--t,1));margin-top:2px}#rush small:empty{display:none}
 #spd{position:fixed;right:14px;top:64px;width:58px;height:44px;border-radius:12px;background:var(--ink);font-size:calc(22px*var(--t,1));box-shadow:inset 0 2px 0 #ffffff24,0 3px 0 #06182a}
 #spd.fast{background:var(--gold);color:var(--ink);box-shadow:inset 0 2px 0 #ffffff70,0 3px 0 #c98a06}
@@ -408,8 +408,7 @@ function musicTick(){if(!AC||!mus)return;const on=P.tunes,now=AC.currentTime,wan
 const chime=()=>{const f=430+R()*90;blip(f,f*2,.13,.05,'sine')};
 
 /* ---------- WebGL: instanced boxes, balls and tubes ---------- */
-let cv=$('gl');const open3d=smooth=>cv.getContext('webgl2',{alpha:false,antialias:smooth,premultipliedAlpha:true,powerPreference:'high-performance'});let gl=open3d(P.plain!=new Date().toDateString());
-if(!gl){$('sub').textContent='This game needs WebGL 2, which this browser has turned off. Try another browser.';$('go').disabled=true}
+let cv=$('gl');const open3d=smooth=>{try{return cv.getContext('webgl2',{alpha:false,antialias:smooth,premultipliedAlpha:true,powerPreference:'high-performance'})}catch(e){return null}};let gl=open3d(P.plain!=new Date().toDateString());
 const N=16;let VP=new Float32Array(16),W=1,H=1,DPR=1,prog,mesh=[],turn=0,turns=0;
 // kind: 0 box, 1 ball, 2 tube, 3 square pyramid, 4 cone, 5 flat disc, 6 star. d: 0 normal, 1 extra smooth, 2 for small or distant parts, 3 for shadows, 4 for tiny boxes
 function geo(kind,d){const v=[],ix=[];
@@ -1299,7 +1298,7 @@ function shot(b){const g=b.g,x=b.x,z=b.z,w=g.s*1.45,l=g.len*1.9;
  if(g.pierce){put(BALL,x,.75,z,w,w,l,g.c,0,0,1);put(BALL,x,.75+w*.35,z,w*.5,w*.4,l*.72,WHITE,0,0,1);return}
  put(BALL,x,.72,z+.03,w*1.45,w,l*1.16,[g.c[0]*.80,g.c[1]*.50,g.c[2]*.30],0,0,1);put(BALL,x,.75+w*.3,z,w,w*.8,l,g.c,0,0,1)}
 let fogK=0;const STARC=[[1,.95,.62],[1,.74,.12]];
-function render(){
+function render(){if(!gl)return;
  for(const m of mesh)m.c=0;gc=0;
  cam.x+=(S.x*.28-cam.x)*.12;cam.f+=((S.slowT>0?1:0)-cam.f)*(S.slowT>0?.1:.07);if(cam.f<.002)cam.f=0;const q=shake>0?shake*.5:0;camera((R()-.5)*q,(R()-.5)*q);
  scenery();air();const men=S.men;for(let i=0;i<men.length;i++)i?soldier(men[i],S.gun):hero(men[i]);for(const f of S.foes)drawFoe(f);if(S.dying)drawFoe(S.dying.f);extras();effects();
@@ -1332,7 +1331,13 @@ function render(){
 let peek=2,peekGap=2,sick=0;const DOT=new Uint8Array(4);
 function seen3d(){let fine=gl.isContextLost();for(const y of[.93,.62,.3])if(!fine){gl.readPixels(cv.width/2|0,cv.height*y|0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,DOT);fine=DOT[0]+DOT[1]+DOT[2]>0}
  if(fine){peek=peekGap=Math.min(3600,peekGap*4);return}
- if(++sick<4)resize();else if(sick==4){P.plain=new Date().toDateString();const c=cv.cloneNode();cv.replaceWith(c);cv=c;gl=open3d(false);hookUp();initGL();resize()}else peek=1e9}
+ if(++sick<4)resize();else if(sick==4){P.plain=new Date().toDateString();const c=cv.cloneNode();cv.replaceWith(c);cv=c;gl=open3d(false);hookUp();gl?(initGL(),resize()):wake(()=>{initGL();resize()})}else peek=1e9}
+// right after a phone wakes up it can refuse the 3D drawing for a moment: ask again for half a minute before giving up
+let asks=0;const REST=[300,700,1500,2500,4000,6000,8000,9000];
+function wake(then){const t=$('sub').textContent;for(const b of['go','end','rush'])$(b).disabled=true;
+ (function again(){if(asks>=REST.length){$('sub').textContent="The 3D picture can't start. Close the game and open it again. If that doesn't help, WebGL 2 is turned off here: try another browser.";fitAll();return}
+  if(asks==3){$('sub').textContent='Starting the 3D picture...'}
+  setTimeout(()=>{const c=cv.cloneNode();cv.replaceWith(c);cv=c;gl=open3d(asks++<4);hookUp();if(!gl)return again();for(const b of['go','end'])$(b).disabled=false;$('rush').disabled=P.lv<4;if(asks>3)$('sub').textContent=t;then()},REST[asks])})()}
 function words(){
  for(const m of S.marks){const z=S.scroll-m.m;if(z<-74||z>2)continue;const a=proj(0,5.25,z),t=`${m.me?'Your best':iso(m.n)}  ${num(m.m)} m`;word(t,a[0],a[1],Math.max(13,fit(t,a[2]*.86,a[2]*8.6)),'#fff',cl(-(z+3)/9,0,1))}
  for(const i of S.items){if(i.z>4)continue;const g=i.kind=='gate'||i.kind=='mult',a=proj(i.x,g?1.5:1.05,i.z+(g?0:.9)),z=a[2];
@@ -1588,13 +1593,14 @@ function boot(d){load(d);detail();const o=P.open;P.open=null;const whole=o&&o.r&
  reset();mute();menu('menu');if(whole)cutOffRun(o);fromLink();
  if(P.ver<2){if(P.st.r||P.lv>1)ask({pic:crateArt('epic'),title:'Big update',text:'New: a shop with free crates, weekly and nonstop quests, Boss rush, 2 heroes, 3 places, 2 bosses and more. Beat level 10 for x2 speed, level 15 for x3.',yes:'Open the shop',no:'Later',onYes(){sheet('store',true)},onNo(){}});P.ver=2;save()}
  if(self.ROADAPP&&!P.seen.app){P.seen={...P.seen,app:1};save();if(P.lv<2&&!P.coins)ask({pic:bust('rook',1),title:'Played before?',text:'Bring your level, coins and heroes along. In the link version, open Settings and tap Copy my progress code. Then paste it here.',yes:'Paste my code',no:'Start fresh',onYes(){sheet('set',true);$('mvi').scrollIntoView({block:'center'});$('mvi').focus()},onNo(){}})}
- if(!gl)return;initGL();resize();
+ gl?begin():wake(begin)}
+function begin(){initGL();resize();
  if(document.fonts){document.fonts.load(`${LB}px "Lilita One"`).then(q=>q.length&&relabel()).catch(()=>{});document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',relabel)}addEventListener('resize',()=>{resize();fitAll()});
  setTimeout(tuneUp,500);
  // a preview scene behind the title
- S.items.push({kind:'gate',x:LANE,z:-17,v:12,step:9e9,acc:0,hit:0});for(let i=0;i<9;i++)foe('walker',lane(-1,3.6),-15-i*2.2);S.foes.length=6;foe('slime',-3.2,-12);foe('goblin',2.6,-24);foe('bomber',-1.4,-14);foe('shield',-2.6,-17);foe('brute',-1.6,-20);S.foes.forEach(f=>f.v=0);S.items.length=1;
+ if(mode=='menu'){S.items.push({kind:'gate',x:LANE,z:-17,v:12,step:9e9,acc:0,hit:0});for(let i=0;i<9;i++)foe('walker',lane(-1,3.6),-15-i*2.2);S.foes.length=6;foe('slime',-3.2,-12);foe('goblin',2.6,-24);foe('bomber',-1.4,-14);foe('shield',-2.6,-17);foe('brute',-1.6,-20);S.foes.forEach(f=>f.v=0);S.items.length=1;}
  requestAnimationFrame(frame)}
-self.game={fitAll,get clarity(){return{level,fixed,DPR,sick,plain:P.plain,shadow:gfx.shadow,drawn:mesh.map(m=>m.c)}},pace,detail,toCode,fromCode,sane,get S(){return S},bump,claim,deals,dealPrice,crack,loot,roll,LINES,WEEK,SUITS,BUNDLES,speed,topSpeed,weekOf,price,get waiting(){return waiting},get card(){return card},save,get P(){return P},get mode(){return mode},step,start,ability,chips,cost,sheet,render,hud,reset,menu,pause,dayCheck,track,today,before,pack,unpack,merge,incoming,invite,fromLink,tidy,bake,LOOPS,foe,item,bossStep,look,get theme(){return theme},GUNS,PERKS,HEROES,ITEMS,MIS,BOSSES,TWISTS,frame};
+self.game={fitAll,get clarity(){return{level,fixed,DPR,sick,asks,plain:P.plain,shadow:gfx.shadow,drawn:mesh.map(m=>m.c)}},pace,detail,toCode,fromCode,sane,get S(){return S},bump,claim,deals,dealPrice,crack,loot,roll,LINES,WEEK,SUITS,BUNDLES,speed,topSpeed,weekOf,price,get waiting(){return waiting},get card(){return card},save,get P(){return P},get mode(){return mode},step,start,ability,chips,cost,sheet,render,hud,reset,menu,pause,dayCheck,track,today,before,pack,unpack,merge,incoming,invite,fromLink,tidy,bake,LOOPS,foe,item,bossStep,look,get theme(){return theme},GUNS,PERKS,HEROES,ITEMS,MIS,BOSSES,TWISTS,frame};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 }
 </script>
