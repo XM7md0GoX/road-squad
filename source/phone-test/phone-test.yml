@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: ${{ github.ref_name == 'phone-diag' && fromJSON('[36, 361, 362]') || fromJSON('[30, 33, 35, 36]') }}
+        api: ${{ github.ref_name == 'phone-diag' && fromJSON('[36, 361, 362]') || fromJSON(github.event.head_commit.message == 'Test Android 14 and 15 again' && '[34, 35]' || '[30, 33, 34, 35, 36]') }}
     steps:
       - uses: actions/checkout@v6
       - name: Let the virtual phone use the processor directly
