@@ -28,6 +28,7 @@ def page(src,v,where=None):
     r('initial-scale=1,user-scalable=no"','initial-scale=1,user-scalable=no,viewport-fit=cover"')
     r('<button id="mvl">Load</button></div>`)]};','<button id="mvl">Load</button></div>`)+ROADNOTE()]};')
     r('self.game={fitAll,','self.game={note2,fitAll,')
+    js=s[s.rindex('<script>'):];names=re.findall(r'^(?:async )?function\s+([\w$]+)',js,re.M);double={n for n in names if names.count(n)>1};assert not double,('declared twice, the second would silently replace the first',double)
     i=s.rindex('<script>');s=s[:i]+'<script>\n'+near('updates.js')+'</script>\n'+s[i:] # before the game, so updates still arrive if the game itself can't start
     i=s.rindex('</script>')+9 # a full-screen window isn't resized for the keyboard, so the box being typed in moves to the upper part
     return s[:i]+EDGES+"""\n<script>{const E=document.getElementById('sheet');E.addEventListener('focusin',e=>{const t=e.target;if(!t.matches('input,textarea'))return;E.style.paddingBottom='70vh';setTimeout(()=>{if(t.isConnected)E.scrollTop+=t.getBoundingClientRect().top-innerHeight*.24},60)});new MutationObserver(()=>{if(E.hidden)E.style.paddingBottom=''}).observe(E,{attributes:true,attributeFilter:['hidden']})}</script>"""+s[i:]

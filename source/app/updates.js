@@ -30,9 +30,9 @@
  addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#upd')))return;if(apk)location.href='app:open?'+encodeURIComponent(apk);else look(true)});
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)look()});
  setInterval(()=>{if(ready>V&&!leaving&&idle())leave();else look()},800);
- // once the first picture is there, this version works. If it never comes, the app goes back to the version before
- let well=0,stuck=0;const seen=setInterval(()=>{if(document.hidden||document.readyState!='complete')return;
-  const g=$('gl'),fine=self.game&&g&&g.style.visibility!='hidden';if(fine?++well<3:++stuck<20)return;clearInterval(seen);
+ // once the first picture is there, this version works. If it never comes, the app goes back to the version before: soon after an error, but a slow phone gets 40 seconds
+ let well=0,stuck=0,slips=0;addEventListener('error',()=>slips++);const seen=setInterval(()=>{if(document.hidden||document.readyState!='complete')return;
+  const g=$('gl'),fine=self.game&&g&&g.style.visibility!='hidden';if(fine?++well<3:++stuck<(self.game?slips?20:100:8))return;clearInterval(seen);
   try{const a=read(),q=a.list.find(q=>q.v==V);if(!q)return;
    if(!fine){const c=g&&g.getContext('webgl2');if(g&&(!c||c.isContextLost()))return;a.bad[V]=day();q.tries=0;write(a);location.replace('index.html');return} // without 3D support every version looks like this
    const fresh=a.said!=V&&q.note;q.tries=0;q.ran=1;delete a.before;a.said=V;write(a);

@@ -1332,7 +1332,7 @@ function render(){
 let peek=2,peekGap=2,sick=0;const DOT=new Uint8Array(4);
 function seen3d(){let fine=gl.isContextLost();for(const y of[.93,.62,.3])if(!fine){gl.readPixels(cv.width/2|0,cv.height*y|0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,DOT);fine=DOT[0]+DOT[1]+DOT[2]>0}
  if(fine){peek=peekGap=Math.min(3600,peekGap*4);return}
- if(++sick<4)resize();else if(sick==4){P.plain=new Date().toDateString();const c=cv.cloneNode();cv.replaceWith(c);cv=c;gl=open3d(false);touch();initGL();resize()}else peek=1e9}
+ if(++sick<4)resize();else if(sick==4){P.plain=new Date().toDateString();const c=cv.cloneNode();cv.replaceWith(c);cv=c;gl=open3d(false);hookUp();initGL();resize()}else peek=1e9}
 function words(){
  for(const m of S.marks){const z=S.scroll-m.m;if(z<-74||z>2)continue;const a=proj(0,5.25,z),t=`${m.me?'Your best':iso(m.n)}  ${num(m.m)} m`;word(t,a[0],a[1],Math.max(13,fit(t,a[2]*.86,a[2]*8.6)),'#fff',cl(-(z+3)/9,0,1))}
  for(const i of S.items){if(i.z>4)continue;const g=i.kind=='gate'||i.kind=='mult',a=proj(i.x,g?1.5:1.05,i.z+(g?0:.9)),z=a[2];
@@ -1547,12 +1547,12 @@ document.addEventListener('click',e=>{if(e.target.closest('button')){audio();bli
 
 /* ---------- input ---------- */
 let pid=null,px=0;const keys={};
-function touch(){
+function hookUp(){
 cv.addEventListener('pointerdown',e=>{pid=e.pointerId;px=e.clientX;try{cv.setPointerCapture(pid)}catch(x){}audio()});
 cv.addEventListener('pointermove',e=>{if(e.pointerId!==pid||mode!='play'||paused)return;const k=proj(0,0,0)[2];S.tx=cl(S.tx+(e.clientX-px)/k*1.35,-HALF+.6,HALF-.6);px=e.clientX;if(!$('hand').hidden&&S.t>1.2)$('hand').hidden=true});
 for(const t of['pointerup','pointercancel'])cv.addEventListener(t,()=>pid=null);
 cv.addEventListener('webglcontextlost',e=>e.preventDefault());cv.addEventListener('webglcontextrestored',()=>{initGL();resize()})}
-touch();
+hookUp();
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key=='Escape'&&!$('loot').hidden){$('lok').click();return}if(e.key=='Escape'&&!$('sheet').hidden){$('shut').click();return}keys[e.key.toLowerCase()]=1;if(e.key==' '&&mode=='play'&&!paused){e.preventDefault();ability()}if(e.key=='Escape'||e.key.toLowerCase()=='p')pause(!paused);if(e.key.toLowerCase()=='x'&&mode=='play'&&topSpeed()>1)$('spd').click();if(e.key.startsWith('Arrow'))e.preventDefault()});
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
 
