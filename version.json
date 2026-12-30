@@ -1,8 +1,8 @@
 {
- "v": 7,
- "n": 267241,
- "h": "1w4ujpj-omn2wu",
+ "v": 8,
+ "n": 266807,
+ "h": "1jnsn7t-1jdw8my",
  "shell": 0,
- "note": "Smoother start: the buttons, the sound and the picture quality now get ready on this screen, before you press Start.",
+ "note": "Smoother start: buttons, sound and picture quality now get ready on this screen. Also fixes a road that stayed black on some phones.",
  "apk": "https://github.com/XM7md0GoX/road-squad/raw/main/Road-squad.apk"
 }
