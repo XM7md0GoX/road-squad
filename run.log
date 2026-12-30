@@ -1,0 +1,265 @@
+== Android's own checks of the app file, tools 37.0.0
+-- test/a.apk
+
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V2 Signer: certificate DN: CN=Road squad
+V2 Signer: certificate SHA-256 digest: 870c944b375b8689c594704c841eec6d0654bb63a536276ba8167eb18c3fede2
+V2 Signer: certificate SHA-1 digest: 70530b40f0715c61079b5b8f2a3283d8716bc41e
+V2 Signer: certificate MD5 digest: d5590d73fe83bceeb45eaa5baac869a2
+V2 Signer: key algorithm: RSA
+V2 Signer: key size (bits): 2048
+V2 Signer: public key SHA-256 digest: 0db0de94f51a3f3e82af03ce0ce58fd92fe511288d307cae34f773075c971a47
+V2 Signer: public key SHA-1 digest: 1c3996f6b322f9a5b123522c18b8fa2b97836748
+V2 Signer: public key MD5 digest: 9b386c38037606ed14e19ca6c8283a0f
+package: name='com.roadsquad.game' versionCode='90' versionName='9.0'
+minSdkVersion:'24'
+targetSdkVersion:'35'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.VIBRATE'
+application-label:'Road squad'
+application-icon-640:'res/ic.xml'
+application-icon-65534:'res/ic.xml'
+application: label='Road squad' icon='res/ic.xml'
+launchable-activity: name='com.roadsquad.game.Main'  label='' icon=''
+feature-group: label=''
+  uses-gl-es: '0x30000'
+  uses-feature: name='android.hardware.faketouch'
+  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'
+  uses-feature: name='android.hardware.screen.portrait'
+  uses-implied-feature: name='android.hardware.screen.portrait' reason='one or more activities have specified a portrait orientation'
+main
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+supports-any-density: 'true'
+locales: '--_--'
+densities: '640' '65534'
+Verification successful
+-- test/b.apk
+
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V2 Signer: certificate DN: CN=Road squad
+V2 Signer: certificate SHA-256 digest: 870c944b375b8689c594704c841eec6d0654bb63a536276ba8167eb18c3fede2
+V2 Signer: certificate SHA-1 digest: 70530b40f0715c61079b5b8f2a3283d8716bc41e
+V2 Signer: certificate MD5 digest: d5590d73fe83bceeb45eaa5baac869a2
+V2 Signer: key algorithm: RSA
+V2 Signer: key size (bits): 2048
+V2 Signer: public key SHA-256 digest: 0db0de94f51a3f3e82af03ce0ce58fd92fe511288d307cae34f773075c971a47
+V2 Signer: public key SHA-1 digest: 1c3996f6b322f9a5b123522c18b8fa2b97836748
+V2 Signer: public key MD5 digest: 9b386c38037606ed14e19ca6c8283a0f
+package: name='com.roadsquad.game' versionCode='91' versionName='9.1'
+minSdkVersion:'24'
+targetSdkVersion:'35'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.VIBRATE'
+application-label:'Road squad'
+application-icon-640:'res/ic.xml'
+application-icon-65534:'res/ic.xml'
+application: label='Road squad' icon='res/ic.xml'
+launchable-activity: name='com.roadsquad.game.Main'  label='' icon=''
+feature-group: label=''
+  uses-gl-es: '0x30000'
+  uses-feature: name='android.hardware.faketouch'
+  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'
+  uses-feature: name='android.hardware.screen.portrait'
+  uses-implied-feature: name='android.hardware.screen.portrait' reason='one or more activities have specified a portrait orientation'
+main
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+supports-any-density: 'true'
+locales: '--_--'
+densities: '640' '65534'
+Verification successful
+-- test/final.apk
+
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V2 Signer: certificate DN: CN=Road squad
+V2 Signer: certificate SHA-256 digest: 870c944b375b8689c594704c841eec6d0654bb63a536276ba8167eb18c3fede2
+V2 Signer: certificate SHA-1 digest: 70530b40f0715c61079b5b8f2a3283d8716bc41e
+V2 Signer: certificate MD5 digest: d5590d73fe83bceeb45eaa5baac869a2
+V2 Signer: key algorithm: RSA
+V2 Signer: key size (bits): 2048
+V2 Signer: public key SHA-256 digest: 0db0de94f51a3f3e82af03ce0ce58fd92fe511288d307cae34f773075c971a47
+V2 Signer: public key SHA-1 digest: 1c3996f6b322f9a5b123522c18b8fa2b97836748
+V2 Signer: public key MD5 digest: 9b386c38037606ed14e19ca6c8283a0f
+package: name='com.roadsquad.game' versionCode='3' versionName='1.2'
+minSdkVersion:'24'
+targetSdkVersion:'35'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.VIBRATE'
+application-label:'Road squad'
+application-icon-640:'res/ic.xml'
+application-icon-65534:'res/ic.xml'
+application: label='Road squad' icon='res/ic.xml'
+launchable-activity: name='com.roadsquad.game.Main'  label='' icon=''
+feature-group: label=''
+  uses-gl-es: '0x30000'
+  uses-feature: name='android.hardware.faketouch'
+  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'
+  uses-feature: name='android.hardware.screen.portrait'
+  uses-implied-feature: name='android.hardware.screen.portrait' reason='one or more activities have specified a portrait orientation'
+main
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+supports-any-density: 'true'
+locales: '--_--'
+densities: '640' '65534'
+Verification successful
+-- test/new.apk
+
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V2 Signer: certificate DN: CN=Road squad
+V2 Signer: certificate SHA-256 digest: 870c944b375b8689c594704c841eec6d0654bb63a536276ba8167eb18c3fede2
+V2 Signer: certificate SHA-1 digest: 70530b40f0715c61079b5b8f2a3283d8716bc41e
+V2 Signer: certificate MD5 digest: d5590d73fe83bceeb45eaa5baac869a2
+V2 Signer: key algorithm: RSA
+V2 Signer: key size (bits): 2048
+V2 Signer: public key SHA-256 digest: 0db0de94f51a3f3e82af03ce0ce58fd92fe511288d307cae34f773075c971a47
+V2 Signer: public key SHA-1 digest: 1c3996f6b322f9a5b123522c18b8fa2b97836748
+V2 Signer: public key MD5 digest: 9b386c38037606ed14e19ca6c8283a0f
+package: name='com.roadsquad.game' versionCode='3' versionName='1.2'
+minSdkVersion:'24'
+targetSdkVersion:'35'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.VIBRATE'
+application-label:'Road squad'
+application-icon-640:'res/ic.xml'
+application-icon-65534:'res/ic.xml'
+application: label='Road squad' icon='res/ic.xml'
+launchable-activity: name='com.roadsquad.game.Main'  label='' icon=''
+feature-group: label=''
+  uses-gl-es: '0x30000'
+  uses-feature: name='android.hardware.faketouch'
+  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'
+  uses-feature: name='android.hardware.screen.portrait'
+  uses-implied-feature: name='android.hardware.screen.portrait' reason='one or more activities have specified a portrait orientation'
+main
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+supports-any-density: 'true'
+locales: '--_--'
+densities: '640' '65534'
+Verification successful
+-- test/old.apk
+
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V2 Signer: certificate DN: CN=Road squad
+V2 Signer: certificate SHA-256 digest: 870c944b375b8689c594704c841eec6d0654bb63a536276ba8167eb18c3fede2
+V2 Signer: certificate SHA-1 digest: 70530b40f0715c61079b5b8f2a3283d8716bc41e
+V2 Signer: certificate MD5 digest: d5590d73fe83bceeb45eaa5baac869a2
+V2 Signer: key algorithm: RSA
+V2 Signer: key size (bits): 2048
+V2 Signer: public key SHA-256 digest: 0db0de94f51a3f3e82af03ce0ce58fd92fe511288d307cae34f773075c971a47
+V2 Signer: public key SHA-1 digest: 1c3996f6b322f9a5b123522c18b8fa2b97836748
+V2 Signer: public key MD5 digest: 9b386c38037606ed14e19ca6c8283a0f
+package: name='com.roadsquad.game' versionCode='2' versionName='1.1'
+minSdkVersion:'24'
+targetSdkVersion:'35'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.VIBRATE'
+application-label:'Road squad'
+application-icon-640:'res/ic.xml'
+application-icon-65534:'res/ic.xml'
+application: label='Road squad' icon='res/ic.xml'
+launchable-activity: name='com.roadsquad.game.Main'  label='' icon=''
+feature-group: label=''
+  uses-gl-es: '0x30000'
+  uses-feature: name='android.hardware.faketouch'
+  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'
+  uses-feature: name='android.hardware.screen.portrait'
+  uses-implied-feature: name='android.hardware.screen.portrait' reason='one or more activities have specified a portrait orientation'
+main
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+supports-any-density: 'true'
+locales: '--_--'
+densities: '640' '65534'
+Verification successful
+== installing Android 35
+yes: standard output: Broken pipe
+Loading package information...                                                  Loading local repository...                                                     [                                       ] 3% Loading local repository...        [                                       ] 3% Fetch remote repository...         [=                                      ] 3% Fetch remote repository...         [=                                      ] 4% Fetch remote repository...         [=                                      ] 5% Fetch remote repository...         [==                                     ] 5% Fetch remote repository...         [==                                     ] 6% Fetch remote repository...         [==                                     ] 7% Fetch remote repository...         [==                                     ] 7% Computing updates...               [===                                    ] 8% Computing updates...               [===                                    ] 10% Computing updates...              [===                                    ] 10% Installing Android Emulator       [===                                    ] 10% Downloading emulator-linux_x64-169[====                                   ] 10% Downloading emulator-linux_x64-169[====                                   ] 11% Downloading emulator-linux_x64-169[====                                   ] 12% Downloading emulator-linux_x64-169[=====                                  ] 13% Downloading emulator-linux_x64-169[=====                                  ] 14% Downloading emulator-linux_x64-169[=====                                  ] 15% Downloading emulator-linux_x64-169[======                                 ] 15% Downloading emulator-linux_x64-169[======                                 ] 16% Downloading emulator-linux_x64-169[======                                 ] 17% Downloading emulator-linux_x64-169[=======                                ] 18% Downloading emulator-linux_x64-169[=======                                ] 19% Downloading emulator-linux_x64-169[=======                                ] 20% Downloading emulator-linux_x64-169[========                               ] 20% Downloading emulator-linux_x64-169[========                               ] 21% Downloading emulator-linux_x64-169[========                               ] 21% Unzipping...                      [========                               ] 21% Unzipping... emulator/            [========                               ] 21% Unzipping... emulator/resources/  [========                               ] 21% Unzipping... emulator/qsn         [========                               ] 21% Unzipping... emulator/emulator    [========                               ] 21% Unzipping... emulator/netsimd     [========                               ] 22% Unzipping... emulator/netsimd     [========                               ] 22% Unzipping... emulator/bin64/      [========                               ] 22% Unzipping... emulator/qemu/       [========                               ] 22% Unzipping... emulator/NOTICE.txt  [========                               ] 22% Unzipping... emulator/crashpad_han[========                               ] 22% Unzipping... emulator/source.prope[========                               ] 22% Unzipping... emulator/nimble_bridg[========                               ] 22% Unzipping... emulator/LICENSE     [========                               ] 22% Unzipping... emulator/lib/        [========                               ] 22% Unzipping... emulator/qemu-img    [========                               ] 22% Unzipping... emulator/include/    [========                               ] 22% Unzipping... emulator/NOTICE.csv  [========                               ] 22% Unzipping... emulator/lib64/      [========                               ] 22% Unzipping... emulator/emulator-che[========                               ] 22% Unzipping... emulator/crashreport [========                               ] 22% Unzipping... emulator/mksdcard    [========                               ] 22% Unzipping... emulator/resources/To[========                               ] 22% Unzipping... emulator/resources/de[========                               ] 22% Unzipping... emulator/resources/To[========                               ] 22% Unzipping... emulator/resources/de[========                               ] 22% Unzipping... emulator/resources/To[========                               ] 22% Unzipping... emulator/resources/ma[========                               ] 22% Unzipping... emulator/resources/de[========                               ] 22% Unzipping... emulator/resources/sk[========                               ] 22% Unzipping... emulator/resources/de[========                               ] 22% Unzipping... emulator/resources/ma[========                               ] 22% Unzipping... emulator/resources/po[========                               ] 22% Unzipping... emulator/resources/ma[=========                              ] 23% Unzipping... emulator/resources/ma[=========                              ] 23% Unzipping... emulator/resources/sk[=========                              ] 23% Unzipping... emulator/resources/ma[=========                              ] 23% Unzipping... emulator/bin64/e2fsck[=========                              ] 23% Unzipping... emulator/bin64/fsck.e[=========                              ] 23% Unzipping... emulator/bin64/tune2f[=========                              ] 23% Unzipping... emulator/bin64/resize[=========                              ] 23% Unzipping... emulator/bin64/mkfs.e[=========                              ] 23% Unzipping... emulator/qemu/linux-x[=========                              ] 24% Unzipping... emulator/qemu/linux-x[=========                              ] 25% Unzipping... emulator/qemu/linux-x[==========                             ] 25% Unzipping... emulator/qemu/linux-x[==========                             ] 26% Unzipping... emulator/qemu/linux-x[==========                             ] 26% Unzipping... emulator/lib/emulator[==========                             ] 26% Unzipping... emulator/lib/rtc_serv[==========                             ] 26% Unzipping... emulator/lib/advanced[==========                             ] 26% Unzipping... emulator/lib/cmake/  [==========                             ] 26% Unzipping... emulator/lib/emulator[==========                             ] 26% Unzipping... emulator/lib/control_[==========                             ] 26% Unzipping... emulator/lib/emulated[==========                             ] 26% Unzipping... emulator/lib/rtc_serv[==========                             ] 26% Unzipping... emulator/lib/emu-orig[==========                             ] 26% Unzipping... emulator/lib/hardware[==========                             ] 26% Unzipping... emulator/lib/pkgconfi[==========                             ] 26% Unzipping... emulator/lib/pc-bios/[==========                             ] 26% Unzipping... emulator/lib/snapshot[==========                             ] 26% Unzipping... emulator/lib/adb_serv[==========                             ] 26% Unzipping... emulator/lib/hostapd.[==========                             ] 26% Unzipping... emulator/lib/grpc_end[==========                             ] 26% Unzipping... emulator/lib/ca-bundl[==========                             ] 26% Unzipping... emulator/lib/ui_contr[==========                             ] 26% Unzipping... emulator/lib/snapshot[==========                             ] 26% Unzipping... emulator/lib/ice_conf[==========                             ] 26% Unzipping... emulator/lib/libflatb[==========                             ] 26% Unzipping... emulator/lib/emulator[==========                             ] 26% Unzipping... emulator/lib/waterfal[==========                             ] 26% Unzipping... emulator/lib/emulated[==========                             ] 26% Unzipping... emulator/lib/cmake/fl[==========                             ] 26% Unzipping... emulator/lib/pkgconfi[==========                             ] 26% Unzipping... emulator/lib/pc-bios/[==========                             ] 26% Unzipping... emulator/include/flat[==========                             ] 26% Unzipping... emulator/lib64/libgli[==========                             ] 26% Unzipping... emulator/lib64/libpro[==========                             ] 26% Unzipping... emulator/lib64/qt/   [==========                             ] 26% Unzipping... emulator/lib64/liband[==========                             ] 26% Unzipping... emulator/lib64/libgfx[==========                             ] 26% Unzipping... emulator/lib64/gles_l[==========                             ] 26% Unzipping... emulator/lib64/liband[==========                             ] 26% Unzipping... emulator/lib64/vulkan[==========                             ] 26% Unzipping... emulator/lib64/gles_s[==========                             ] 26% Unzipping... emulator/lib64/libemu[==========                             ] 26% Unzipping... emulator/lib64/libpro[==========                             ] 26% Unzipping... emulator/lib64/liband[==========                             ] 26% Unzipping... emulator/lib64/libtcm[==========                             ] 26% Unzipping... emulator/lib64/libima[==========                             ] 26% Unzipping... emulator/lib64/libc++[==========                             ] 26% Unzipping... emulator/lib64/liband[==========                             ] 26% Unzipping... emulator/lib64/libabs[==========                             ] 26% Unzipping... emulator/lib64/gles_a[==========                             ] 26% Unzipping... emulator/lib64/libsha[==========                             ] 26% Unzipping... emulator/lib64/libc++[==========                             ] 26% Unzipping... emulator/lib64/qt/res[==========                             ] 26% Unzipping... emulator/lib64/qt/lib[==========                             ] 26% Unzipping... emulator/lib64/qt/tra[==========                             ] 26% Unzipping... emulator/lib64/qt/plu[==========                             ] 26% Unzipping... emulator/lib64/qt/res[==========                             ] 27% Unzipping... emulator/lib64/qt/res[==========                             ] 27% Unzipping... emulator/lib64/qt/lib[===========                            ] 28% Unzipping... emulator/lib64/qt/lib[===========                            ] 29% Unzipping... emulator/lib64/qt/lib[===========                            ] 30% Unzipping... emulator/lib64/qt/lib[============                           ] 30% Unzipping... emulator/lib64/qt/lib[============                           ] 30% Unzipping... emulator/lib64/qt/tra[============                           ] 30% Unzipping... emulator/lib64/qt/plu[============                           ] 30% Unzipping... emulator/lib64/gles_l[============                           ] 31% Unzipping... emulator/lib64/gles_l[============                           ] 31% Unzipping... emulator/lib64/vulkan[============                           ] 32% Unzipping... emulator/lib64/vulkan[============                           ] 32% Unzipping... emulator/lib64/gles_s[============                           ] 32% Unzipping... emulator/lib64/gles_a[=============                          ] 33% Unzipping... emulator/lib64/gles_a[=====================                  ] 55% Unzipping... emulator/lib64/gles_a[=====================                  ] 55% Installing Google APIs Intel x86_6[=====================                  ] 55% Downloading x86_64-35_r09.zip... e[======================                 ] 55% Downloading x86_64-35_r09.zip... e[======================                 ] 56% Downloading x86_64-35_r09.zip... e[======================                 ] 57% Downloading x86_64-35_r09.zip... e[=======================                ] 58% Downloading x86_64-35_r09.zip... e[=======================                ] 59% Downloading x86_64-35_r09.zip... e[=======================                ] 60% Downloading x86_64-35_r09.zip... e[========================               ] 60% Downloading x86_64-35_r09.zip... e[========================               ] 61% Downloading x86_64-35_r09.zip... e[========================               ] 62% Downloading x86_64-35_r09.zip... e[=========================              ] 63% Downloading x86_64-35_r09.zip... e[=========================              ] 64% Downloading x86_64-35_r09.zip... e[=========================              ] 65% Downloading x86_64-35_r09.zip... e[==========================             ] 65% Downloading x86_64-35_r09.zip... e[==========================             ] 66% Downloading x86_64-35_r09.zip... e[==========================             ] 66% Unzipping... emulator/lib64/gles_a[==========================             ] 66% Unzipping... x86_64/NOTICE.txt    [==========================             ] 66% Unzipping... x86_64/VerifiedBootPa[==========================             ] 66% Unzipping... x86_64/advancedFeatur[==========================             ] 66% Unzipping... x86_64/build.prop    [==========================             ] 66% Unzipping... x86_64/encryptionkey.[==========================             ] 66% Unzipping... x86_64/kernel-ranchu [==========================             ] 66% Unzipping... x86_64/kernel_cmdline[==========================             ] 66% Unzipping... x86_64/ramdisk.img   [==========================             ] 66% Unzipping... x86_64/source.propert[==========================             ] 66% Unzipping... x86_64/system.img    [==========================             ] 67% Unzipping... x86_64/system.img    [===========================            ] 68% Unzipping... x86_64/system.img    [===========================            ] 69% Unzipping... x86_64/system.img    [===========================            ] 70% Unzipping... x86_64/system.img    [============================           ] 70% Unzipping... x86_64/system.img    [============================           ] 71% Unzipping... x86_64/system.img    [============================           ] 72% Unzipping... x86_64/system.img    [=============================          ] 73% Unzipping... x86_64/system.img    [=============================          ] 74% Unzipping... x86_64/system.img    [=============================          ] 75% Unzipping... x86_64/system.img    [==============================         ] 75% Unzipping... x86_64/system.img    [==============================         ] 76% Unzipping... x86_64/system.img    [==============================         ] 77% Unzipping... x86_64/system.img    [==============================         ] 77% Unzipping... x86_64/vendor.img    [==============================         ] 77% Unzipping... x86_64/data/empty_dat[==============================         ] 77% Unzipping... x86_64/data/local.pro[==============================         ] 77% Unzipping... x86_64/data/misc/Gold[==============================         ] 77% Unzipping... x86_64/data/misc/apns[==============================         ] 77% Unzipping... x86_64/data/misc/emul[==============================         ] 77% Unzipping... x86_64/data/misc/mode[==============================         ] 77% Unzipping... x86_64/data/misc/pixe[==============================         ] 78% Unzipping... x86_64/data/misc/pixe[=======================================] 100% Unzipping... x86_64/data/misc/pix
+
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+config: /home/runner/.config/.android/avd/phone.avd/config.ini
+started after about 30 s: google/sdk_gphone64_x86_64/emu64xa:15/AE3A.240806.043/12960925:userdebug/dev-keys
+[    8] a Performing Streamed Install
+Success
+[   46] a first run of a new day: title [0,null,null,14.419957220793579]
+[   46]       1st second 11.0 a second, longest gap  400, code  1.8 (max   9) | 2nd-3rd 16.0 a second, longest gap  133, code  5.9 (max 176) | 4th-8th 15.2 a second, longest gap  133, code  7.4 (max 136) | level now 2 | run ['play', 6.182900000000023, 1]
+[   46]       longest gaps (ms, at) [(400, 664), (133, 5371), (133, 5229), (133, 2810), (133, 155), (117, 5967)] long tasks (at, ms) []
+[   76] a picture level already known: title [2,null,null,14.119640419823977]
+[   76]       1st second 11.0 a second, longest gap  383, code  0.7 (max   2) | 2nd-3rd 16.0 a second, longest gap  167, code  6.1 (max 111) | 4th-8th 16.6 a second, longest gap  183, code  4.3 (max 118) | level now 4 | run ['play', 7.065600000000017, 1]
+[   76]       longest gaps (ms, at) [(383, 612), (183, 5520), (167, 2644), (117, 5176), (117, 4847), (117, 4109)] long tasks (at, ms) []
+[  106] a first run of a new day: title [4,null,null,16.15291425494683]
+[  106]       1st second 13.0 a second, longest gap  383, code  1.6 (max  13) | 2nd-3rd 18.5 a second, longest gap  100, code  3.5 (max 105) | 4th-8th 19.0 a second, longest gap  167, code  3.8 (max 179) | level now 4 | run ['play', 7.665500000000047, 1]
+[  106]       longest gaps (ms, at) [(383, 563), (167, 5025), (100, 4568), (100, 3443), (100, 3273), (100, 2885)] long tasks (at, ms) []
+[  137] a picture level already known: title [5,null,null,19.541427826993228]
+[  137]       1st second 15.0 a second, longest gap  417, code  5.7 (max  74) | 2nd-3rd 21.0 a second, longest gap   83, code  0.5 (max   4) | 4th-8th 20.0 a second, longest gap  150, code  0.6 (max   7) | level now 5 | run ['play', 8.215200000000044, 1]
+[  137]       longest gaps (ms, at) [(417, 557), (150, 5149), (133, 4581), (83, 7958), (83, 7848), (83, 6708)] long tasks (at, ms) []
+[  138] b Performing Streamed Install
+Success
+[  175] b first run of a new day: title [4,700,[[0,69,138.1,false,false],[2,61.9,123.8,false,false],[4,64.3,128.6,false,false]],15.712976299594082]
+[  175]       1st second 12.0 a second, longest gap  417, code  0.7 (max   2) | 2nd-3rd 18.0 a second, longest gap  117, code  0.8 (max   3) | 4th-8th 17.6 a second, longest gap  150, code  0.8 (max   7) | level now 5 | run ['play', 7.082800000000041, 1]
+[  175]       longest gaps (ms, at) [(417, 599), (150, 5721), (133, 5098), (117, 2802), (100, 5241), (100, 4895)] long tasks (at, ms) []
+[  206] b picture level already known: title [5,700,[],18.968133535660087]
+[  206]       1st second 14.0 a second, longest gap  383, code  0.8 (max   2) | 2nd-3rd 19.5 a second, longest gap   83, code  2.1 (max  41) | 4th-8th 20.2 a second, longest gap  167, code  0.7 (max   8) | level now 5 | run ['play', 8.165300000000036, 1]
+[  206]       longest gaps (ms, at) [(383, 504), (167, 4564), (100, 765), (83, 7461), (83, 6731), (83, 6199)] long tasks (at, ms) []
+[  235] b first run of a new day: title [5,700,[],18.825301204819283]
+[  235]       1st second 15.0 a second, longest gap  333, code  0.9 (max   3) | 2nd-3rd 20.0 a second, longest gap   83, code  0.8 (max   5) | 4th-8th 19.6 a second, longest gap  133, code  0.9 (max   8) | level now 5 | run ['play', 7.8478000000000465, 2]
+[  235]       longest gaps (ms, at) [(333, 510), (133, 4544), (100, 5604), (83, 7699), (83, 7500), (83, 6846)] long tasks (at, ms) []
+[  265] b picture level already known: title [5,700,[],18.632961709263686]
+[  265]       1st second 15.0 a second, longest gap  317, code  0.7 (max   1) | 2nd-3rd 21.5 a second, longest gap   83, code  1.9 (max  50) | 4th-8th 19.8 a second, longest gap  167, code  1.1 (max  27) | level now 5 | run ['play', 8.148400000000029, 1]
+[  265]       longest gaps (ms, at) [(317, 438), (167, 4582), (100, 536), (83, 7816), (83, 7524), (83, 7240)] long tasks (at, ms) []
+[  266] a Performing Streamed Install
+Success
+[  327] the tap did not work
+[  380] the tap did not work
+[  433] the tap did not work
+[  486] the tap did not work
+[  487] b Performing Streamed Install
+Success
+[  549] the tap did not work
+[  603] the tap did not work
+[  656] the tap did not work
+[  709] the tap did not work
+[  709] ('first run of a new day', 'a') 2 runs: longest gap on average 392 ms, worst 400; pictures in the first second 12.0, per second after that 17.2; time lost to gaps over 50 ms in the first 3 s: 1017 ms
+[  709] ('first run of a new day', 'b') 2 runs: longest gap on average 375 ms, worst 417; pictures in the first second 13.5, per second after that 19.0; time lost to gaps over 50 ms in the first 3 s: 792 ms
+[  709] ('picture level already known', 'a') 2 runs: longest gap on average 400 ms, worst 417; pictures in the first second 13.0, per second after that 18.5; time lost to gaps over 50 ms in the first 3 s: 867 ms
+[  709] ('picture level already known', 'b') 2 runs: longest gap on average 350 ms, worst 383; pictures in the first second 14.5, per second after that 20.5; time lost to gaps over 50 ms in the first 3 s: 642 ms
+test ended with 0
+OK: killing emulator, bye bye
+OK
