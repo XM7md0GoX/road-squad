@@ -16,7 +16,7 @@ def shot(n):
     with open(f,'wb') as o:subprocess.run(['adb','exec-out','screencap','-p'],stdout=o,timeout=60)
 class Page: # the page inside the app, over the same door Chrome's remote inspector uses (open on test phones only)
     def __init__(s,wait=60):
-        s.errs=[];s.n=0;end=time.time()+wait;last=''
+        s.errs=[];s.n=0;born=time.time();end=born+wait;last=''
         while time.time()<end:
             pid=sh('pidof',PKG).split()
             if pid:
@@ -25,6 +25,7 @@ class Page: # the page inside the app, over the same door Chrome's remote inspec
                     L=json.load(urllib.request.urlopen('http://127.0.0.1:9333/json/list',timeout=5));u=[x for x in L if x.get('type')=='page'][0]['webSocketDebuggerUrl']
                     s.w=websocket.create_connection(u,timeout=30,suppress_origin=True);s.call('Runtime.enable');s.pid=pid[0];return
                 except Exception as e:last=repr(e)
+            elif time.time()-born>12:born=time.time();say('the app is not running, opening it again |',front());sh('am','start','-W','-n',PKG+'/.Main') # Play services restarting on a fresh phone takes other apps down with it
             time.sleep(1)
         raise RuntimeError('no page: '+last+' '+sh('dumpsys','activity','activities','|','grep','-i','resumed'))
     def call(s,m,**p):
@@ -38,6 +39,13 @@ class Page: # the page inside the app, over the same door Chrome's remote inspec
         r=s.call('Runtime.evaluate',expression=e,awaitPromise=True,returnByValue=True)
         if 'exceptionDetails' in r:raise RuntimeError(e[:80]+' -> '+str(r['exceptionDetails'].get('exception',{}).get('description'))[:300])
         return r.get('result',{}).get('value')
+    def ask(s,e,t=20): # like js, but patient while the page is just being replaced by a newer version
+        end=time.time()+t
+        while True:
+            try:return s.js(e)
+            except Exception:
+                if time.time()>end:raise
+                time.sleep(.6)
     def until(s,e,t=30):
         end=time.time()+t
         while time.time()<end:
@@ -84,15 +92,15 @@ def main():
     ok('the new app installs over it','Success' in adb('install','-r','test/new.apk'));say(launch());time.sleep(4);p=Page()
     if old:shot('old-engine');ok('an engine that is too old gets the message',"update Android System WebView" in (p.js("document.body.innerText") or ''));say('height given by the app:',p.js("location.hash"),p.js("[innerWidth,innerHeight,devicePixelRatio].join(' ')"));return
     sh('settings','put','secure','immersive_mode_confirmations','confirmed')
-    ok('the new app starts',p.until(READY+"&&!!self.ROADV",60));say('version',p.js("ROADV"),p.js("location.href"));ok('progress is still there',p.js("game.P.lv==12&&game.P.coins>=4321&&game.P.hero=='volt'"),p.js("JSON.stringify([game.P.lv,game.P.coins,game.P.hero])"));shot('new-app')
+    ok('the new app starts',p.until(READY+"&&!!self.ROADV",60));say('version',p.ask("ROADV"),p.ask("location.href"));ok('progress is still there',p.ask("game.P.lv==12&&game.P.coins>=4321&&game.P.hero=='volt'"),p.ask("JSON.stringify([game.P.lv,game.P.coins,game.P.hero])"));shot('new-app')
     HOLE="(()=>{const i=document.createElement('i');i.style.cssText='position:fixed;padding-top:env(safe-area-inset-top,0px)';document.body.append(i);const v=getComputedStyle(i).paddingTop;i.remove();const h=document.getElementById('hud');return['page',innerWidth+'x'+innerHeight,'screen',screen.width+'x'+screen.height,'engine says',v,'app says',JSON.parse(localStorage.getItem('roadsquad-app')).top/devicePixelRatio,'buttons start at',h.firstElementChild.getBoundingClientRect().top].join(' ')})()"
-    x=p.js(HOLE);m=re.search(r'app says ([\d.]+) buttons start at ([\d.]+)',x);ok('the buttons keep clear of the camera hole',m and float(m[1])>20 and float(m[2])>=float(m[1])+8,x)
+    x=p.ask(HOLE);m=re.search(r'app says ([\d.]+) buttons start at ([\d.]+)',x);ok('the buttons keep clear of the camera hole',m and float(m[1])>20 and float(m[2])>=float(m[1])+8,x)
     p.js("(()=>{if(!document.getElementById('duel').hidden)document.getElementById('dn').click()})()")
     # 3. updates from the real repository
     if want.get('v',0)>3:
-        ok('updates itself',p.until(f"self.ROADV=={want['v']}&&"+READY,120),p.js("ROADV+' '+ROADNOTE()"));time.sleep(4);shot('updated-by-itself');ok('progress is still there after the update',p.js("game.P.lv==12&&game.P.coins>=4321"));x=p.js(HOLE);m=re.search(r'app says ([\d.]+) buttons start at ([\d.]+)',x);ok('and the buttons still keep clear',m and float(m[2])>=float(m[1])+8,x);say('note:',p.js("document.getElementById('res').innerText"));say(p.js("localStorage.getItem('roadsquad-app').slice(0,300)"));road(p,'title-after-update')
+        ok('updates itself',p.until(f"self.ROADV=={want['v']}&&"+READY,120),p.js("ROADV+' '+ROADNOTE()"));time.sleep(4);shot('updated-by-itself');ok('progress is still there after the update',p.js("game.P.lv==12&&game.P.coins>=4321"));x=p.ask(HOLE);m=re.search(r'app says ([\d.]+) buttons start at ([\d.]+)',x);ok('and the buttons still keep clear',m and float(m[2])>=float(m[1])+8,x);say('note:',p.js("document.getElementById('res').innerText"));say(p.js("localStorage.getItem('roadsquad-app').slice(0,300)"));road(p,'title-after-update')
     p.js("(async()=>{self.__a=[];for(const[u,h]of[['https://raw.githubusercontent.com/XM7md0GoX/road-squad/main/version.json'],['https://api.github.com/repos/XM7md0GoX/road-squad/contents/version.json',{Accept:'application/vnd.github.raw+json'}],['https://cdn.jsdelivr.net/gh/XM7md0GoX/road-squad@main/version.json']])try{const r=await fetch(u+'?t='+Date.now(),{headers:h||{}});__a.push(u.split('/')[2]+' '+r.status+' v'+JSON.parse(await r.text()).v)}catch(e){__a.push(u.split('/')[2]+' '+e)}})()");p.until("__a.length==3",40);say('addresses:',p.js("__a.join(', ')"))
-    stop();small();say(launch());time.sleep(3);p=Page();p.until(READY,60);say(p.js(HOLE));p.js("(()=>{if(!document.getElementById('duel').hidden)document.getElementById('dn').click();game.sheet('set',true)})()");time.sleep(1);p.js("self.__b=0;addEventListener('click',e=>{if(e.target.id=='upd')__b++},true)");ok('a tap on Check now',p.tap('#upd','__b>0'));ok('asks the repository',p.until("/newest one|is ready|needs the new app/.test(document.getElementById('updn').textContent)",40),p.js("document.getElementById('updn').textContent"));shot('settings')
+    stop();small();say(launch());time.sleep(3);p=Page();p.until(READY,60);say(p.ask(HOLE));p.js("(()=>{if(!document.getElementById('duel').hidden)document.getElementById('dn').click();game.sheet('set',true)})()");time.sleep(1);p.js("self.__b=0;addEventListener('click',e=>{if(e.target.id=='upd')__b++},true)");ok('a tap on Check now',p.tap('#upd','__b>0'));ok('asks the repository',p.until("/newest one|is ready|needs the new app/.test(document.getElementById('updn').textContent)",40),p.js("document.getElementById('updn').textContent"));shot('settings')
     # 4. a run, with real fingers
     p.js("(()=>{document.getElementById('sheet').hidden=true;game.P.up=[60,60,40];game.menu('menu')})()");time.sleep(1);ok('a tap starts the level',p.tap('#go',"game.mode=='play'"));time.sleep(1);p.js("game.S.picks=99");x=p.js("game.S.x");sh('input swipe 270 850 480 850 900');time.sleep(1.5);y=p.js("game.S.x");ok('a drag moves the squad',abs((y or 0)-(x or 0))>.3,(x,y));ok('the speed button works',p.tap('#spd',"game.speed()==2"))
     f=p.js("new Promise(r=>{let n=0,t=performance.now();const q=()=>{n++;performance.now()-t<4000?requestAnimationFrame(q):r(n/4)};q()})");say('pictures a second here, drawn without a graphics chip:',f,'picture step',p.js("game.clarity.level"));road(p,'run')
