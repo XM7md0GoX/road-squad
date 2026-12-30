@@ -31,10 +31,10 @@ def cut(t,js):i=t.rindex(END);return t[:i]+js+t[i:]
 with sync_playwright() as p:
     b=p.chromium.launch(args=ARGS);c=b.new_context(viewport={'width':360,'height':652},has_touch=True,is_mobile=True);pg=c.new_page();errs=[];pg.on('pageerror',lambda e:errs.append(str(e)[:200]));gone=[]
     cd=c.new_cdp_session(pg);cd.send('Page.enable');cd.on('Page.frameRequestedNavigation',lambda e:gone.append(e['url']));cd.on('Page.frameScheduledNavigation',lambda e:gone.append(e['url']))
-    def start(wait=2600):
+    def start(wait=2600,at=''):
         try:pg.goto('about:blank')
         except Exception:pass
-        pg.goto('http://127.0.0.1:8124/index.html',wait_until='domcontentloaded');pg.wait_for_timeout(wait)
+        pg.goto('http://127.0.0.1:8124/index.html'+at,wait_until='domcontentloaded');pg.wait_for_timeout(wait)
     V=lambda:pg.evaluate("self.ROADV");A=lambda:json.loads(pg.evaluate("localStorage.getItem('roadsquad-app')"));runs=lambda:pg.evaluate("!!self.game&&game.mode=='menu'&&document.getElementById('gl').style.visibility!='hidden'");vs=lambda:[q['v'] for q in A()['list']]
     def until(js,s=20):
         t=time.time()
@@ -46,11 +46,12 @@ with sync_playwright() as p:
         return False
     def settings():pg.evaluate("game.sheet('set',true)")
     def check():settings();pg.tap('#upd');pg.wait_for_timeout(900);return pg.inner_text('#updn')
-    install(3,3);publish(3);start();ok('starts with the game that came with it',V()==3 and runs() and pg.url.endswith('game.html'),pg.url)
+    TOP=lambda:pg.evaluate("parseFloat(getComputedStyle(document.getElementById('hud')).paddingTop)")
+    install(3,3);publish(3);start(at='#90');ok('keeps clear of the camera hole',TOP()==102,TOP());ok('starts with the game that came with it',V()==3 and runs() and pg.url.endswith('game.html'),pg.url)
     pg.evaluate("()=>{game.P.coins=777;game.P.lv=9;game.P.st.r=5;game.save()}")
     if pg.evaluate("!document.getElementById('duel').hidden"):pg.evaluate("document.getElementById('dn').click()")
     t=check();ok('says when it is the newest',"This is the newest" in t,t);pg.screenshot(path=PICS+'/update-1.png')
-    publish(4,'Test note: new boss');start(300);ok('fetches the new version and starts it by itself',until("self.ROADV==4&&!!self.game"),V());pg.wait_for_timeout(2500);ok('progress is still there',pg.evaluate("game.P.coins==777&&game.P.lv==9"));ok('says what is new',"new boss" in pg.evaluate("document.getElementById('res').textContent"),pg.evaluate("document.getElementById('res').outerHTML"));q=A();ok('marked as running well',q['list'][0]['tries']==0 and q['list'][0].get('ran')==1 and 'before' not in q,q);pg.screenshot(path=PICS+'/update-2.png')
+    publish(4,'Test note: new boss');start(300);ok('fetches the new version and starts it by itself',until("self.ROADV==4&&!!self.game"),V());pg.wait_for_timeout(2500);ok('still clear of the camera hole after an update',TOP()==102,TOP());ok('progress is still there',pg.evaluate("game.P.coins==777&&game.P.lv==9"));ok('says what is new',"new boss" in pg.evaluate("document.getElementById('res').textContent"),pg.evaluate("document.getElementById('res').outerHTML"));q=A();ok('marked as running well',q['list'][0]['tries']==0 and q['list'][0].get('ran')==1 and 'before' not in q,q);pg.screenshot(path=PICS+'/update-2.png')
     start();ok('next start is the new version, without a second reload',V()==4 and runs());ok('says what is new only once',"new boss" not in pg.evaluate("document.getElementById('res').textContent"))
     publish(5,'');settings();pg.tap('#upd');until("document.getElementById('updn').textContent.includes('is ready')");ok('tells that it is ready','Version 5 is ready' in pg.inner_text('#updn'),pg.inner_text('#updn'));pg.wait_for_timeout(4500);ok('does not reload while a page is open',V()==4)
     pg.evaluate("()=>{document.getElementById('sheet').hidden=true;game.start();game.S.picks=99}");pg.wait_for_timeout(5500);ok('does not reload in the middle of a run',V()==4 and pg.evaluate("game.mode")=='play');pg.evaluate("game.menu('menu')");ok('starts it on the title screen',until("self.ROADV==5&&!!self.game"));pg.wait_for_timeout(1800);ok('keeps two versions at most',vs()==[5,4] and pg.evaluate("Object.keys(localStorage).filter(k=>k.startsWith('roadsquad-page')).length")==2,A())

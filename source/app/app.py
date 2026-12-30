@@ -3,6 +3,7 @@ from dex import *
 PKG='Lcom/roadsquad/game/';MAIN=PKG+'Main;';LINKS=PKG+'Links;'
 ACT='Landroid/app/Activity;';WV='Landroid/webkit/WebView;';WS='Landroid/webkit/WebSettings;';WC='Landroid/webkit/WebViewClient;';WIN='Landroid/view/Window;';VIEW='Landroid/view/View;';INT='Landroid/content/Intent;';STR='Ljava/lang/String;';BUN='Landroid/os/Bundle;';CTX='Landroid/content/Context;';URI='Landroid/net/Uri;';CS='Ljava/lang/CharSequence;';OBJ='Ljava/lang/Object;';VC='Landroid/webkit/ValueCallback;';GONE='Landroid/webkit/RenderProcessGoneDetail;'
 w=F(MAIN,'w',WV);a=F(LINKS,'a',ACT)
+LP='Landroid/view/WindowManager$LayoutParams;';WM='Landroid/view/WindowManager;';DSP='Landroid/view/Display;';CUT='Landroid/view/DisplayCutout;';SDK=F('Landroid/os/Build$VERSION;','SDK_INT','I');HOLE=F(LP,'layoutInDisplayCutoutMode','I')
 v=lambda m,*r:('invoke-virtual',list(r),m)
 main=Class(MAIN,ACT,0x1,[(w,0x2)],
  [(M(MAIN,'<init>','V'),0x10001,Code(1,1,[('invoke-direct',[0],M(ACT,'<init>','V')),('return-void',)]))],
@@ -19,7 +20,12 @@ main=Class(MAIN,ACT,0x1,[(w,0x2)],
    v(M(WV,'setVerticalScrollBarEnabled','V','Z'),0,3),v(M(WV,'setHorizontalScrollBarEnabled','V','Z'),0,3),
    v(M(MAIN,'setContentView','V',VIEW),5,0),
    v(M(MAIN,'getWindow',WIN),5),('move-result-object',4),('const/16',1,128),v(M(WIN,'addFlags','V','I'),4,1), # the screen stays on
-   ('const-string',4,'file:///android_asset/index.html'),v(M(WV,'loadUrl','V',STR),0,4),
+   # Android 10 and newer: use the screen beside the camera hole too, and tell the page how tall that strip is
+   ('const/4',3,0),('sget',1,SDK),('const/16',2,29),('if-lt',1,2,'open'),
+   v(M(MAIN,'getWindow',WIN),5),('move-result-object',1),v(M(WIN,'getAttributes',LP),1),('move-result-object',2),('const/4',4,1),('iput',4,2,HOLE),v(M(WIN,'setAttributes','V',LP),1,2),
+   v(M(MAIN,'getWindowManager',WM),5),('move-result-object',1),('invoke-interface',[1],M(WM,'getDefaultDisplay',DSP)),('move-result-object',1),v(M(DSP,'getCutout',CUT),1),('move-result-object',1),('if-eqz',1,'open'),
+   v(M(CUT,'getSafeInsetTop','I'),1),('move-result',3),
+   'open:',('invoke-static',[3],M(STR,'valueOf',STR,'I')),('move-result-object',3),('const-string',4,'file:///android_asset/index.html#'),v(M(STR,'concat',STR,STR),4,3),('move-result-object',4),v(M(WV,'loadUrl','V',STR),0,4),
    ('return-void',)])),
   (M(MAIN,'onPause','V'),0x4,Code(2,1,[('invoke-super',[1],M(ACT,'onPause','V')),('iget-object',0,1,w),v(M(WV,'onPause','V'),0),('return-void',)])),
   (M(MAIN,'onResume','V'),0x4,Code(2,1,[('invoke-super',[1],M(ACT,'onResume','V')),('iget-object',0,1,w),v(M(WV,'onResume','V'),0),('return-void',)])),

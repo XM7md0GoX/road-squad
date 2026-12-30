@@ -93,6 +93,9 @@ def dis(w,S,T,F,M):
         elif op==0x14:code[i]=(3,'const',hi,(w[i+1]|w[i+2]<<16)-(1<<32 if w[i+2]>32767 else 0))
         elif op==0x1a:code[i]=(2,'const-string',hi,S[w[i+1]])
         elif op==0x22:code[i]=(2,'new-instance',hi,T[w[i+1]])
+        elif op==0x60:code[i]=(2,'sget',hi,F[w[i+1]]);need(F[w[i+1]][2]=='I','sget reads a number')
+        elif op==0x59:code[i]=(2,'iput',A,B,F[w[i+1]]);need(F[w[i+1]][2]=='I','iput writes a number')
+        elif op==0x34:code[i]=(2,'if-lt',A,B,i+s16(w[i+1]))
         elif op in(0x54,0x5b):code[i]=(2,'iget-object' if op==0x54 else 'iput-object',A,B,F[w[i+1]])
         elif op in(0x38,0x39):code[i]=(2,'if-eqz' if op==0x38 else 'if-nez',hi,i+s16(w[i+1]))
         else:raise Bad(f'instruction {op:#x} at {i}')
@@ -100,6 +103,7 @@ def dis(w,S,T,F,M):
     need(i==len(w),'code length');return code
 # what each class may stand in for
 UP={'Landroid/app/Activity;':['Landroid/content/Context;'],'Landroid/webkit/WebView;':['Landroid/view/View;'],'Ljava/lang/String;':['Ljava/lang/CharSequence;','Ljava/lang/Object;'],'Lcom/roadsquad/game/Main;':['Landroid/app/Activity;','Landroid/content/Context;'],'Lcom/roadsquad/game/Links;':['Landroid/webkit/WebViewClient;']}
+IFACE=['Landroid/view/WindowManager;']
 def fits(have,want):
     if want in 'ZBSCI':return have in(want,'int','zero') or have=='Z' and want=='I'
     return have in(want,'zero') or want in UP.get(have,[])
@@ -129,12 +133,15 @@ def flow(cls,sup,q,regs,ins,code,F):
                     need(op=='invoke-direct' and (me=='raw '+m[0] or me=='raw this' and m[0]==sup),at+f' {me} {m}')
                     r=[(cls if me=='raw this' else m[0]) if x==me else x for x in r]
                 elif op=='invoke-super':need(me==cls and m[0]==sup,at)
-                else:need(op=='invoke-virtual' and fits(me,m[0]),at+f' {me} {m}')
+                else:need(op==('invoke-interface' if m[0] in IFACE else 'invoke-virtual') and fits(me,m[0]),at+f' {me} {m}')
             need(len(have)==len(want),at)
             for h,wt in zip(have,want):need(h is not None and (h=='zero' or fits(h,wt)),at+f' gives {h} for {wt}')
             todo.append((nx,tuple(r),m[2]));continue
         elif op=='iget-object':need(fits(r[a[1]],a[2][0]),at);r[a[0]]=a[2][2]
         elif op=='iput-object':need(fits(r[a[0]],a[2][2]) and fits(r[a[1]],a[2][0]),at+f' {r[a[0]]} {r[a[1]]}')
+        elif op=='sget':r[a[0]]='I'
+        elif op=='iput':need(fits(r[a[0]],'I') and fits(r[a[1]],a[2][0]),at+f' {r[a[0]]} {r[a[1]]}')
+        elif op=='if-lt':need(fits(r[a[0]],'I') and fits(r[a[1]],'I'),at);todo.append((a[2],tuple(r),None))
         elif op in('if-eqz','if-nez'):need(r[a[0]] is not None and not str(r[a[0]]).startswith('raw'),at);todo.append((a[1],tuple(r),None))
         todo.append((nx,tuple(r),None))
     need(set(done)==set(code),f'{q[1]}: code that is never reached {sorted(set(code)-set(done))}')

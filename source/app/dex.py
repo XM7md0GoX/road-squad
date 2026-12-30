@@ -19,7 +19,7 @@ class Code: # regs: all registers; the parameters (with 'this' first) sit in the
 class Class:
     def __init__(s,name,sup,flags,fields,direct,virtual):s.name,s.sup,s.flags,s.fields,s.direct,s.virtual=name,sup,flags,fields,direct,virtual
 INV={'invoke-virtual':0x6e,'invoke-super':0x6f,'invoke-direct':0x70,'invoke-static':0x71,'invoke-interface':0x72}
-SIZE={'return-void':1,'return':1,'move-result':1,'move-result-object':1,'const/4':1,'const/16':2,'const':3,'const-string':2,'new-instance':2,'iget-object':2,'iput-object':2,'if-eqz':2,'if-nez':2,'goto':1}
+SIZE={'return-void':1,'return':1,'move-result':1,'move-result-object':1,'const/4':1,'const/16':2,'const':3,'const-string':2,'new-instance':2,'iget-object':2,'iput-object':2,'if-eqz':2,'if-nez':2,'goto':1,'sget':2,'iput':2,'if-lt':2}
 def build(classes):
     S,T,P,Fi,Me=set(),set(),set(),set(),set()
     def typ(t):S.add(t);T.add(t)
@@ -63,6 +63,9 @@ def build(classes):
             elif n=='new-instance':w+=[reg(op[1],256)<<8|0x22,ti[op[2]]]
             elif n in('iget-object','iput-object'):w+=[reg(op[2],16)<<12|reg(op[1],16)<<8|{'iget-object':0x54,'iput-object':0x5b}[n],fi[op[3].key]]
             elif n in('if-eqz','if-nez'):w+=[reg(op[1],256)<<8|{'if-eqz':0x38,'if-nez':0x39}[n],(at[op[2]]-here)&0xffff]
+            elif n=='sget':w+=[reg(op[1],256)<<8|0x60,fi[op[2].key]]
+            elif n=='iput':w+=[reg(op[2],16)<<12|reg(op[1],16)<<8|0x59,fi[op[3].key]]
+            elif n=='if-lt':w+=[reg(op[2],16)<<12|reg(op[1],16)<<8|0x34,(at[op[3]]-here)&0xffff]
             elif n=='goto':d=at[op[1]]-here;assert -128<=d<128 and d;w.append((d&255)<<8|0x28)
             else:raise ValueError(n)
         assert len(w)==pos

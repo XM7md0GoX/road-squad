@@ -2,7 +2,7 @@
 name: Phone test
 on:
   push:
-    branches: [phone-test]
+    branches: [phone-test, phone-diag]
 permissions:
   contents: write
 jobs:
@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: [30, 33, 35, 36]
+        api: ${{ github.ref_name == 'phone-diag' && fromJSON('[33]') || fromJSON('[30, 33, 35, 36]') }}
     steps:
       - uses: actions/checkout@v6
       - name: Let the virtual phone use the processor directly
@@ -21,14 +21,14 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - name: Test
-        run: bash test/run.sh ${{ matrix.api }} || true
+        run: SCRIPT=${{ github.ref_name == 'phone-diag' && 'diag.py' || 'phone.py' }} bash test/run.sh ${{ matrix.api }} || true
         timeout-minutes: 32
         continue-on-error: true
       - name: Keep the results
         if: always()
         run: |
           mkdir -p out && cd out
-          for f in *.png; do [ -f "$f" ] && convert "$f" -resize 540x -quality 84 "${f%.png}.jpg" && rm "$f"; done
+          python3 -c "import PIL" 2>/dev/null || pip install -q pillow || true; python3 ../test/shrink.py || true
           git init -q . && git config user.name "Phone test" && git config user.email "noreply@github.com"
           git add -A && git commit -qm "Phone test, Android API ${{ matrix.api }}, run ${{ github.run_number }}"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/phone-results-${{ matrix.api }}
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" HEAD:refs/heads/${{ github.ref_name == 'phone-diag' && 'phone-diag-results' || format('phone-results-{0}', matrix.api) }}

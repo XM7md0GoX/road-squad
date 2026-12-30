@@ -93,4 +93,4 @@ for k,_,t,v in [x for c in xml(F['res/ic.xml'])[2] for x in c[1]]:need(t==1 and 
 from PIL import Image
 for f,s in(('res/ic.png',192),('res/ic_back.png',432),('res/ic_front.png',432)):need(Image.open(io.BytesIO(F[f])).size==(s,s),f)
 C=readdex(F['classes.dex'],False);names={x[0] for x in C};a=dict((k,v) for k,_,_,v in act[1]);need('L'+a['name'].replace('.','/')+';' in names,'the window named in the manifest exists')
-strs=[i[3] for x in C if x[1]!='field' for i in x[7].values() if i[1]=='const-string'];need('file:///android_asset/index.html' in strs and 'assets/index.html' in F and b"location.replace('game.html')" in F['assets/index.html'] and 'assets/game.html' in F,'the pages it opens are inside');print('every check passed:',len(b),'bytes,',len(F),'files')
+strs=[i[3] for x in C if x[1]!='field' for i in x[7].values() if i[1]=='const-string'];need('file:///android_asset/index.html#' in strs and 'assets/index.html' in F and b"location.replace('game.html')" in F['assets/index.html'] and 'assets/game.html' in F,'the pages it opens are inside');print('every check passed:',len(b),'bytes,',len(F),'files')

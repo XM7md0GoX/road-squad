@@ -23,7 +23,7 @@ def page(src,v,where=None):
     s=open(src,encoding='utf8').read()
     def r(a,b):
         nonlocal s;assert s.count(a)==1,(s.count(a),a[:60]);s=s.replace(a,b)
-    r('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">',f'<script>self.ROADAPP=1;self.ROADV={v}'+(f';self.ROADSRC="{where}"' if where else '')+'</script>\n'+lettering())
+    r('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">',f"<script>self.ROADAPP=1;self.ROADV={v};try{{const t=JSON.parse(localStorage.getItem('roadsquad-app')).top;if(t>0)document.documentElement.style.setProperty('--sa',t/devicePixelRatio+'px')}}catch(e){{}}"+(f';self.ROADSRC="{where}"' if where else '')+'</script>\n'+lettering())
     s=re.sub(r'<meta name="claude:search"[^>]*>\n','',s,count=1)
     r('initial-scale=1,user-scalable=no"','initial-scale=1,user-scalable=no,viewport-fit=cover"')
     r('<button id="mvl">Load</button></div>`)]};','<button id="mvl">Load</button></div>`)+ROADNOTE()]};')
@@ -35,7 +35,7 @@ def boot(v,shell):return '<!DOCTYPE html><html lang="en"><head><meta charset="ut
 # the app fills the whole screen: buttons keep clear of the camera hole at the top, the sky goes behind it
 EDGES="""
 <style>
-:root{--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+:root{--st:max(env(safe-area-inset-top,0px),var(--sa,0px));--sb:env(safe-area-inset-bottom,0px)}
 #hud{padding-top:calc(12px + var(--st))}
 #perks{top:calc(134px + var(--st));max-height:calc(100% - 236px - var(--st) - var(--sb))}
 #toast{top:calc(68px + var(--st))}

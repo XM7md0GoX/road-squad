@@ -300,7 +300,7 @@ const BOSSES=['Stomper','Slime king','Goo cannon','Iron ram','Night queen','Lase
  BOSSTIP=['Calls in helpers','Sheds slimes when hit','Move off the red circles','Leave the red lane before it charges','Shoot her eggs before they hatch','Get out of the glowing half','Stand in the gap between the lights','Red lanes get hit. Move to the clear one'],
  BOSSC=[[.58,.20,.62],[.36,.80,.30],[.15,.60,.55],[.74,.25,.22],[.46,.24,.72],[.45,.50,.60],[.66,.70,.84],[.82,.40,.18]];
 // special levels from level 4 on: name, what changes
-const TWISTS={swarm:['Swarm','Twice the enemies, half as tough'],treasure:['Treasure road','Gold goblins everywhere'],rush:['Rush hour','Everything moves faster'],heavy:['Heavy guard','Brutes lead the waves'],arsenal:['Arsenal','You start with a rocket launcher'],meteor:['Meteor shower','Fireballs hit the marked spots'],bombs:['Bomb squad','Bombers everywhere'],fog:['Thick fog','You can\'t see far ahead']};
+const TWISTS={swarm:['Swarm','Twice the enemies, half as tough'],treasure:['Treasure road','Gold goblins everywhere'],rush:['Rush hour','Everything moves faster'],heavy:['Heavy guard','Brutes lead the waves'],arsenal:['Arsenal','You start with a stronger weapon'],meteor:['Meteor shower','Fireballs hit the marked spots'],bombs:['Bomb squad','Bombers everywhere'],fog:['Thick fog','You can\'t see far ahead']};
 const twistOf=lv=>lv<4?'':lv>11?['meteor','','bombs','swarm','treasure','fog','rush','','heavy','arsenal','meteor','bombs'][(lv-12)%12]:['swarm','','treasure','rush','','heavy','arsenal',''][(lv-4)%8];
 // heroes lead the squad: price, colours, starting power, cooldown, ability
 const HEROES={
@@ -408,7 +408,7 @@ function musicTick(){if(!AC||!mus)return;const on=P.tunes,now=AC.currentTime,wan
 const chime=()=>{const f=430+R()*90;blip(f,f*2,.13,.05,'sine')};
 
 /* ---------- WebGL: instanced boxes, balls and tubes ---------- */
-const cv=$('gl'),gl=cv.getContext('webgl2',{alpha:false,antialias:true,premultipliedAlpha:true,powerPreference:'high-performance'});
+let cv=$('gl');const open3d=smooth=>cv.getContext('webgl2',{alpha:false,antialias:smooth,premultipliedAlpha:true,powerPreference:'high-performance'});let gl=open3d(P.plain!=new Date().toDateString());
 if(!gl){$('sub').textContent='This game needs WebGL 2, which this browser has turned off. Try another browser.';$('go').disabled=true}
 const N=16;let VP=new Float32Array(16),W=1,H=1,DPR=1,prog,mesh=[],turn=0,turns=0;
 // kind: 0 box, 1 ball, 2 tube, 3 square pyramid, 4 cone, 5 flat disc, 6 star. d: 0 normal, 1 extra smooth, 2 for small or distant parts, 3 for shadows, 4 for tiny boxes
@@ -559,7 +559,7 @@ function camera(sx,sy){const a=W/H,q=cam.f,tv=Math.max(.52,.395/a)*(1-.42*q),dy=
  seeX=.87*Math.sqrt(1+px*px);seeY=.87*Math.sqrt(1+VP[5]*VP[5]+VP[9]*VP[9]);seeK=cam.k*DPR;
  cam.hz=cl(50-50*(fy/fz)/tv+2,1,60)} // where the sky's colours end, in % from the top
 function proj(x,y,z){const w=VP[7]*y+VP[11]*z+VP[15];return[(1+(VP[0]*x+VP[12])/w)*W/2,(1-(VP[5]*y+VP[9]*z+VP[13])/w)*H/2,cam.k/w]}
-function resize(){W=innerWidth||1;H=innerHeight||1;cv.width=W*DPR;cv.height=H*DPR;gl&&gl.viewport(0,0,cv.width,cv.height);
+function resize(){W=innerWidth||1;H=innerHeight||1;cv.width=W*DPR;cv.height=H*DPR;gl&&gl.viewport(0,0,cv.width,cv.height);peek=peekGap=2;
  beat=0;const c=$('coins').getBoundingClientRect();cam.cx=c.left+22;cam.cy=c.top+22}
 
 /* ---------- game state ---------- */
@@ -569,14 +569,14 @@ function look(n){side=n%2?1:-1;theme=THEMES[place(n)];buildSky();const b=documen
 // br: boss rush, short legs with a boss at the end of each. off: endless roads start in a different place every time
 function reset(endless=false,br=false){
  const lv=endless?1:P.lv,tw=endless?'':twistOf(lv),off=endless&&(br||P.best)?R()*THEMES.length|0:0;look(lv+off);
- S={lv,endless,br:br?1:0,ord:br?[0,1,2,3,4,5,6,7].map(k=>[R(),k]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]):null,off,tw,stage:0,stT:0,loot:[],ab:4,rally:0,titan:0,storm:0,fire:null,hole:null,bolts:[],tur:[],base:3,t:br?45:0,len:endless?75:Math.min(50+lv*3,75),x:0,tx:0,n:1+P.up[0]+it('tags')*2+(br?24:0),gun:(br?2:lv>10?3:(lv-1)/4|0)+(it('rifle')?1:0),rate:1,dmg:1,cd:0,
+ S={lv,endless,br:br?1:0,ord:br?[0,1,2,3,4,5,6,7].map(k=>[R(),k]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]):null,off,tw,stage:0,stT:0,loot:[],ab:4,rally:0,titan:0,storm:0,fire:null,hole:null,bolts:[],tur:[],base:3,t:br?45:0,len:endless?75:Math.min(50+lv*3,75),x:0,tx:0,n:1+P.up[0]+it('tags')*2+(br?24:0),gun:(br?2:lv>21?4:lv>10?3:(lv-1)/4|0)+(it('rifle')?1:0),rate:1,dmg:1,cd:0,
   men:[],foes:[],shots:[],items:[],mines:[],bits:[],fx:[],pops:[],fly:[],souls:[],pk:{},goo:[],arcs:[],rings:[],plane:null,bub:0,bubT:0,medT:3,airT:4,tankT:1,droneT:0,mineT:1,sawA:0,lzT:2,lz:0,wallT:4,wall:0,nadT:3,nado:null,sand:0,mirror:0,radT:9,draT:9,corT:5,genT:0,dps:3,picks:0,next:.2,wave:3,k:0,gobs:[],
   boss:null,dying:null,slowT:0,stop:0,earned:0,scroll:0,hurt:0,bump:0,warn:0,loud:0,over:0,kills:0,top:0,touched:false,cheer:0,critT:0,ban:null,marks:[],passed:[],done:[],paid:false};
  S.men.push({x:0,z:0,f:0,v:0,y:0,k:0,grow:0});
  const hp=HEROES[P.hero].pk;if(hp)S.pk[hp]=1;
  if(it('medal')&&R()<.2+.16*it('medal')){const k=pool()[0];S.pk[k]=pk(k)+1}
  {const l=it('crown');for(let n=l?1+(l>2)+(l>4)+(l%2<1&&R()<.5?1:0):0;n>0;n--){const k=pool()[0];if(k)S.pk[k]=pk(k)+1}}
- if(tw=='arsenal')S.gun=Math.max(4,S.gun);
+ if(tw=='arsenal')S.gun=Math.max(4,S.gun+1);
  goblins();
  // arches on the endless road: every friend's distance, and your own best
  if(endless&&!br)S.marks=[...P.board.filter(b=>b.m>=30).map(b=>({m:b.m,n:b.n})),...(P.best>=30?[{m:P.best,me:1}]:[])].sort((a,b)=>a.m-b.m);
@@ -1327,7 +1327,12 @@ function render(){
  gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.disable(gl.DEPTH_TEST);tq=0;words();if(tq){gl.useProgram(txt.p);gl.uniform2f(txt.u.rs,W,H);flat(txt,TQ,tq,12)}
  if(vg>0||turns<4){gl.useProgram(red.p);gl.uniform2f(red.u.rs,W,H);gl.uniform1f(red.u.k,vg);gl.bindVertexArray(sky.va);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
  gl.enable(gl.DEPTH_TEST);
- gl.bindVertexArray(null);if(cv.style.visibility)cv.style.visibility=''}
+ gl.bindVertexArray(null);if(--peek<1)seen3d();if(cv.style.visibility)cv.style.visibility=''}
+// on some phones the canvas can stay black. So a few dots are looked at after every change of size and now and then: if all are black it is set up again, and in the end it does without smooth edges
+let peek=2,peekGap=2,sick=0;const DOT=new Uint8Array(4);
+function seen3d(){let fine=gl.isContextLost();for(const y of[.93,.62,.3])if(!fine){gl.readPixels(cv.width/2|0,cv.height*y|0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,DOT);fine=DOT[0]+DOT[1]+DOT[2]>0}
+ if(fine){peek=peekGap=Math.min(3600,peekGap*4);return}
+ if(++sick<4)resize();else if(sick==4){P.plain=new Date().toDateString();const c=cv.cloneNode();cv.replaceWith(c);cv=c;gl=open3d(false);touch();initGL();resize()}else peek=1e9}
 function words(){
  for(const m of S.marks){const z=S.scroll-m.m;if(z<-74||z>2)continue;const a=proj(0,5.25,z),t=`${m.me?'Your best':iso(m.n)}  ${num(m.m)} m`;word(t,a[0],a[1],Math.max(13,fit(t,a[2]*.86,a[2]*8.6)),'#fff',cl(-(z+3)/9,0,1))}
  for(const i of S.items){if(i.z>4)continue;const g=i.kind=='gate'||i.kind=='mult',a=proj(i.x,g?1.5:1.05,i.z+(g?0:.9)),z=a[2];
@@ -1494,7 +1499,7 @@ function add(){const e=incoming($('code').value);note=!e?'That text has no chall
 // ---- progress as a code, to carry it to another phone or into the Android app
 const packed=async(b,out)=>new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(out?new CompressionStream('deflate'):new DecompressionStream('deflate'))).arrayBuffer());
 const sumOf=t=>{let a=7;for(let i=0;i<t.length;i++)a=(a*31+t.charCodeAt(i))%1679616;return a.toString(36).padStart(4,'0')};
-async function toCode(){const q={...P};delete q.open;delete q.look;let b=new TextEncoder().encode(JSON.stringify(q)),k='p';try{b=await packed(b,true);k='c'}catch(e){}
+async function toCode(){const q={...P};delete q.open;delete q.look;delete q.plain;let b=new TextEncoder().encode(JSON.stringify(q)),k='p';try{b=await packed(b,true);k='c'}catch(e){}
  let t='';for(const v of b)t+=String.fromCharCode(v);t=k+btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');return`ROADSQUAD.${t}.${sumOf(t)}`}
 // only what the game knows gets through, so a damaged or edited code can't break it
 function sane(d){const n=(v,a,b)=>Number.isFinite(v)?Math.round(cl(v,a,b)):a,o={};if(!d||typeof d!='object'||!(d.lv>=1))return null;
@@ -1513,7 +1518,7 @@ async function giveCode(){const t=await toCode(),ok=await toClipboard(t);note=ok
 async function takeCode(){const d=await fromCode($('mvi').value);copyBox='';if(!d){note='That is not a whole progress code. Copy it again and paste all of it.';sheet('set');$('sheet').querySelector('.note').scrollIntoView({block:'center'});return}
  const say=q=>`level ${num(q.lv)}, ${num(q.coins)} coins, ${Object.keys(q.heroes).length} hero${Object.keys(q.heroes).length>1?'es':''}`;
  ask({pic:bust(d.hero||'rook',1),title:'Load this progress?',text:`The code holds ${say(d)}. It replaces what is on this phone now: ${say(P)}.`,yes:'Load it',no:'Keep mine',onNo(){},
-  onYes(){const keep={look:P.look};P={...JSON.parse(JSON.stringify(BLANK)),...d,...keep};waiting=null;dayCheck();save();detail();mute();$('sheet').hidden=true;reset();menu('menu');tuneUp();chime();$('res').hidden=false;note2(['Your progress is here.'])}})}
+  onYes(){const keep={look:P.look,plain:P.plain};P={...JSON.parse(JSON.stringify(BLANK)),...d,...keep};waiting=null;dayCheck();save();detail();mute();$('sheet').hidden=true;reset();menu('menu');tuneUp();chime();$('res').hidden=false;note2(['Your progress is here.'])}})}
 // the Android app's back button: closes what is open, holds a run, and leaves the game from the title screen
 self.appBack=()=>{if(!$('loot').hidden)$('lok').click();else if(card)answer('onNo');else if(!$('sheet').hidden)$('shut').click();else if(mode=='play'){if(!picking&&!S.over)pause(!paused)}else if(mode!='menu')menu('menu');else location.href='app:exit'};
 // ---- cards that ask one question: a friend's challenge, or a run that was cut off
@@ -1542,9 +1547,12 @@ document.addEventListener('click',e=>{if(e.target.closest('button')){audio();bli
 
 /* ---------- input ---------- */
 let pid=null,px=0;const keys={};
+function touch(){
 cv.addEventListener('pointerdown',e=>{pid=e.pointerId;px=e.clientX;try{cv.setPointerCapture(pid)}catch(x){}audio()});
 cv.addEventListener('pointermove',e=>{if(e.pointerId!==pid||mode!='play'||paused)return;const k=proj(0,0,0)[2];S.tx=cl(S.tx+(e.clientX-px)/k*1.35,-HALF+.6,HALF-.6);px=e.clientX;if(!$('hand').hidden&&S.t>1.2)$('hand').hidden=true});
 for(const t of['pointerup','pointercancel'])cv.addEventListener(t,()=>pid=null);
+cv.addEventListener('webglcontextlost',e=>e.preventDefault());cv.addEventListener('webglcontextrestored',()=>{initGL();resize()})}
+touch();
 addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key=='Escape'&&!$('loot').hidden){$('lok').click();return}if(e.key=='Escape'&&!$('sheet').hidden){$('shut').click();return}keys[e.key.toLowerCase()]=1;if(e.key==' '&&mode=='play'&&!paused){e.preventDefault();ability()}if(e.key=='Escape'||e.key.toLowerCase()=='p')pause(!paused);if(e.key.toLowerCase()=='x'&&mode=='play'&&topSpeed()>1)$('spd').click();if(e.key.startsWith('Arrow'))e.preventDefault()});
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
 
@@ -1586,8 +1594,7 @@ function boot(d){load(d);detail();const o=P.open;P.open=null;const whole=o&&o.r&
  // a preview scene behind the title
  S.items.push({kind:'gate',x:LANE,z:-17,v:12,step:9e9,acc:0,hit:0});for(let i=0;i<9;i++)foe('walker',lane(-1,3.6),-15-i*2.2);S.foes.length=6;foe('slime',-3.2,-12);foe('goblin',2.6,-24);foe('bomber',-1.4,-14);foe('shield',-2.6,-17);foe('brute',-1.6,-20);S.foes.forEach(f=>f.v=0);S.items.length=1;
  requestAnimationFrame(frame)}
-cv.addEventListener('webglcontextlost',e=>e.preventDefault());cv.addEventListener('webglcontextrestored',()=>{initGL();resize()});
-self.game={fitAll,get clarity(){return{level,fixed,DPR,shadow:gfx.shadow,drawn:mesh.map(m=>m.c)}},pace,detail,toCode,fromCode,sane,get S(){return S},bump,claim,deals,dealPrice,crack,loot,roll,LINES,WEEK,SUITS,BUNDLES,speed,topSpeed,weekOf,price,get waiting(){return waiting},get card(){return card},save,get P(){return P},get mode(){return mode},step,start,ability,chips,cost,sheet,render,hud,reset,menu,pause,dayCheck,track,today,before,pack,unpack,merge,incoming,invite,fromLink,tidy,bake,LOOPS,foe,item,bossStep,look,get theme(){return theme},GUNS,PERKS,HEROES,ITEMS,MIS,BOSSES,TWISTS,frame};
+self.game={fitAll,get clarity(){return{level,fixed,DPR,sick,plain:P.plain,shadow:gfx.shadow,drawn:mesh.map(m=>m.c)}},pace,detail,toCode,fromCode,sane,get S(){return S},bump,claim,deals,dealPrice,crack,loot,roll,LINES,WEEK,SUITS,BUNDLES,speed,topSpeed,weekOf,price,get waiting(){return waiting},get card(){return card},save,get P(){return P},get mode(){return mode},step,start,ability,chips,cost,sheet,render,hud,reset,menu,pause,dayCheck,track,today,before,pack,unpack,merge,incoming,invite,fromLink,tidy,bake,LOOPS,foe,item,bossStep,look,get theme(){return theme},GUNS,PERKS,HEROES,ITEMS,MIS,BOSSES,TWISTS,frame};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 }
 </script>
