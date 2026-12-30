@@ -10,6 +10,8 @@
  let busy=false,ready=0,last=-1e9,touched=-1e9,leaving=false,apk='',words=`Game version ${V}. The app looks for a newer one each time you open it.`;
  const label=()=>apk?'Get the new app':'Check now',tell=(t,link='')=>{words=t;apk=link;if($('updn')){$('updn').textContent=t;$('upd').textContent=label()}};
  self.ROADNOTE=()=>`<h3>Updates</h3><p id="updn" role="status">${words}</p><button id="upd" class="wide">${label()}</button>`;
+ // a run is never disturbed: looking, checking and storing wait until it is over or paused
+ const playing=()=>self.game&&game.mode=='play'&&$('menu').hidden,rest=async()=>{while(playing())await new Promise(r=>setTimeout(r,900))};
  // the newest page and the one in use stay on the phone, everything older goes
  function store(i,t){const a=read();for(const q of a.list)if(q.v!=V&&q.v!=i.v)localStorage.removeItem(PAGE+q.v);
   localStorage.setItem(PAGE+i.v,t);a.list=[{v:i.v,n:t.length,tries:0,note:String(i.note||'').slice(0,160)},...a.list.filter(q=>q.v==V)];write(a)}
@@ -17,9 +19,9 @@
   if(i.v<=V)return tell(`Game version ${V}. This is the newest one.`);
   if((i.shell||0)>(a.shell||0))return tell(`Game version ${V}. Version ${i.v} needs the new app.`,/^https:/.test(i.apk)?i.apk:`https://github.com/${REPO}`);
   if(a.bad[i.v]==day())return tell(`Game version ${V}. Version ${i.v} didn't start on this phone, so the app went back.`);
-  if(!a.list.some(q=>q.v==i.v&&localStorage.getItem(PAGE+q.v)?.length==q.n)){if(asked)tell(`Downloading version ${i.v}...`);const t=await get(home('game.html'),60000);if(t.length!=i.n||mark(t)!=i.h)throw Error('not whole');store(i,t)}
+  if(!a.list.some(q=>q.v==i.v&&localStorage.getItem(PAGE+q.v)?.length==q.n)){if(asked)tell(`Downloading version ${i.v}...`);const t=await get(home('game.html'),60000);await rest();if(t.length!=i.n||mark(t)!=i.h)throw Error('not whole');store(i,t)}
   ready=i.v;tell(`Version ${i.v} is ready. It starts when you are on the title screen.`)}
- async function look(asked){if(busy||!asked&&performance.now()-last<6e5)return;busy=true;last=performance.now();if(asked)tell('Looking for a newer version...');
+ async function look(asked){if(busy||!asked&&(playing()||performance.now()-last<6e5))return;busy=true;last=performance.now();if(asked)tell('Looking for a newer version...');
   let done=false;for(const home of HOMES)try{await from(home,asked);done=true;break}catch(e){}
   if(!done){last=performance.now()-54e4;if(asked)tell("Couldn't get the update. Check your internet and try again.")} // tries again after a minute
   busy=false}

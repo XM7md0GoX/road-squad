@@ -12,9 +12,10 @@ class H(http.server.SimpleHTTPRequestHandler):
     def do_GET(s):
         if s.directory!=APP:asked.append((s.directory[-1],s.path.split('?')[0]))
         if s.directory in down:s.send_error(503);return
+        if s.directory!=APP and s.path.startswith('/game.html'):time.sleep(late[0])
         super().do_GET()
     def log_message(s,*a):pass
-down=set()
+down=set();late=[0]
 def serve(d,port):q=http.server.ThreadingHTTPServer(('127.0.0.1',port),functools.partial(H,directory=d));threading.Thread(target=q.serve_forever,daemon=True).start();return q
 def put(d,f,t):open(os.path.join(d,f),'w',encoding='utf8',newline='\n').write(t)
 def install(v,shell):put(APP,'index.html',boot(v,shell));put(APP,'game.html',page(LINK,v,WHERE))
@@ -74,7 +75,10 @@ with sync_playwright() as p:
     publish(14,shell=9);start(4500);t=check();ok('says when the new app is needed',V()==13 and 'needs the new app' in t and pg.inner_text('#upd')=='Get the new app',t);pg.screenshot(path=PICS+'/update-3.png');gone.clear();pg.tap('#upd');pg.wait_for_timeout(400);ok('and opens its download',any(u.startswith('app:open?https%3A%2F%2Fexample.com%2FRoad-squad.apk') for u in gone),gone)
     down.update((HUB,HUB2));start(3000);ok('works without internet',V()==13 and runs());t=check();ok('says so when asked',"Check your internet" in t,t);down.clear()
     install(15,4);start();ok('a newer APK wins over older downloads',V()==15 and runs() and vs()==[] and A()['shell']==4 and pg.evaluate("Object.keys(localStorage).filter(k=>k.startsWith('roadsquad-page')).length")==0,A());ok('progress survived it all',pg.evaluate("game.P.coins==777&&game.P.lv==9"))
-    pg.evaluate("localStorage.setItem('roadsquad-app','{broken')");start();ok('a damaged list of versions does no harm',V()==15 and runs() and vs()==[],A())
+    # updates keep away from a running game
+    publish(16);asked.clear();start(200);pg.evaluate("()=>{game.start();game.S.picks=99}");pg.wait_for_timeout(3500);ok('nothing is looked up during a run',not asked and V()==15 and pg.evaluate("game.mode")=='play',asked);pg.evaluate("game.pause(true)");ok('a paused run is a good moment to fetch it',until("(localStorage.getItem('roadsquad-app')||'').includes('\"v\":16')",8),asked);pg.wait_for_timeout(4200);ok('but it does not end the run',V()==15 and pg.evaluate("game.mode")=='play');pg.evaluate("()=>{game.pause(false);game.menu('menu')}");ok('and starts on the title screen',until("self.ROADV==16&&!!self.game"));pg.wait_for_timeout(1800)
+    late[0]=2;publish(17);start(1250);pg.evaluate("()=>{game.start();game.S.picks=99}");n3=len(asked);pg.wait_for_timeout(4000);ok('a download that ends during a run is put away later',V()==16 and 17 not in vs() and any(q[1]=='/game.html' for q in asked),(vs(),asked));pg.evaluate("game.menu('menu')");ok('as soon as the run is over',until("self.ROADV==17&&!!self.game",12),vs());late[0]=0;pg.wait_for_timeout(1800);install(18,4);start()
+    pg.evaluate("localStorage.setItem('roadsquad-app','{broken')");start();ok('a damaged list of versions does no harm',V()==18 and runs() and vs()==[],A())
     ok('no unexpected errors',not errs,errs[:5]);print('     errors from the versions broken on purpose:',len(broken),sorted(set(x[:60] for x in broken)))
     pg2=c.new_page();pg2.add_init_script("delete Object.hasOwn");pg2.goto('http://127.0.0.1:8124/index.html');pg2.wait_for_timeout(500);ok('an engine that is too old gets a message','update Android System WebView' in pg2.inner_text('body') and pg2.url.endswith('index.html'));pg2.screenshot(path=PICS+'/update-4.png');b.close()
 print(score[0],'passed,',score[1],'failed')

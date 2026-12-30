@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        api: ${{ github.ref_name == 'phone-diag' && fromJSON('[36, 361, 362]') || fromJSON(github.event.head_commit.message == 'Test Android 14 and 15 again' && '[34, 35]' || '[30, 33, 34, 35, 36]') }}
+        api: ${{ github.ref_name == 'phone-diag' && fromJSON('[34, 36]') || fromJSON(github.event.head_commit.message == 'Test Android 14 and 15 again' && '[34, 35]' || '[30, 33, 34, 35, 36]') }}
     steps:
       - uses: actions/checkout@v6
       - name: Let the virtual phone use the processor directly
@@ -21,7 +21,7 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - name: Test
-        run: SCRIPT=${{ github.ref_name == 'phone-diag' && 'diag.py' || 'phone.py' }} bash test/run.sh ${{ matrix.api > 100 && 36 || matrix.api }} || true
+        run: SCRIPT=${{ github.ref_name == 'phone-diag' && 'perf.py' || 'phone.py' }} bash test/run.sh ${{ matrix.api > 100 && 36 || matrix.api }} || true
         timeout-minutes: 32
         continue-on-error: true
       - name: Keep the results
