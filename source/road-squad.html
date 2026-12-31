@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <title>Road squad</title>
-<meta name="claude:search" content="A 3D lane shooter game played by dragging left and right. One soldier runs down a road firing nonstop: shoot number gates to grow into an army, break crates for better weapons, and pick powers such as chain lightning, drones or a tank. Nine pairs of powers combine into something new. Eight bosses, ten unlockable heroes, a road map with stars and chests, a shop with free crates, bundles and legendary gear, daily, weekly and nonstop quests, a special road every day, an endless road, a boss rush, and a friends leaderboard built from challenge links. Bright cartoon look. Also known as a crowd runner, army runner or gate shooter, like the games in mobile ads.">
+<meta name="claude:search" content="A 3D lane shooter game played by dragging left and right. One soldier runs down a road firing nonstop: shoot number gates to grow into an army, break crates for better weapons, and pick powers such as chain lightning, drones or a tank. Nine pairs of powers combine into something new. Eight bosses, ten unlockable heroes, a road map with stars and chests, a shop with free crates, bundles and legendary gear, daily, weekly and nonstop quests, a special road every day, an endless road, a boss rush, army ranks from private to general, and a friends leaderboard built from challenge links. Squads of 150 soldiers and more. In English and Arabic (فرقة الطريق). Bright cartoon look. Also known as a crowd runner, army runner or gate shooter, like the games in mobile ads.">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Lalezar&display=swap">
 <style>
 :root{color-scheme:light;--ink:#10273f;--blue:#1f7bf2;--gold:#ffc928;--red:#ef3f3a;--sky1:#2f9fe8;--sky2:#c4ecfa}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
-body{background:linear-gradient(var(--sky1),var(--sky2) var(--hz,18.5%));color:#fff;font:calc(17px*var(--t,1))/1.3 "Lilita One","Arial Rounded MT Bold",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+body{background:linear-gradient(var(--sky1),var(--sky2) var(--hz,18.5%));color:#fff;font:calc(17px*var(--t,1))/1.3 "Lilita One","Lalezar","Arial Rounded MT Bold",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
 button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
@@ -80,7 +80,7 @@ h1{font-size:calc(clamp(44px,13vw,52px)*var(--t,1));line-height:1.05;margin:0;fo
 @media(max-height:520px) and (min-aspect-ratio:1/1){#menu{flex-direction:row;align-items:center;gap:22px;padding:calc(62px/var(--k,1)) max(20px,4vw) 10px}#head{flex:1}#dock{flex:1.25;gap:8px}#tools button{min-height:54px}#go,#end{min-height:52px}#perks{top:70px;max-height:calc(100% - 140px)}#pick{padding-top:14px;gap:8px}#pick h2{font-size:calc(26px*var(--t,1))}#cards{max-width:760px;grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 <div id="menu">
-  <div id="head"><div id="stars" hidden></div><h1 id="ttl">Road squad</h1><p id="sub">Drag to move. Your squad never stops firing. Shoot gates for soldiers, crates for weapons, and pick new powers on the way.</p><button id="path" aria-label="Road map"></button><div id="res"></div></div>
+  <div id="head"><div id="stars" hidden></div><h1 id="ttl">Road squad</h1><p id="sub">Drag to move. Your squad never stops firing. Shoot gates for soldiers, crates for weapons, and pick new powers on the way.</p><button id="path" aria-label="Road map"></button><button id="rk" aria-label="Army rank" hidden></button><div id="res"></div><button id="ara" lang="ar" data-raw="1" hidden>العربية</button></div>
   <div id="dock"><button id="goal" hidden></button><div id="shop"></div>
   <div id="tools"><button id="bh"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="5.500"/><path d="M2 23c0-13 20-13 20 0z"/></svg>Heroes<i class="dot" id="bhn" hidden></i></button><button id="bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 2h4c1 4 7 4 8 0h4l2 8-3 1.500V22H5V11.500L2 10zM8 14h8v2.500H8z"/></svg>Gear<i class="dot" id="bgn" hidden></i></button><button id="bs"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h18l2.500 8c0 2-1.300 3.300-2.500 3.500V23H3V12.500C1.800 12.300.5 11 .5 9zM6 14v6h6v-6zM15 14v9h3.500v-9z"/></svg>Shop<i id="bsn" hidden></i></button><button id="bm"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M8 1h8v3h4v19H4V4h4zM6.500 13l4.500 5 7-8.500-2.300-1.900-4.900 6-2.200-2.500z"/></svg>Quests<i id="bmn" hidden></i></button><button id="bl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6 1h12v3h5c0 5.500-2 8-5.500 8.800-.9 1.900-2.200 3-4 3.500V19H18v4H6v-4h4.500v-2.700c-1.800-.5-3.100-1.600-4-3.500C3 12 1 9.500 1 4h5zM6 6.500H3.700c.3 1.900 1 3 2.300 3.600zM18 6.500v3.600c1.300-.6 2-1.700 2.300-3.600z"/></svg>Ranks</button></div>
   <button id="share" hidden>Challenge friends</button>
@@ -126,7 +126,7 @@ h1{font-size:calc(clamp(44px,13vw,52px)*var(--t,1));line-height:1.05;margin:0;fo
 .rank svg.bust{width:38px;height:44px;border-radius:9px;flex:none}
 .rank b{font-weight:400;font-size:calc(19px*var(--t,1));flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.25}.rank b small{display:block;font-size:calc(14px*var(--t,1));color:#40597a}.rank .me b small{color:var(--ink)}
 .rank .sc{font-size:calc(19px*var(--t,1));flex:none}
-#sheet .rank button{background:none;color:#40597a;min-width:44px;padding:0;margin-right:-8px;flex:none;display:grid;place-items:center}.rank button svg{width:18px;height:18px}
+#sheet .rank button{background:none;color:#40597a;min-width:44px;padding:0;margin-inline-end:-8px;flex:none;display:grid;place-items:center}.rank button svg{width:18px;height:18px}
 .none{background:#ffffff24;border-radius:14px;padding:14px;font-size:calc(16px*var(--t,1))}
 .mis{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:#fff;color:var(--ink);border-radius:18px;padding:12px;margin-bottom:12px}
 .mis>span{width:52px;height:52px;border-radius:12px;display:grid;place-items:center}.mis svg{width:34px;height:34px}
@@ -209,14 +209,14 @@ button{transition:transform .07s,filter .07s}button:active{filter:brightness(.94
 #spd:not([hidden])~#next{right:82px;max-width:calc(100% - 180px)}#spd:not([hidden])~#toast{top:118px}
 #sheet h3{font-size:calc(25px*var(--t,1));font-weight:400;margin:22px 0 8px;line-height:1.1}#sheet h3:first-of-type{margin-top:6px}
 #sheet .note{min-height:0;margin:0 0 10px}#sheet .note:empty{display:none}
-.tabs i{font-style:normal;background:var(--red);color:#fff;border-radius:11px;min-width:22px;padding:0 6px;margin-left:6px;font-size:calc(15px*var(--t,1));display:inline-block}
+.tabs i{font-style:normal;background:var(--red);color:#fff;border-radius:11px;min-width:22px;padding:0 6px;margin-inline-start:6px;font-size:calc(15px*var(--t,1));display:inline-block}
 #sheet .mis+.wide,#sheet p+.wide{margin:0 0 12px}
 .cr{grid-template-columns:72px minmax(0,1fr) auto}.mis svg.crate{width:72px;height:69px}.cr.ok svg.crate{animation:beat 1.2s ease-in-out infinite}.cr .wait{max-width:104px;text-align:end;font-size:calc(15px*var(--t,1))}
 .deal{background:#fff;color:var(--ink);border-radius:18px;padding:12px;margin-bottom:12px}.deal>b{font-weight:400;font-size:calc(21px*var(--t,1));display:block;margin-bottom:8px}
 .parts,#lr{display:flex;gap:8px;justify-content:center}.parts>div,#lr>div{flex:1;max-width:120px;background:#e9f0f6;border-radius:14px;padding:9px 4px 7px;text-align:center;border:3px solid #e9f0f6;line-height:1.15;color:var(--ink)}
 .parts span,#lr span{display:grid;place-items:center;width:50px;height:50px;border-radius:12px;margin:0 auto 6px}.parts svg,#lr svg{width:34px;height:34px}.parts b,#lr b{font-weight:400;font-size:calc(16px*var(--t,1));display:block}.parts small,#lr small{font-size:calc(14px*var(--t,1));color:#40597a}
 .parts .t1,#lr .t1,.item.t1,.elite.t1{border-color:#8a45d6}.parts .t2,#lr .t2,.item.t2,.elite.t2{border-color:#f0a500}
-#sheet .deal button{width:100%;margin-top:10px;font-size:calc(19px*var(--t,1))}.deal s{opacity:.62;font-size:calc(16px*var(--t,1));margin-right:6px}
+#sheet .deal button{width:100%;margin-top:10px;font-size:calc(19px*var(--t,1))}.deal s{opacity:.62;font-size:calc(16px*var(--t,1));margin-inline-end:6px}
 .elite{border:4px solid;grid-template-columns:72px minmax(0,1fr)}.elite .big{width:72px;height:72px;border-radius:16px;display:grid;place-items:center;grid-row:1/3}.elite .big svg{width:48px;height:48px}.hero .tier{font-size:calc(16px*var(--t,1))}.elite.t1 .tier{color:#7430bf}.elite.t2 .tier{color:#8f5f00}
 .suits{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}#sheet .suits button{background:#fff;color:var(--ink);border-radius:16px;padding:10px 4px 8px;line-height:1.15}#sheet .suits button:disabled:not(.sel){background:#c9d6e1}.suits svg{width:66px;height:77px;display:block;margin:0 auto 4px}.suits b{font-weight:400;font-size:calc(16px*var(--t,1));display:block}.suits small{font-size:calc(14px*var(--t,1));color:#33496a}.suits .sel{outline:5px solid var(--gold)}
 #items .item{background:#fff;color:var(--ink);border-radius:18px;padding:0 0 10px;display:flex;flex-direction:column;border:4px solid #fff}#items .item.no{background:#a9bccd;border-color:#a9bccd}
@@ -237,6 +237,19 @@ button{transition:transform .07s,filter .07s}button:active{filter:brightness(.94
 @media(max-height:520px) and (min-aspect-ratio:1/1){#go{font-size:calc(19px*var(--t,1));min-height:44px!important}#end,#rush{font-size:calc(17px*var(--t,1));min-height:44px}#dock{gap:7px}#play{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1.5fr);gap:8px}#play #go{grid-column:3;grid-row:1}#play.one #go{grid-column:1/4}#play small{display:none!important}#lb{height:150px}#lb svg{width:100px;height:96px}}
 </style>
 <style>
+/* right to left */
+.ar :is(#menu,#pick,#duel,#loot){transform-origin:100% 0}.ar #path i+i{margin-left:0;margin-right:17px}.ar #path i.now+i{margin-right:21px}.ar #path i+i::before{right:auto;left:100%}.ar #path i.now::before{left:calc(100% + 3px)}.ar #path b{margin-left:0;margin-right:12px}
+.ar #bar{transform-origin:100% 50%}.ar #hud .coin{direction:ltr}.ar :is(#gun,#next,#toast){direction:rtl}.ar #ttl.logo{letter-spacing:0;line-height:1.25;margin:0 0 4px}.ar body{line-height:1.38}
+#ara{margin:12px auto 0;background:#fff;color:var(--ink);border-radius:14px;min-height:46px;padding:4px 24px;font-size:calc(21px*var(--t,1));box-shadow:0 5px 0 #9db6cb;text-shadow:none}#ara:active{transform:translateY(4px);box-shadow:none}#sheet .lang{grid-template-columns:repeat(2,minmax(0,1fr));margin:2px 0 14px}#sheet .lang button{min-height:50px;font-size:calc(20px*var(--t,1))}
+/* army rank: the card on the title and after a run, the badge, the ladder */
+#rk{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:0 11px;align-items:center;background:#fff;color:var(--ink);border-radius:16px;padding:5px 14px 6px 9px;text-align:start;box-shadow:0 5px 0 #9db6cb;width:100%;max-width:310px;margin:12px auto 0;text-shadow:none}#rk:active{transform:translateY(4px);box-shadow:none}
+.badge{width:38px;height:44px;display:block}.badge.big{width:150px;height:175px;margin:0 auto;filter:drop-shadow(0 6px 0 #06182a);animation:pop .5s ease-out .5s backwards}#db .badge.big{width:112px;height:131px;filter:none;animation:none}
+#rk b,.myrank b{font-weight:400;display:block;font-size:calc(18px*var(--t,1));line-height:1.15}#rk .pb{margin:4px 0 0;height:11px}#rk .pb i,.myrank .pb i{background:#1f9d4d}#rk em{font-style:normal;font-size:calc(19px*var(--t,1));color:#177a3a}#rk.up{animation:pop .42s ease-out}
+.myrank{display:grid;grid-template-columns:70px minmax(0,1fr);gap:14px;align-items:center;background:#fff;color:var(--ink);border-radius:18px;padding:12px 14px;margin-bottom:12px}.myrank .badge{width:70px;height:82px}.myrank b{font-size:calc(23px*var(--t,1))}.myrank small{display:block;font-size:calc(15px*var(--t,1));color:#40597a;line-height:1.25;margin-top:5px}
+.ladder{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}.ladder div{background:#ffffff24;border-radius:14px;padding:8px 2px 6px;display:grid;justify-items:center;gap:3px}.ladder .no .badge{filter:grayscale(1);opacity:.45}.ladder small{font-size:calc(14px*var(--t,1));line-height:1.15;text-align:center}
+#tools{grid-template-columns:repeat(var(--n,5),minmax(0,1fr))!important}.fresh{animation:hop .7s ease-in-out 5!important}@keyframes hop{50%{transform:translateY(-7px) scale(1.04)}}#shop.tip button:not(:disabled){animation:hop 1.1s ease-in-out infinite}
+@media(max-height:800px){#stars:not([hidden])~#path{display:none}}@media(max-height:600px){#rk{margin-top:7px;padding:3px 12px 4px 8px}#rk .badge{width:30px;height:35px}#rk{grid-template-columns:30px minmax(0,1fr) auto}}
+@media(max-height:520px) and (min-aspect-ratio:1/1){#rk{padding:3px 12px 4px 8px;margin-top:7px}}
 /* next goal, road map, combos and sorted lists */
 #goal{display:grid;grid-template-columns:38px minmax(0,1fr);gap:0 11px;align-items:center;background:#fff;color:var(--ink);border-radius:16px;padding:7px 12px 8px 8px;text-align:start;box-shadow:0 5px 0 #9db6cb;width:100%}#goal:active{transform:translateY(4px);box-shadow:none}
 #goal span{width:38px;height:38px;border-radius:11px;display:grid;place-items:center}#goal span svg{width:26px;height:26px}#goal b{font-weight:400;display:block;font-size:calc(16px*var(--t,1));line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -268,17 +281,18 @@ button#path{background:none;padding:0;color:#fff;font-size:inherit}#path b{font-
 <script>
 {
 const $=i=>document.getElementById(i),R=Math.random,cl=(v,a,b)=>Math.max(a,Math.min(b,v)),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const HALF=4.6,LANE=2.25,FAR=-64,SHOW=60;
+const HALF=4.6,LANE=2.25,FAR=-64,SHOW=150;
 
 /* ---------- saved progress ---------- */
 // lv..best are the original save; everything after was added later, so an old save simply picks up these defaults
 let P={lv:1,coins:0,up:[0,0,0],mute:false,seen:{},hero:'rook',heroes:{rook:1},items:{},gear:[],best:0,
- id:0,name:'',runs:[],board:[],gone:[],duel:'',day:null,streak:{n:0,d:''},tunes:false,gift:0,buzz:true,week:null,q:{},free:{s:0,b:''},box:{big:0,epic:0},deals:null,suit:'blue',suits:['blue'],spd:1,rush:0,rd:{d:'',n:0},ver:0,fast:false,st:{k:0,b:0,r:0},sr:'',sc:0,fu:{},fail:[0,0],dr:''};
+ id:0,name:'',runs:[],board:[],gone:[],duel:'',day:null,streak:{n:0,d:''},tunes:false,gift:0,buzz:true,week:null,q:{},free:{s:0,b:''},box:{big:0,epic:0},deals:null,suit:'blue',suits:['blue'],spd:1,rush:0,rd:{d:'',n:0},ver:0,fast:false,st:{k:0,b:0,r:0},sr:'',sc:0,fu:{},fail:[0,0],dr:'',xp:-1,lang:''};
 const BLANK=JSON.parse(JSON.stringify(P));
-const load=d=>{if(d&&d.lv)P={...P,...d};if(!P.id)P.id=1+R()*16777213|0;if(!P.runs.length&&P.best)P.runs=[{m:P.best}];P.sr=String(P.sr||'').padEnd(P.lv-1,'1')}; // levels beaten before stars were kept count as one star
+const served=q=>Math.round(q.st.r*55+q.st.k*.2+(q.lv-1)*(40+2*q.lv)); // rank points for runs from before ranks existed
+const load=d=>{if(d&&d.lv)P={...P,...d};if(!P.id)P.id=1+R()*16777213|0;if(!P.runs.length&&P.best)P.runs=[{m:P.best}];P.sr=String(P.sr||'').padEnd(P.lv-1,'1');if(!(P.xp>=0))P.xp=served(P)}; // levels beaten before stars were kept count as one star
 try{load(JSON.parse(localStorage.getItem('roadsquad')))}catch(e){load()}
 // what an unfinished run is worth so far, so closing or reloading the page mid-run still pays it out
-const KEEP=['endless','lv','tw','stage','stT','t','len','n','gun','rate','dmg','pk','earned','scroll','picks','next','k','gobs','loot','ab','abMax','back','kills','top','passed','done','br','off','ord','day','sec','sh'];
+const KEEP=['endless','lv','tw','stage','stT','t','len','n','gun','rate','dmg','pk','earned','scroll','picks','next','k','gobs','loot','ab','abMax','back','kills','top','passed','done','br','off','ord','day','sec','sh','big','cap','won1'];
 let waiting=null; // an interrupted run the player hasn't decided about yet
 const openRun=()=>mode=='play'&&S&&!S.paid?{r:S.over||S.t<5?null:{hero:P.hero,...Object.fromEntries(KEEP.map(k=>[k,S[k]])),picks:S.picks-(picking?1:0)},c:S.over?S.earned:Math.round((S.earned+(S.endless&&!S.br?S.scroll/25|0:0))*(1+.15*it('coin')+.25*pk('greed'))),m:S.endless&&!S.br?S.scroll|0:0}:waiting;
 let dry=false; // true during the practice fight on the title screen: it must not save, sound or show anything
@@ -288,6 +302,734 @@ const iso=n=>'\u2068'+n+'\u2069'; // keeps a right-to-left name from reordering 
 const num=n=>Math.round(n).toLocaleString('en-US'); // 12,345
 const fmt=n=>{for(const[k,u]of[[1e12,'T'],[1e9,'B'],[1e6,'M'],[1e3,'K']])if(n>=k*(k==1e3?10:1))return(n/k).toFixed(n/k<100?1:0)+u;return String(Math.round(n))}; // 12.3K
 window.claude?.hot?.snapshot?.(()=>{save();return P});
+
+/* ---------- languages: every text is written in English above and below. In Arabic it is looked up here when it appears ---------- */
+// # is a number, * is a piece that is looked up by itself. {0} puts the first of them back, {0 coin} with the right form of the word after it
+const AR={
+"Road squad":"فرقة الطريق",
+"Drag to move":"اسحب لتتحرك",
+"Drag to move.":"اسحب لتتحرك.",
+"Your squad never stops firing.":"فرقتك لا تتوقف عن إطلاق النار.",
+"Shoot gates for soldiers, crates for weapons, and pick new powers on the way.":"صوّب على البوابات لتكسب جنودًا، وعلى الصناديق لتكسب أسلحة، واختر قوى جديدة في الطريق.",
+"Soldiers":"الجنود",
+"Damage":"الضرر",
+"Fire rate":"سرعة الإطلاق",
+"Start with #":"تبدأ مع {0}",
+"Heroes":"الأبطال",
+"Gear":"المعدات",
+"Shop":"المتجر",
+"Quests":"المهام",
+"Ranks":"الرتب",
+"Endless":"بلا نهاية",
+"Endless road":"طريق بلا نهاية",
+"Boss rush":"تحدي الزعماء",
+"From level #":"من المرحلة {0}",
+"Best # m":"الأفضل {0 m}",
+"Best # boss":"الأفضل {0 boss}",
+"Best # bosses":"الأفضل {0 boss}",
+"Start level #":"ابدأ المرحلة {0}",
+"Retry level #":"أعد المرحلة {0}",
+"Try again":"حاول مرة أخرى",
+"Run again":"جولة أخرى",
+"Fight again":"قاتل مرة أخرى",
+"Strength: you #, road #":"القوة: أنت {0}، الطريق {1}",
+"# Map":"{0} الخريطة",
+"Boss: *":"الزعيم: {0}",
+"*. Boss: *.":"{0}. الزعيم: {1}.",
+"Challenge friends":"تحدَّ أصدقاءك",
+"Copied. Now paste it in your chat":"تم النسخ. الصقه الآن في المحادثة",
+"New: heroes and quests":"جديد: الأبطال والمهام",
+"New: gear, shop, ranks and the endless road":"جديد: المعدات والمتجر والرتب وطريق بلا نهاية",
+"Level #":"المرحلة {0}",
+"Level":"المرحلة",
+"Today":"اليوم",
+"Boss #":"الزعيم {0}",
+"Stage #":"الجزء {0}",
+"Road map":"خريطة الطريق",
+"Army rank":"رتبتك في الجيش",
+"Settings":"الإعدادات",
+"Pause":"إيقاف مؤقت",
+"Sound effects on or off":"تشغيل المؤثرات الصوتية أو إيقافها",
+"Game speed x#.":"سرعة اللعب x{0}.",
+"Tap to change":"اضغط لتغييرها",
+"Tap to change.":"اضغط لتغييرها.",
+"The #D picture can't start.":"تعذّر تشغيل الصورة ثلاثية الأبعاد.",
+"Close the game and open it again.":"أغلق اللعبة وافتحها من جديد.",
+"If that doesn't help, WebGL # is turned off here: try another browser.":"إن لم ينفع ذلك، فميزة WebGL {0} متوقفة هنا: جرّب متصفحًا آخر.",
+"Starting the #D picture...":"جارٍ تشغيل الصورة...",
+"Done":"تم",
+"Collect":"استلم",
+"Later":"لاحقًا",
+"Play":"العب",
+"Back":"رجوع",
+"New":"جديد",
+"Pick a power":"اختر قوة",
+"Shuffle":"تبديل",
+"Shuffle, # coins":"تبديل، {0 coin}",
+"With *: *":"مع {0}: {1}",
+"Paused":"توقف مؤقت",
+"Your squad is holding position.":"فرقتك ثابتة في مكانها.",
+"If you quit, this run ends but you keep its coins.":"إذا خرجت تنتهي هذه الجولة، لكن عملاتها تبقى معك.",
+"Resume":"أكمل",
+"Quit to main menu":"اخرج إلى القائمة",
+"Tap again to end run":"اضغط مرة أخرى للخروج",
+"Every boss, one after another":"كل الزعماء، واحدًا بعد الآخر",
+"Run continued":"الجولة مستمرة",
+"# m":"{0} م",
+"Your best":"رقمك",
+"Your best: # m":"رقمك: {0} م",
+"*: # m":"{0}: {1} م",
+"Weapon tune-up":"تحسين السلاح",
+"Mystery power":"قوة غامضة",
+"Clear the road":"تطهير الطريق",
+"Fire rate +#%":"سرعة الإطلاق +{0}%",
+"Damage +#%":"الضرر +{0}%",
+"Weapon tuned +#%":"السلاح أقوى +{0}%",
+"*, rate +#%":"{0}، السرعة +{1}%",
+"*, damage +#%":"{0}، الضرر +{1}%",
+"*, rate +#%, damage +#%":"{0}، السرعة +{1}%، الضرر +{2}%",
+"Boom!":"بوم!",
+"Blocked":"صُدّت",
+"Force field!":"حقل القوة!",
+"Phoenix!":"العنقاء!",
+"Backup!":"دعم!",
+"Dizzy!":"دائخ!",
+"Enraged!":"هائج!",
+"Commander!":"القائد!",
+"Reinforcements!":"وصل الدعم!",
+"They are back!":"لقد عادوا!",
+"New best!":"رقم جديد!",
+"You passed *!":"تجاوزت {0}!",
+"You passed *":"تجاوزت {0}",
+"# in a row!":"{0} على التوالي!",
+"# in a row! +#":"{0} على التوالي! +{1}",
+"+# coins":"+{0 coin}",
+"Quest done":"تمت المهمة",
+"Reinforcements":"دعم",
+"You start with a free power":"تبدأ مع قوة مجانية",
+"You start with two free powers":"تبدأ مع قوتين مجانًا",
+"New combo: *":"تركيبة جديدة: {0}",
+"All nine combos found":"وجدت التركيبات التسع كلها",
+"An epic crate is in the shop":"في المتجر صندوق ملحمي لك",
+"It is waiting in the shop":"ينتظرك في المتجر",
+"Chest: *":"صندوق: {0}",
+"Starting the new version":"جارٍ تشغيل النسخة الجديدة",
+"Second chance?":"فرصة ثانية؟",
+"* has #% of its health left.":"بقي لدى {0} {1}% من صحته.",
+"Night queen has #% of its health left.":"بقي لدى ملكة الليل {0}% من صحتها.",
+"You are at # m.":"قطعت {0 m}.",
+"You are #% of the way.":"قطعت {0}% من الطريق.",
+"# soldiers can come back, once in this run.":"يمكن أن يعود {0 man}، مرة واحدة في هذه الجولة.",
+"Fight on, # coins":"واصل القتال، {0 coin}",
+"End the run":"أنهِ الجولة",
+"Road cleared!":"انتصرت!",
+"# of # soldiers made it.":"وصل {0} من {1 man}.",
+"You earned # coins.":"ربحت {0 coin}.",
+"You earned # coins and found gear: *.":"ربحت {0 coin} ووجدت: {1}.",
+"You earned # coins and found *.":"ربحت {0 coin} ووجدت: {1}.",
+"You earned # coins and won a *.":"ربحت {0 coin} وفزت بـ: {1}.",
+"You earned # coins and won a * and an *.":"ربحت {0 coin} وفزت بـ: {1} و{2}.",
+"You earned # coins and now have #.":"ربحت {0 coin} ومعك الآن {1}.",
+"Run ended.":"انتهت الجولة.",
+"Run ended at # m.":"انتهت الجولة عند {0 m}.",
+"Run ended at boss #.":"انتهت الجولة عند الزعيم {0}.",
+"Squad down":"سقطت الفرقة",
+"* still had #% of its health.":"بقي لدى {0} {1}% من صحته.",
+"Night queen still had #% of its health.":"بقي لدى ملكة الليل {0}% من صحتها.",
+"You got #% of the way and earned # coins.":"قطعت {0}% من الطريق وربحت {1 coin}.",
+"Spend them and try again.":"أنفقها وحاول مرة أخرى.",
+"Heroes and gear add strength too":"الأبطال والمعدات يزيدون قوتك أيضًا",
+"Next try starts with a free power":"المحاولة القادمة تبدأ مع قوة مجانية",
+"Next try starts with two free powers":"المحاولة القادمة تبدأ مع قوتين مجانًا",
+"Your best is # m.":"رقمك {0 m}.",
+"Your best is #.":"رقمك {0}.",
+"# boss beaten":"هزمت {0 boss}",
+"# bosses beaten":"هزمت {0 boss}",
+"Number # of # on your board":"أنت رقم {0} من {1} في ترتيبك",
+"x# speed unlocked.":"فُتحت السرعة x{0}.",
+"Tap x# during a run":"اضغط x{0} أثناء الجولة",
+"Beat level # to unlock x# speed":"اجتز المرحلة {0} لتفتح السرعة x{1}",
+"# new star: # coins":"{0 star} جديدة: {1 coin}",
+"# new stars: # coins":"{0 star} جديدة: {1 coin}",
+"Today's road won: a big crate is in the shop":"فزت بطريق اليوم: في المتجر صندوق كبير لك",
+"Star chest ready.":"صندوق النجوم جاهز.",
+"Open it on the map":"افتحه في الخريطة",
+"Quest done: *":"تمت المهمة: {0}",
+"# quests done.":"أتممت {0 quest}.",
+"Rewards are waiting.":"المكافآت في انتظارك.",
+"All daily quests done":"أتممت كل مهام اليوم",
+"Yesterday's quests paid # coins":"مهام أمس منحتك {0 coin}",
+"Last week's quests paid # coins":"مهام الأسبوع الماضي منحتك {0 coin}",
+"Last week's epic crate is in the shop":"صندوق الأسبوع الماضي الملحمي في المتجر",
+"Your interrupted run paid # coins":"جولتك المقطوعة منحتك {0 coin}",
+"# coins for runs the update cut off":"{0 coin} عن الجولات التي قطعها التحديث",
+"*: # coins":"{0}: {1 coin}",
+"*: # coins and a big crate":"{0}: {1 coin} وصندوق كبير",
+"*: # coins and an epic crate":"{0}: {1 coin} وصندوق ملحمي",
+"Promoted to *":"ترقية! أنت الآن {0}",
+"In the shop":"في المتجر",
+"Your run is safe":"جولتك محفوظة",
+"You were on level # with # soldiers when the game closed.":"كنت في المرحلة {0} ومعك {1 man} عندما أُغلقت اللعبة.",
+"You were at # m with # soldiers when the game closed.":"كنت عند {0 m} ومعك {1 man} عندما أُغلقت اللعبة.",
+"You were at boss # with # soldiers when the game closed.":"كنت عند الزعيم {0} ومعك {1 man} عندما أُغلقت اللعبة.",
+"Continue run":"أكمل الجولة",
+"End it, take # coins":"أنهِها وخذ {0 coin}",
+"* challenges you":"{0} يتحداك",
+"* wants you to play":"{0} يدعوك إلى اللعب",
+"Beat # m on the endless road.":"تجاوز {0 m} على طريق بلا نهاية.",
+"New here?":"جديد هنا؟",
+"Play a few levels first to get stronger.":"العب بضع مراحل أولًا لتصبح أقوى.",
+"* is on level #.":"{0} في المرحلة {1}.",
+"Catch up!":"الحق به!",
+"Take the challenge":"اقبل التحدي",
+"Big update":"تحديث كبير",
+"New: much bigger squads, army ranks, commanders that drop powers, and bosses that get angry.":"جديد: فرق أكبر بكثير، ورتب عسكرية، وقادة يتركون لك قوى، وزعماء يغضبون.",
+"For all you have done so far, you start as *.":"تقديرًا لكل ما أنجزته، رتبتك الآن: {0}.",
+"Show my rank":"أرني رتبتي",
+"Played before?":"لعبت من قبل؟",
+"Bring your level, coins and heroes along.":"أحضر مرحلتك وعملاتك وأبطالك معك.",
+"In the link version, open Settings and tap Copy my progress code.":"في نسخة الرابط افتح الإعدادات واضغط \"انسخ رمز تقدمي\".",
+"Then paste it here.":"ثم الصقه هنا.",
+"Paste my code":"ألصق الرمز",
+"Start fresh":"ابدأ من جديد",
+"Load this progress?":"تحميل هذا التقدم؟",
+"The code holds *.":"في الرمز: {0}.",
+"It replaces what is on this phone now: *.":"سيحل محل ما على هذا الهاتف الآن: {0}.",
+"level #, # coins, # hero":"المرحلة {0}، {1 coin}، {2 hero}",
+"level #, # coins, # heroes":"المرحلة {0}، {1 coin}، {2 hero}",
+"Load it":"حمّله",
+"Keep mine":"أبقِ تقدمي",
+"Your progress is here.":"وصل تقدمك.",
+"Chain lightning":"برق متسلسل",
+"Every kill zaps # enemies nearby":"كل عدو يسقط يصعق {0 foe} بجواره",
+"Frost rounds":"رصاص جليدي",
+"#% of shots slow what they hit":"{0}% من الطلقات تبطئ من تصيبه",
+"Fire rounds":"رصاص ناري",
+"Hit enemies keep burning, strength #":"من تصيبه يظل يحترق، بقوة {0}",
+"Ricochet":"رصاص مرتد",
+"#% of shots jump to another enemy":"{0}% من الطلقات تقفز إلى عدو آخر",
+"Wing drones":"طائرات مسيّرة",
+"# drones that aim by themselves":"عدد الطائرات {0}، وتصوّب بنفسها",
+"Energy shield":"درع الطاقة",
+"Blocks losses up to #% of your squad, then recharges":"يصد خسائر حتى {0}% من فرقتك، ثم يشحن نفسه",
+"Air strike":"غارة جوية",
+"A bomber plane every # seconds":"طائرة قاذفة كل {0 sec}",
+"Field medic":"مسعف ميداني",
+"Soldiers rejoin every # seconds, strength #":"جنود يعودون كل {0 sec}، بقوة {1}",
+"Battle tank":"دبابة قتال",
+"A tank follows you, cannon power #":"دبابة ترافقك، قوة مدفعها {0}",
+"Recruiter":"ضابط التجنيد",
+"Number gates grow #% faster":"بوابات الأرقام تزيد أسرع بنسبة {0}%",
+"Lucky shots":"طلقات الحظ",
+"#% of shots hit for triple damage":"{0}% من الطلقات ضررها ثلاثة أضعاف",
+"Saw blades":"مناشير دوّارة",
+"# blades circle the squad and cut anything close":"عدد المناشير {0}، تدور حول الفرقة وتقطع كل من يقترب",
+"Land mines":"ألغام أرضية",
+"Lays a mine ahead every # seconds":"يزرع لغمًا أمامك كل {0 sec}",
+"Turncoats":"المنشقون",
+"#% of beaten enemies join your squad":"{0}% من الأعداء المهزومين ينضمون إليك",
+"Treasure hunter":"صائد الكنوز",
+"#% more coins this run":"عملات أكثر بنسبة {0}% في هذه الجولة",
+"Laser beam":"شعاع الليزر",
+"A laser burns everything straight ahead, every # seconds":"ليزر يحرق كل ما أمامك، كل {0 sec}",
+"Force wall":"جدار الطاقة",
+"A wall of light holds enemies back for # seconds, every # seconds":"جدار من نور يوقف الأعداء {0 sec}، كل {1 sec}",
+"Tornado":"إعصار",
+"A whirlwind carries enemies away every # seconds":"إعصار يحمل الأعداء بعيدًا كل {0 sec}",
+"Firestorm":"عاصفة نارية",
+"The tornado sets everything it touches on fire":"الإعصار يشعل كل ما يلمسه",
+"Ice mines":"ألغام جليدية",
+"Mines freeze everything around them":"الألغام تجمّد كل ما حولها",
+"Thunder tank":"دبابة الرعد",
+"Every tank shell hits three more enemies with lightning":"كل قذيفة من الدبابة تصعق ثلاثة أعداء آخرين",
+"Beam drones":"مسيّرات الليزر",
+"Drones fire strong beams that go through enemies":"المسيّرات تطلق أشعة قوية تخترق الأعداء",
+"Spiked shield":"درع شائك",
+"When the shield breaks, it blasts everything close":"عندما ينكسر الدرع ينفجر في كل من حوله",
+"Trick shots":"طلقات ماكرة",
+"Shots that jump always hit for triple damage":"الطلقات المرتدة ضررها دائمًا ثلاثة أضعاف",
+"Base camp":"معسكر القاعدة",
+"Twice as many soldiers rejoin or switch sides":"يعود أو ينضم إليك ضعف عدد الجنود",
+"Gold bombs":"قنابل ذهبية",
+"Every bomb from the plane drops coins":"كل قنبلة من الطائرة تترك عملات",
+"Checkpoint":"نقطة تفتيش",
+"The force wall stands twice as long, and number gates grow faster":"جدار الطاقة يصمد ضعف المدة، وبوابات الأرقام تزيد أسرع",
+"Dog tags":"قلادة الجندي",
+"Start with at least # more soldiers":"ابدأ بزيادة {0 man} على الأقل",
+"Lucky coin":"عملة الحظ",
+"#% more coins":"عملات أكثر بنسبة {0}%",
+"Crowbar":"العتلة",
+"Crates and barrels are #% weaker":"الصناديق والبراميل أضعف بنسبة {0}%",
+"Steel vest":"سترة فولاذية",
+"Lose #% fewer soldiers":"تخسر جنودًا أقل بنسبة {0}%",
+"War drum":"طبل الحرب",
+"Hero ability recharges #% faster":"قدرة البطل تشحن أسرع بنسبة {0}%",
+"Boss fang":"ناب الزعيم",
+"#% more damage to bosses":"ضرر أكبر على الزعماء بنسبة {0}%",
+"Flag pin":"دبوس العلم",
+"Number gates start at least # higher":"بوابات الأرقام تبدأ أعلى بمقدار {0} على الأقل",
+"Phoenix feather":"ريشة العنقاء",
+"Once per run, come back with at least # soldiers":"مرة في كل جولة، عُد ومعك {0 man} على الأقل",
+"Ammo belt":"حزام الذخيرة",
+"#% faster fire":"إطلاق أسرع بنسبة {0}%",
+"Sniper scope":"منظار القناص",
+"Crystal ball":"الكرة البلورية",
+"#% chance of a fourth power to pick from":"احتمال {0}% أن تظهر قوة رابعة لتختار منها",
+"War medal":"وسام الحرب",
+"#% chance to start with a random power":"احتمال {0}% أن تبدأ مع قوة عشوائية",
+"Rescue radio":"جهاز الإنقاذ",
+"At least # soldiers join every # seconds":"ينضم {0 man} على الأقل كل {1 sec}",
+"Time watch":"ساعة الزمن",
+"Enemies move #% slower":"الأعداء أبطأ بنسبة {0}%",
+"Golden rifle":"البندقية الذهبية",
+"#% more damage, and start with a better weapon":"ضرر أكبر بنسبة {0}%، وتبدأ مع سلاح أفضل",
+"Twin barrels":"السبطانة المزدوجة",
+"#% of shots fire twice":"{0}% من الطلقات تنطلق مرتين",
+"Storm core":"قلب العاصفة",
+"Lightning hits the # toughest enemies every # seconds":"برق يضرب أقوى {0 foe} كل {1 sec}",
+"Dragon egg":"بيضة التنين",
+"Dragon fire sweeps the road every # seconds":"نار التنين تمسح الطريق كل {0 sec}",
+"Royal crown":"التاج الملكي",
+"Start with # random power":"ابدأ مع قوة عشوائية",
+"Start with # or # random powers":"ابدأ مع {0} أو {1} من القوى العشوائية",
+"Start with # random powers":"ابدأ مع {0} من القوى العشوائية",
+"Force field":"حقل القوة",
+"Blocks one hit completely, then recharges for # seconds":"يصد ضربة كاملة، ثم يشحن نفسه خلال {0 sec}",
+"Captain Rook":"النقيب روك",
+"Nova":"نوفا",
+"Blaze":"لهب",
+"Volt":"فولت",
+"Titan":"تيتان",
+"Gizmo":"جيزمو",
+"Shade":"الظل",
+"Orbit":"أوربت",
+"Cleo":"كليو",
+"Echo":"صدى",
+"Rally":"استنفار",
+"Rally: Double fire rate for # seconds.":"استنفار: سرعة إطلاق مضاعفة لمدة {0 sec}.",
+"Deep freeze":"تجميد",
+"Deep freeze: Freezes every enemy for # seconds.":"تجميد: يجمّد كل الأعداء لمدة {0 sec}.",
+"Fire wave":"موجة نار",
+"Fire wave: A wall of fire sweeps the road, strength #.":"موجة نار: جدار من نار يمسح الطريق، بقوة {0}.",
+"Thunderstorm":"عاصفة رعدية",
+"Thunderstorm: # lightning bolts hit the toughest enemies.":"عاصفة رعدية: {0 bolt} تضرب أقوى الأعداء.",
+"Giant form":"هيئة العملاق",
+"Giant form: Turns giant for # seconds: no losses, crushing stomps.":"هيئة العملاق: يصير عملاقًا لمدة {0 sec}: بلا خسائر، ويدوس الأعداء.",
+"Turrets":"مدافع آلية",
+"Turrets: # turrets join the front line for # seconds.":"مدافع آلية: عددها {0}، وتقف في المقدمة لمدة {1 sec}.",
+"Blade storm":"عاصفة الشفرات",
+"Blade storm: Giant blades circle the squad for # seconds.":"عاصفة الشفرات: شفرات ضخمة تدور حول الفرقة لمدة {0 sec}.",
+"Black hole":"ثقب أسود",
+"Black hole: Drags enemies in for # seconds, then explodes.":"ثقب أسود: يسحب الأعداء لمدة {0 sec} ثم ينفجر.",
+"Sandstorm":"عاصفة رملية",
+"Sandstorm: Slows every enemy and wears it down for # seconds.":"عاصفة رملية: تبطئ كل الأعداء وتنهكهم لمدة {0 sec}.",
+"Mirror army":"جيش المرآة",
+"Mirror army: A copy of your squad fires beside you for # seconds.":"جيش المرآة: نسخة من فرقتك تقاتل بجانبك لمدة {0 sec}.",
+"Tap the round button during a run to use the ability.":"اضغط الزر الدائري أثناء الجولة لتستخدم القدرة.",
+"Every hero level makes the whole squad #% stronger, chosen or not.":"كل مستوى لأي بطل يجعل الفرقة كلها أقوى بنسبة {0}%، سواء اخترته أم لا.",
+"Starts with *.":"يبدأ مع: {0}.",
+"Starts with a *.":"يبدأ مع: {0}.",
+"Yours":"عندك",
+"# of #":"{0} من {1}",
+"To unlock":"لم تفتحهم بعد",
+"Choose":"اختر",
+"Chosen":"مختار",
+"Highest level":"أعلى مستوى",
+"Train, #":"درّبه، {0}",
+"Unlock, #":"افتحه، {0}",
+"*, level #":"{0}، مستوى {1}",
+"* level #":"{0} مستوى {1}",
+"~* #":"{0} {1}",
+"Tap an item to wear it or take it off.":"اضغط على القطعة لترتديها أو تخلعها.",
+"Every gear level you own makes the squad #% stronger, worn or not.":"كل مستوى لأي قطعة تملكها يجعل الفرقة أقوى بنسبة {0}%، سواء ارتديتها أم لا.",
+"Wearing":"ترتديه الآن",
+"Empty place":"مكان فارغ",
+"In your bag":"في حقيبتك",
+"Not found yet":"لم تجدها بعد",
+"Bosses and crates drop these.":"تحصل عليها من الزعماء والصناديق.",
+"Wear my strongest three":"ارتدِ أقوى ثلاث قطع",
+"High-tier gear in the shop":"معدات أقوى في المتجر",
+"Upgrade *, # coins":"ترقية {0}، {1 coin}",
+"* is now level #.":"{0} الآن في المستوى {1}.",
+"Tap it to wear it.":"اضغط عليها لترتديها.",
+"Daily":"يومية",
+"Weekly":"أسبوعية",
+"Nonstop":"مستمرة",
+"Today's road":"طريق اليوم",
+"Win it for a big crate.":"اجتزه لتفوز بصندوق كبير.",
+"Won, come back tomorrow.":"فزت به، عُد غدًا.",
+"You start with *.":"تبدأ مع: {0}.",
+"Today's road: win a big crate":"طريق اليوم: اربح صندوقًا كبيرًا",
+"~*, with *":"{0}، مع {1}",
+"Three new quests in *.":"ثلاث مهام جديدة خلال {0}.",
+"Progress counts in every run.":"التقدم يُحسب في كل جولة.",
+"Finish all three":"أتمم الثلاث كلها",
+"A gear chest and # coins":"صندوق معدات و{0 coin}",
+"A gear chest and # coins.":"صندوق معدات و{0 coin}.",
+"Daily chest":"صندوق اليوم",
+"Daily chest opened":"فُتح صندوق اليوم",
+"New quests tomorrow.":"مهام جديدة غدًا.",
+"Finish all three every day and the bonus grows for a week.":"أتمم الثلاث كل يوم لتكبر المكافأة طوال أسبوع.",
+"A missed day halves the streak.":"إذا فاتك يوم نقصت السلسلة إلى النصف.",
+"Streak: # day.":"السلسلة: {0 day}.",
+"Streak: # days.":"السلسلة: {0 day}.",
+"Five bigger quests.":"خمس مهام أكبر.",
+"New ones in *.":"الجديدة خلال {0}.",
+"Finish all five":"أتمم الخمس كلها",
+"An epic crate: # to # coins, two gear levels and an epic item":"صندوق ملحمي: من {0} إلى {1 coin}، ومستويان للمعدات، وقطعة ملحمية",
+"Epic crate opened":"فُتح الصندوق الملحمي",
+"A new one comes with next week's quests.":"يأتي صندوق جديد مع مهام الأسبوع القادم.",
+"Weekly crate":"صندوق الأسبوع",
+"These never run out.":"هذه لا تنتهي أبدًا.",
+"Finish one and a bigger one starts right away.":"أتمم واحدة لتبدأ أكبر منها فورًا.",
+"Collect all #":"استلم الكل {0}",
+"Collect #":"استلم {0}",
+"Reward collected":"استلمت المكافأة",
+"# of #, plus a big crate":"{0} من {1}، ومعها صندوق كبير",
+"Reward collected, plus a big crate":"استلمت المكافأة ومعها صندوق كبير",
+"You got # coins.":"حصلت على {0 coin}.",
+"You got # coins and a big crate.":"حصلت على {0 coin} وصندوق كبير.",
+"It is in the shop.":"وهو في المتجر.",
+"# d # h":"{0} ي {1} س",
+"# h # min":"{0} س {1} د",
+"# min":"{0} د",
+"Defeat # enemies":"اهزم {0 foe}",
+"Break # crates or barrels":"حطّم {0} من الصناديق والبراميل",
+"Run through # blue number gates":"اعبر {0 gate} زرقاء",
+"Pop # slimes":"فجّر {0} سلايم",
+"Blow up # bombers":"فجّر {0} من حاملي القنابل",
+"Defeat # shield carriers":"اهزم {0} من حاملي الدروع",
+"Shoot down # bats":"أسقط {0} من الخفافيش",
+"Defeat # healers":"اهزم {0} من المعالجين",
+"Defeat # leapers":"اهزم {0} من القافزين",
+"Break open # carriers":"حطّم {0} من الناقلات",
+"Use your hero's ability # times":"استخدم قدرة بطلك {0 time}",
+"Collect # powers":"اجمع {0 power}",
+"Beat a boss":"اهزم زعيمًا",
+"Beat # bosses":"اهزم {0 boss}",
+"Grow your squad to # soldiers":"اجعل فرقتك {0 man}",
+"Reach # m on the endless road":"اقطع {0 m} على طريق بلا نهاية",
+"Run through a gate worth +#":"اعبر بوابة قيمتها +{0}",
+"Beat a boss without being hit by it":"اهزم زعيمًا دون أن يصيبك",
+"Beat # bosses without being hit by them":"اهزم {0 boss} دون أن تُصاب",
+"Catch a gold goblin":"أمسك القزم الذهبي",
+"Catch # gold goblins":"أمسك {0} من الأقزام الذهبية",
+"Run # m in any mode":"اركض {0 m} في أي وضع",
+"Finish all three daily quests on # days":"أتمم مهام اليوم الثلاث في {0 day}",
+"Beat a boss in Boss rush":"اهزم زعيمًا في تحدي الزعماء",
+"Beat # bosses in Boss rush":"اهزم {0 boss} في تحدي الزعماء",
+"Spend # coins":"أنفق {0 coin}",
+"Make # power combos":"اصنع {0 combo} من القوى",
+"Reach level #":"صل إلى المرحلة {0}",
+"# star to a star chest":"{0 star} تفصلك عن صندوق النجوم",
+"# stars to a star chest":"{0 star} تفصلك عن صندوق النجوم",
+"Your star chest is ready":"صندوق النجوم جاهز",
+"# coins until * joins":"{0 coin} لينضم إليك {1}",
+"* can join your squad now":"يمكن أن ينضم إليك {0} الآن",
+"*: # to go":"{0}: باقي {1}",
+"Crates":"الصناديق",
+"Deals":"العروض",
+"Looks":"المظهر",
+"Supply crate":"صندوق إمدادات",
+"Big crate":"صندوق كبير",
+"Epic crate":"صندوق ملحمي",
+"a big crate":"صندوق كبير",
+"an epic crate":"صندوق ملحمي",
+"# to # coins, and gear half the time":"من {0} إلى {1 coin}، وأحيانًا قطعة معدات",
+"# to # coins and a gear level":"من {0} إلى {1 coin}، ومستوى لإحدى المعدات",
+"# to # coins, two gear levels and an epic item":"من {0} إلى {1 coin}، ومستويان للمعدات، وقطعة ملحمية",
+"Open":"افتح",
+"Open (#)":"افتح ({0})",
+"In *":"بعد {0}",
+"Free in *":"مجانًا بعد {0}",
+"You already have all of it":"لديك كل ما فيه",
+"Back tomorrow":"عُد غدًا",
+"Win one in weekly quests or Boss rush":"تفوز به من مهام الأسبوع أو تحدي الزعماء",
+"#% cheaper than buying each part.":"أرخص بنسبة {0}% من شراء كل جزء وحده.",
+"+# level":"+{0} مستوى",
+"New hero":"بطل جديد",
+"# coins":"{0 coin}",
+"Bought":"تم الشراء",
+"Bought.":"تم الشراء.",
+"Come back tomorrow.":"عُد غدًا.",
+"Stronger than anything bosses drop.":"أقوى من كل ما يتركه الزعماء.",
+"You can wear three pieces of gear.":"يمكنك ارتداء ثلاث قطع.",
+"Buy, # coins":"اشترِ، {0 coin}",
+"Upgrade, # coins":"ترقية، {0 coin}",
+"Next: *.":"التالي: {0}.",
+"Wear":"ارتدِ",
+"Take off":"اخلع",
+"Epic":"ملحمي",
+"Legendary":"أسطوري",
+"Epic level #":"ملحمي، مستوى {0}",
+"Legendary level #":"أسطوري، مستوى {0}",
+"These only change how your soldiers look.":"هذه تغيّر شكل جنودك فقط.",
+"Blue squad":"الفرقة الزرقاء",
+"Desert camo":"تمويه الصحراء",
+"Forest camo":"تمويه الغابة",
+"Snow patrol":"دورية الثلج",
+"Royal guard":"الحرس الملكي",
+"Night ops":"عمليات ليلية",
+"Candy crew":"طاقم الحلوى",
+"Golden army":"الجيش الذهبي",
+"Firepower bundle":"حزمة القوة النارية",
+"Survival bundle":"حزمة البقاء",
+"Treasure bundle":"حزمة الكنز",
+"Power bundle":"حزمة القوى",
+"Boot camp bundle":"حزمة معسكر التدريب",
+"New hero bundle":"حزمة البطل الجديد",
+"Hero training bundle":"حزمة تدريب البطل",
+"Elite bundle":"حزمة النخبة",
+"Royal bundle":"الحزمة الملكية",
+"Map":"الخريطة",
+"Levels":"المراحل",
+"Combos":"التركيبات",
+"Enemies":"الأعداء",
+"Star chest":"صندوق النجوم",
+"Ready to open.":"جاهز للفتح.",
+"# of # stars.":"{0} من {1 star}.",
+"# of # stars":"{0} من {1 star}",
+"Holds a big crate.":"فيه صندوق كبير.",
+"This one holds an epic crate.":"في هذا صندوق ملحمي.",
+"Play any level again for missing stars.":"العب أي مرحلة من جديد لتكمل نجومها.",
+"Three stars: keep three quarters of your largest squad alive.":"ثلاث نجوم: أبقِ ثلاثة أرباع أكبر فرقة لك أحياء.",
+"Levels # to #":"المراحل {0} إلى {1}",
+"Level #, # of # stars":"المرحلة {0}، {1} من {2 star}",
+"Road strength #.":"قوة الطريق {0}.",
+"Each new star pays # coins.":"كل نجمة جديدة تمنحك {0 coin}.",
+"Every power has one partner.":"لكل قوة شريكة واحدة.",
+"Get both in the same run and they do something new.":"اجمعهما في جولة واحدة فيحدث شيء جديد.",
+"Find all nine for an epic crate.":"اجمع التسع كلها لتفوز بصندوق ملحمي.",
+"You found all nine.":"وجدت التسع كلها.",
+"# of # found":"وجدت {0} من {1}",
+"Bosses":"الزعماء",
+"Beaten.":"هزمته.",
+"First met on level #.":"تلقاه أول مرة في المرحلة {0}.",
+"Not met yet":"لم تلقه بعد",
+"Play on to find out.":"واصل اللعب لتعرفه.",
+"~* and *":"{0} و{1}",
+"~*: *":"{0}: {1}",
+"Slime":"سلايم",
+"splits into three when shot":"ينقسم إلى ثلاثة عند إصابته",
+"Bomber":"حامل القنبلة",
+"shoot it in a crowd to blow them all up":"أصبه وسط الزحام لينفجر فيهم كلهم",
+"Shield carrier":"حامل الدرع",
+"break the shield, or hit it with explosions":"اكسر درعه، أو أصبه بالانفجارات",
+"Bat":"خفاش",
+"swerves across the whole road":"يتأرجح على عرض الطريق كله",
+"Spitter":"الباصق",
+"move off the red circles":"ابتعد عن الدوائر الحمراء",
+"Healer":"المعالج",
+"heals everyone around it, so shoot it first":"يعالج كل من حوله، فابدأ به",
+"Runner":"العدّاء",
+"fast, heads straight for you":"سريع ويتجه إليك مباشرة",
+"Brute":"الضخم",
+"slow and tough, crushes four soldiers":"بطيء وقوي، ويسحق أربعة جنود",
+"Leaper":"القافز",
+"hops over your shots, so hit it when it lands":"يقفز فوق طلقاتك، فأصبه عندما يهبط",
+"Flag bearer":"حامل الراية",
+"speeds up everyone around it, so shoot it first":"يسرّع كل من حوله، فابدأ به",
+"Commander":"القائد",
+"tough, and drops a power when beaten":"قوي، ويترك لك قوة عندما تهزمه",
+"Carrier":"الناقلة",
+"breaks open and lets a whole squad out":"تتحطم فيخرج منها فريق كامل",
+"Roller":"المدحلة",
+"thunders straight down its lane, so step aside":"تندفع في خط مستقيم، فابتعد عنها",
+"Mole":"الخلد",
+"digs under the road and pops up close to you":"يحفر تحت الطريق ويظهر بالقرب منك",
+"Ghost":"الشبح",
+"can only be hit while it is solid":"لا تصيبه إلا وهو ظاهر",
+"Gold goblin":"القزم الذهبي",
+"drops a pile of coins, so catch it before it runs":"يترك كومة عملات، فأمسكه قبل أن يهرب",
+"Swarm":"السرب",
+"Twice the enemies, half as tough":"ضعف عدد الأعداء، بنصف القوة",
+"Treasure road":"طريق الكنز",
+"Gold goblins everywhere":"أقزام ذهبية في كل مكان",
+"Rush hour":"ساعة الذروة",
+"Everything moves faster":"كل شيء أسرع",
+"Heavy guard":"حراسة مشددة",
+"Brutes lead the waves":"الضخام في المقدمة",
+"Arsenal":"الترسانة",
+"You start with a stronger weapon":"تبدأ مع سلاح أقوى",
+"Meteor shower":"وابل النيازك",
+"Fireballs hit the marked spots":"كرات نار تسقط على العلامات",
+"Bomb squad":"كتيبة القنابل",
+"Bombers everywhere":"حاملو القنابل في كل مكان",
+"Thick fog":"ضباب كثيف",
+"You can't see far ahead":"لا ترى بعيدًا أمامك",
+"Gate rush":"زحام البوابات",
+"Gates come twice as often":"ضعف عدد البوابات",
+"Power surge":"فيض القوى",
+"Four powers to pick instead of two":"تختار أربع قوى بدلًا من اثنتين",
+"Ghost town":"مدينة الأشباح",
+"Ghosts everywhere":"أشباح في كل مكان",
+"Stomper":"الدهّاس",
+"Slime king":"ملك السلايم",
+"Goo cannon":"المدفع اللزج",
+"Iron ram":"الكبش الحديدي",
+"Night queen":"ملكة الليل",
+"Laser golem":"عملاق الليزر",
+"Star saucer":"الصحن الطائر",
+"Sand scorpion":"عقرب الرمال",
+"Calls in helpers":"ينادي أعوانه",
+"Sheds slimes when hit":"يتساقط منه السلايم عند إصابته",
+"Move off the red circles":"ابتعد عن الدوائر الحمراء",
+"Leave the red lane before it charges":"اترك المسار الأحمر قبل أن يندفع",
+"Shoot her eggs before they hatch":"حطّم بيضها قبل أن يفقس",
+"Get out of the glowing half":"اخرج من النصف المضيء",
+"Stand in the gap between the lights":"قف في الفراغ بين الضوءين",
+"Red lanes get hit.":"المسارات الحمراء تُضرب.",
+"Move to the clear one":"انتقل إلى المسار الآمن",
+"Red lanes get hit. Move to the clear one":"المسارات الحمراء تُضرب، فاترك مكانها",
+"* is angry!":"غضب {0}!",
+"Night queen is angry!":"غضبت ملكة الليل!",
+"Rocks fall from the sky now":"صخور تسقط من السماء الآن",
+"Whole slimes break off it now":"تنفصل عنه كتل سلايم كاملة الآن",
+"It fires twice in a row now":"يطلق مرتين متتاليتين الآن",
+"It charges twice now":"يندفع مرتين الآن",
+"She dives twice now":"تنقضّ مرتين الآن",
+"It burns both halves in turn now":"يحرق النصفين واحدًا بعد الآخر الآن",
+"The gap moves now":"الفراغ يتحرك الآن",
+"Its claws strike faster now":"مخالبه أسرع الآن",
+"Pistol":"مسدس",
+"Machine gun":"رشاش",
+"Shotgun":"بندقية خرطوش",
+"Minigun":"رشاش دوّار",
+"Rocket launcher":"قاذف صواريخ",
+"Plasma rifle":"بندقية بلازما",
+"Railgun":"مدفع مغناطيسي",
+"Homing rockets":"صواريخ موجّهة",
+"Storm cannon":"مدفع العاصفة",
+"Star cannon":"مدفع النجوم",
+"Harbor bridge":"جسر الميناء",
+"Red desert":"الصحراء الحمراء",
+"Pine forest":"غابة الصنوبر",
+"Night city":"مدينة الليل",
+"Snow pass":"ممر الثلج",
+"Lava fields":"حقول الحمم",
+"Moon base":"قاعدة القمر",
+"Pyramid valley":"وادي الأهرامات",
+"Coral reef":"الشعاب المرجانية",
+"Candy hills":"تلال الحلوى",
+"Private":"جندي",
+"Corporal":"عريف",
+"Sergeant":"رقيب",
+"Lieutenant":"ملازم",
+"Captain":"نقيب",
+"Major":"رائد",
+"Colonel":"عقيد",
+"General":"لواء",
+"# points to *, for # coins.":"{0 point} إلى {1}، ومعها {2 coin}.",
+"# points to *, for # coins and a big crate.":"{0 point} إلى {1}، ومعها {2 coin} وصندوق كبير.",
+"# points to *, for # coins and an epic crate.":"{0 point} إلى {1}، ومعها {2 coin} وصندوق ملحمي.",
+"Every run earns points, lost ones too.":"كل جولة تمنحك نقاطًا، حتى الخاسرة.",
+"More enemies, more points.":"أعداء أكثر، نقاط أكثر.",
+"Your name on the board":"اسمك في الترتيب",
+"Type your name":"اكتب اسمك",
+"Distance":"المسافة",
+"My runs":"جولاتي",
+"You":"أنت",
+"You, *":"أنت، {0}",
+"No run":"لا جولات",
+"Remove *":"احذف {0}",
+"* was removed.":"حُذف {0}.",
+"Undo":"تراجع",
+"Largest squad #":"أكبر فرقة {0}",
+"Largest squad #, #/#":"أكبر فرقة {0}، {1}/{2}",
+"Endless road, #/#":"طريق بلا نهاية، {0}/{1}",
+"No endless runs yet.":"لا جولات على طريق بلا نهاية بعد.",
+"Your ten best will be listed here.":"ستظهر هنا أفضل عشر جولات لك.",
+"No friends here yet.":"لا أصدقاء هنا بعد.",
+"Send a challenge to your chat.":"أرسل تحديًا إلى محادثتك.",
+"When a friend sends one back and you open it, they join your board.":"عندما يرد صديقك بتحدٍّ وتفتحه، ينضم إلى ترتيبك.",
+"Add a friend's score":"أضف نتيجة صديق",
+"Paste their message":"ألصق رسالته",
+"Add":"أضف",
+"Each challenge also carries the top of the sender's board, so one link can bring in several friends.":"كل تحدٍّ يحمل أيضًا أوائل ترتيب من أرسله، فرابط واحد قد يضيف عدة أصدقاء.",
+"Type your name first, so friends know who to beat.":"اكتب اسمك أولًا ليعرف أصدقاؤك من يتحدّون.",
+"Copied.":"تم النسخ.",
+"Now paste it in your chat.":"الصقه الآن في محادثتك.",
+"Copy this text and paste it in your chat:":"انسخ هذا النص والصقه في محادثتك:",
+"That text has no challenge in it.":"لا يوجد تحدٍّ في هذا النص.",
+"Paste the whole message your friend sent.":"ألصق الرسالة كاملة كما أرسلها صديقك.",
+"That is your own challenge.":"هذا تحديك أنت.",
+"* is on your board now.":"{0} الآن في ترتيبك.",
+"I reached # m on the endless road in Road squad.":"وصلت إلى {0 m} على طريق بلا نهاية في لعبة فرقة الطريق.",
+"Can you beat me?":"هل تستطيع أن تتجاوزني؟",
+"Play Road squad with me!":"العب معي فرقة الطريق!",
+"I'm on level #.":"أنا في المرحلة {0}.",
+"Sound effects":"المؤثرات الصوتية",
+"Music":"الموسيقى",
+"Full graphics":"رسوم كاملة",
+"Vibration":"الاهتزاز",
+"On":"يعمل",
+"Off":"متوقف",
+"The game makes its picture a little simpler by itself when a phone is slow.":"تبسّط اللعبة صورتها قليلًا من تلقاء نفسها إذا كان الهاتف بطيئًا.",
+"Turn full graphics off if it still feels slow or your phone gets warm.":"أوقف الرسوم الكاملة إذا بقيت بطيئة أو سخن هاتفك.",
+"Play a run, and how smooth it was shows up here.":"العب جولة وسترى هنا كم كانت سلسة.",
+"Your last run: # pictures a second and no stops.":"جولتك الأخيرة: {0 pic} في الثانية بلا توقف.",
+"This run so far: # pictures a second and no stops.":"هذه الجولة حتى الآن: {0 pic} في الثانية بلا توقف.",
+"Your last run: # pictures a second, # short stop.":"جولتك الأخيرة: {0 pic} في الثانية، و{1 stop} قصير.",
+"Your last run: # pictures a second, # short stops.":"جولتك الأخيرة: {0 pic} في الثانية، وعدد التوقفات القصيرة {1}.",
+"This run so far: # pictures a second, # short stop.":"هذه الجولة حتى الآن: {0 pic} في الثانية، و{1 stop} قصير.",
+"This run so far: # pictures a second, # short stops.":"هذه الجولة حتى الآن: {0 pic} في الثانية، وعدد التوقفات القصيرة {1}.",
+"The longest took # s, # s after the start.":"استمر أطولها {0} ث، بعد {1} ث من البداية.",
+"Picture level # of #, # is the finest.":"مستوى الصورة {0} من {1}، والأول هو الأجمل.",
+"Move your progress":"انقل تقدمك",
+"Progress is kept on this phone only.":"التقدم محفوظ على هذا الهاتف فقط.",
+"To go on in the Android app or on another phone, copy your code here and paste it there, in Settings.":"لتكمل في تطبيق أندرويد أو على هاتف آخر، انسخ رمزك من هنا والصقه هناك في الإعدادات.",
+"Played on the link before?":"لعبت على الرابط من قبل؟",
+"Open Settings there, copy your progress code and paste it here.":"افتح الإعدادات هناك، وانسخ رمز تقدمك، والصقه هنا.",
+"Copy my progress code":"انسخ رمز تقدمي",
+"Load a progress code":"حمّل رمز تقدم",
+"Paste the code":"ألصق الرمز",
+"Load":"حمّل",
+"Paste it in Settings on the other phone or in the app.":"الصقه في الإعدادات على الهاتف الآخر أو في التطبيق.",
+"Copy this code:":"انسخ هذا الرمز:",
+"That is not a whole progress code.":"هذا ليس رمزًا كاملًا.",
+"Copy it again and paste all of it.":"انسخه مرة أخرى والصقه كله.",
+"Updates":"التحديثات",
+"Check now":"ابحث الآن",
+"Get the new app":"نزّل التطبيق الجديد",
+"Game version #.":"نسخة اللعبة {0}.",
+"The app looks for a newer one each time you open it.":"يبحث التطبيق عن نسخة أحدث كلما فتحته.",
+"This is the newest one.":"هذه أحدث نسخة.",
+"Version # needs the new app.":"النسخة {0} تحتاج إلى التطبيق الجديد.",
+"Version # didn't start on this phone, so the app went back.":"لم تعمل النسخة {0} على هذا الهاتف، فعاد التطبيق إلى السابقة.",
+"Downloading version #...":"جارٍ تنزيل النسخة {0}...",
+"Version # is ready.":"النسخة {0} جاهزة.",
+"It starts when you are on the title screen.":"ستعمل عندما تكون في الشاشة الرئيسية.",
+"Looking for a newer version...":"جارٍ البحث عن نسخة أحدث...",
+"Couldn't get the update.":"تعذّر تنزيل التحديث.",
+"Check your internet and try again.":"تأكد من الإنترنت وحاول مرة أخرى.",
+"New: huge squads, army ranks, commanders, angry bosses, and Arabic in Settings.":"جديد: فرق ضخمة، ورتب عسكرية، وقادة، وزعماء غاضبون، واللغة العربية في الإعدادات."};
+// one, two, three to ten, eleven to ninety-nine, whole hundreds
+const COUNT={coin:['عملة واحدة','عملتين','عملات','عملة','عملة'],man:['جندي واحد','جنديين','جنود','جنديًا','جندي'],foe:['عدو واحد','عدوين','أعداء','عدوًا','عدو'],m:['متر واحد','مترين','أمتار','مترًا','متر'],sec:['ثانية واحدة','ثانيتين','ثوانٍ','ثانية','ثانية'],star:['نجمة واحدة','نجمتين','نجوم','نجمة','نجمة'],
+ day:['يوم واحد','يومين','أيام','يومًا','يوم'],boss:['زعيم واحد','زعيمين','زعماء','زعيمًا','زعيم'],power:['قوة واحدة','قوتين','قوى','قوة','قوة'],crate:['صندوق واحد','صندوقين','صناديق','صندوقًا','صندوق'],gate:['بوابة واحدة','بوابتين','بوابات','بوابة','بوابة'],point:['نقطة واحدة','نقطتين','نقاط','نقطة','نقطة'],
+ quest:['مهمة واحدة','مهمتين','مهام','مهمة','مهمة'],lv:['مستوى واحد','مستويين','مستويات','مستوى','مستوى'],time:['مرة واحدة','مرتين','مرات','مرة','مرة'],hero:['بطل واحد','بطلين','أبطال','بطلًا','بطل'],stage:['مرحلة واحدة','مرحلتين','مراحل','مرحلة','مرحلة'],stop:['توقف واحد','توقفين','توقفات','توقفًا','توقف'],drone:['طائرة واحدة','طائرتين','طائرات','طائرة','طائرة'],
+ blade:['منشار واحد','منشارين','مناشير','منشارًا','منشار'],bolt:['صاعقة واحدة','صاعقتين','صواعق','صاعقة','صاعقة'],tower:['مدفع واحد','مدفعين','مدافع','مدفعًا','مدفع'],pic:['صورة واحدة','صورتين','صور','صورة','صورة'],combo:['تركيبة واحدة','تركيبتين','تركيبات','تركيبة','تركيبة'],slime:['لزج واحد','لزجين','لزجين','لزجًا','لزج'],up:['ترقية واحدة','ترقيتين','ترقيات','ترقية','ترقية']};
+const NUM='\\d+(?:,\\d{3})*(?:\\.\\d+)?[KMBT]?',LATIN=/[A-Za-z]{2}|\d [mhd]\b/,SIGNED=/[+\-x]\d[\d.,]*[KMBT]?%?/g,ARAB=/[\u0600-\u06ff]/,memo=new Map,lost=new Set;let arx=null;
+const counted=(n,k)=>{const v=parseFloat(n.replace(/,/g,'')),c=COUNT[k],q=/[KMBT.]/.test(n)?0:v%100;return v===1?c[0]:v===2?c[1]:n+' '+(q>2&&q<11?c[2]:q>10?c[3]:c[4])};
+const filled=(t,g)=>t.replace(/\{(\d)(?: (\w+))?\}/g,(_,i,k)=>{const v=g[i]==null?'':g[i];return k?counted(v,k):LATIN.test(v)?arabic(v):v});
+const NUMS=new RegExp(NUM,'g'),cased=k=>k?[k,k[0].toUpperCase()+k.slice(1),k[0].toLowerCase()+k.slice(1)].find(k=>Object.hasOwn(AR,k)):undefined;
+function arabic(s){if(/^\u2068[^]*\u2069$/.test(s))return s; // somebody's name
+ const g=[],key=s.replace(NUMS,v=>{g.push(v);return'#'});let k=cased(key);if(k)return filled(AR[k],g);
+ const e=/^([^]*[^.!?:,])([.!?:,])$/.exec(key);if(e&&(k=cased(e[1])))return filled(AR[k],g)+({'?':'؟',',':'،'}[e[2]]||e[2]);
+ if(k=cased(key+'.'))return filled(AR[k],g).replace(/\.$/,'');
+ if(!arx){arx=[[],[]];for(const k of Object.keys(AR).filter(k=>k.includes('*')).sort((a,b)=>b.length-a.length))arx[k[0]=='~'?1:0].push([new RegExp('^'+k.replace('~','').replace(/[.?+()[\]\\^$|{}]/g,'\\$&').replace(/\*/g,'((?:(?![.!?] )[^])+?)').replace(/#/g,'('+NUM+')')+'$'),AR[k]])}
+ const by=l=>{for(const[re,t]of l){const m=re.exec(s);if(m)return filled(t,m.slice(1))}},q=by(arx[0]);if(q)return q;
+ const l=s.replace(/([.!?]) (?=\S)/g,'$1\n').split('\n');if(l.length>1)return l.map(q=>LATIN.test(q)?arabic(q):q).join(' ');
+ const z=by(arx[1]);if(z)return z;lost.add(key);return s}
+function T(s){if(P.lang!='ar'||!s||!LATIN.test(s))return s;let t=memo.get(s);if(t===undefined){if(memo.size>900)memo.clear();const m=/^(\s*)([\s\S]*?)(\s*)$/.exec(s);memo.set(s,t=m[1]+arabic(m[2])+m[3])}return t}
+// pages and cards: each new piece of text is replaced before anybody sees it. Names and boxes to type in stay as they are
+const told=new WeakMap,SKIP='bdi,textarea,script,style,[data-raw]';
+function tell(n){if(n.nodeType==3){const q=told.get(n);if(q&&q[1]===n.data)return;const en=n.data,sign=en.search(SIGNED)>=0;if(!sign&&!LATIN.test(en)||n.parentElement&&n.parentElement.closest(SKIP))return;let t=T(en);if(sign&&!t.includes('\u2066'))t=t.replace(SIGNED,'\u2066$&\u2069'); // +5 keeps its sign in front
+ if(t!==en){told.set(n,[en,t]);n.data=t}}
+ else if(n.nodeType==1&&!n.matches('script,style')){for(const a of['aria-label','placeholder'])if(n.hasAttribute(a)){const v=n.getAttribute(a),t=T(v);if(t!==v){n.setAttribute(a,t);n.dataset[a=='placeholder'?'ph':'al']=v}}for(const c of n.childNodes)tell(c)}}
+function untell(n){if(n.nodeType==3){const q=told.get(n);if(q){if(n.data===q[1])n.data=q[0];told.delete(n)}}else if(n.nodeType==1){for(const[a,k]of[['aria-label','al'],['placeholder','ph']])if(n.dataset&&n.dataset[k]){n.setAttribute(a,n.dataset[k]);delete n.dataset[k]}for(const c of n.childNodes)untell(c)}}
+const ears=new MutationObserver(l=>{for(const m of l)if(m.type=='childList')m.addedNodes.forEach(tell);else if(m.type=='attributes'){const v=m.target.getAttribute('aria-label'),t=T(v);if(t!==v){m.target.dataset.al=v;m.target.setAttribute('aria-label',t)}}else tell(m.target)});
+function speak(first){const ar=P.lang=='ar',H=document.documentElement;memo.clear();H.lang=ar?'ar':'en';H.dir=ar?'rtl':'ltr';H.classList.toggle('ar',ar);ears.disconnect();if(!first)untell(document.body);if(ar){tell(document.body);ears.observe(document.body,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:['aria-label']})}
+ LH=ar?2560:1536;if(!first&&prog)letters();fitKey=''}
 
 /* ---------- weapons, upgrades, scenery ---------- */
 const full=g=>({n:'',d:0,r:0,p:1,c:null,s:0,len:0,v:0,splash:0,pierce:0,homing:false,arc:0,star:false,m:1,...g});
@@ -303,7 +1045,7 @@ const GUNS=[
  {n:'Storm cannon',d:13,r:4.2,p:1,c:[.70,.46,1],s:.16,len:.62,arc:2,v:60,m:1.35},
  {n:'Star cannon',d:35,r:2.1,p:1,c:[1,.80,.20],s:.3,len:.3,splash:2.6,star:true,m:1.35}];
 GUNS.forEach((g,i)=>GUNS[i]=full(g));
-const SHOP=[['Soldiers',l=>`Start with ${1+l}`],['Damage',l=>`+${l*15}%`],['Fire rate',l=>`+${l*8}%`]];
+const SHOP=[['Soldiers',()=>`Start with ${muster(P.lv)}`],['Damage',l=>`+${l*15}%`],['Fire rate',l=>`+${l*8}%`]];
 // powers picked during a run: id, name, tile colour, icon, text per level
 const ic=d=>`<svg viewBox="0 0 24 24" fill="#fff" stroke="#fff" stroke-linejoin="round" stroke-linecap="round" stroke-width="0" aria-hidden="true">${d}</svg>`;
 const PERKS={
@@ -337,7 +1079,7 @@ const FUSE={ // name, the two powers, what they do together
  post:['Checkpoint','recruit','wall','The force wall stands twice as long, and number gates grow faster']};
 const MATE={};for(const f in FUSE){const[,a,b]=FUSE[f];MATE[a]=[f,b];MATE[b]=[f,a]}
 const fu=f=>S.pk[FUSE[f][1]]>0&&S.pk[FUSE[f][2]]>0,fused=()=>{let n=0;for(const f in FUSE)if(fu(f))n++;return n};
-const LORE={slime:['Slime','splits into three when shot'],bomber:['Bomber','shoot it in a crowd to blow them all up'],shield:['Shield carrier','break the shield, or hit it with explosions'],bat:['Bat','swerves across the whole road'],spitter:['Spitter','move off the red circles'],healer:['Healer','heals everyone around it, so shoot it first'],runner:['Runner','fast, heads straight for you'],brute:['Brute','slow and tough, crushes four soldiers'],frog:['Leaper','hops over your shots, so hit it when it lands'],flag:['Flag bearer','speeds up everyone around it, so shoot it first'],truck:['Carrier','breaks open and lets a whole squad out'],roller:['Roller','thunders straight down its lane, so step aside'],mole:['Mole','digs under the road and pops up close to you'],ghost:['Ghost','can only be hit while it is solid'],goblin:['Gold goblin','drops a pile of coins, so catch it before it runs']};
+const LORE={slime:['Slime','splits into three when shot'],bomber:['Bomber','shoot it in a crowd to blow them all up'],shield:['Shield carrier','break the shield, or hit it with explosions'],bat:['Bat','swerves across the whole road'],spitter:['Spitter','move off the red circles'],healer:['Healer','heals everyone around it, so shoot it first'],runner:['Runner','fast, heads straight for you'],brute:['Brute','slow and tough, crushes four soldiers'],frog:['Leaper','hops over your shots, so hit it when it lands'],flag:['Flag bearer','speeds up everyone around it, so shoot it first'],cap:['Commander','tough, and drops a power when beaten'],truck:['Carrier','breaks open and lets a whole squad out'],roller:['Roller','thunders straight down its lane, so step aside'],mole:['Mole','digs under the road and pops up close to you'],ghost:['Ghost','can only be hit while it is solid'],goblin:['Gold goblin','drops a pile of coins, so catch it before it runs']};
 const BOSSES=['Stomper','Slime king','Goo cannon','Iron ram','Night queen','Laser golem','Star saucer','Sand scorpion'],
  BOSSTIP=['Calls in helpers','Sheds slimes when hit','Move off the red circles','Leave the red lane before it charges','Shoot her eggs before they hatch','Get out of the glowing half','Stand in the gap between the lights','Red lanes get hit. Move to the clear one'],
  BOSSC=[[.58,.20,.62],[.36,.80,.30],[.15,.60,.55],[.74,.25,.22],[.46,.24,.72],[.45,.50,.60],[.66,.70,.84],[.82,.40,.18]];
@@ -357,14 +1099,14 @@ const HEROES={
  cleo:{n:'Cleo',cost:5500,c:[.06,.62,.66],h:[1,.79,.20],cd:22,pk:'nado',ab:'Sandstorm',tx:l=>`Slows every enemy and wears it down for ${(4.5+l*.5).toFixed(1)} seconds`,ic:ic('<path fill="none" stroke-width="2.800" d="M2 7h12c5 0 5-5.500 1.500-5.500M2 12h17c5 0 5 6 1 6M2 17h9c4 0 4 5.500.5 5.500"/>')},
  echo:{n:'Echo',cost:7500,c:[.20,.82,.92],h:[.46,.30,.92],cd:25,pk:'laser',ab:'Mirror army',tx:l=>`A copy of your squad fires beside you for ${(4.5+l*.5).toFixed(1)} seconds`,ic:ic('<path d="M8 2 1 20h7zM16 2l7 18h-7z"/><path stroke-width="2" stroke-dasharray="3 3" d="M12 1v22"/>')}};
 const ITEMS={
- tags:['Dog tags','#5d6f82',ic('<path fill="none" stroke-width="2" d="M6 1l6 9 6-9"/><rect x="7" y="9" width="10" height="14" rx="4"/>'),l=>`Start with ${l*2} more soldiers`],
+ tags:['Dog tags','#5d6f82',ic('<path fill="none" stroke-width="2" d="M6 1l6 9 6-9"/><rect x="7" y="9" width="10" height="14" rx="4"/>'),l=>`Start with at least ${l*2} more soldiers`],
  coin:['Lucky coin','#d99a00',ic('<path fill-rule="evenodd" d="M12 1a11 11 0 1 0 .1 0zM12 6l2 4 4 .5-3 3 .8 4.500-3.800-2-3.800 2 .8-4.500-3-3 4-.5z"/>'),l=>`${l*15}% more coins`],
  bar:['Crowbar','#c42f4a',ic('<path fill="none" stroke-width="4" d="M5 22 15 7c2-4 6-4 6 0"/>'),l=>`Crates and barrels are ${l*8}% weaker`],
  vest:['Steel vest','#2b62d9',ic('<path d="M4 2l4 0c1 4 7 4 8 0h4l1 7-2 2v11H5V11L3 9z"/>'),l=>`Lose ${l*7}% fewer soldiers`],
  drum:['War drum','#b0429e',ic('<path d="M3 9c0-5 18-5 18 0v9c0 5-18 5-18 0z"/><path fill="none" stroke-width="2.500" d="M2 1l7 6M22 1l-7 6"/>'),l=>`Hero ability recharges ${l*8}% faster`],
  fang:['Boss fang','#7a4be0',ic('<path d="M4 2h16c0 9-4 16-8 21C8 18 4 11 4 2z"/>'),l=>`${l*12}% more damage to bosses`],
- seed:['Flag pin','#1f9d4d',ic('<path d="M5 1h3v22H5zM9 2l12 5-12 6z"/>'),l=>`Number gates start ${l*2} higher`],
- wing:['Phoenix feather','#ea5a1c',ic('<path d="M21 1C9 2 4 9 4 16l-2 6h3l2-4c9 0 14-7 14-17z"/>'),l=>`Once per run, come back with ${5+l*5} soldiers`],
+ seed:['Flag pin','#1f9d4d',ic('<path d="M5 1h3v22H5zM9 2l12 5-12 6z"/>'),l=>`Number gates start at least ${l*2} higher`],
+ wing:['Phoenix feather','#ea5a1c',ic('<path d="M21 1C9 2 4 9 4 16l-2 6h3l2-4c9 0 14-7 14-17z"/>'),l=>`Once per run, come back with at least ${5+l*5} soldiers`],
  ammo:['Ammo belt','#8a5a2b',ic('<path d="M3 9c0-4 1-6 2.500-8C7 3 8 5 8 9v13H3zM9.500 9c0-4 1-6 2.500-8 1.500 2 2.500 4 2.500 8v13h-5zM16 9c0-4 1-6 2.500-8C20 3 21 5 21 9v13h-5z"/>'),l=>`${l*4}% faster fire`],
  scope:['Sniper scope','#28856b',ic('<path fill="none" stroke-width="2.600" d="M12 4a8 8 0 1 0 .1 0zM12 1v7M12 16v7M1 12h7M16 12h7"/>'),l=>`${l*3}% of shots hit for triple damage`],
  orb:['Crystal ball','#6a4fd0',ic('<circle cx="12" cy="10" r="9"/><path d="M5 19.500h14l2 4H3z"/>'),l=>`${l*20}% chance of a fourth power to pick from`],
@@ -566,31 +1308,38 @@ const GD=new Float32Array(1000*8);let gc=0;
 function glow(x,y,z,s,c,k=1,tall=1){if(gc>=1000)return;let i=gc++*8;GD[i++]=x;GD[i++]=y;GD[i++]=z;GD[i++]=s;GD[i++]=c[0]*k;GD[i++]=c[1]*k;GD[i++]=c[2]*k;GD[i]=tall}
 
 /* ---------- letters: every character is drawn once into a picture, then stamped from it ---------- */
-const FONT='"Lilita One","Arial Rounded MT Bold",sans-serif',ABC=' '+Array.from({length:94},(_,i)=>String.fromCharCode(33+i)).join('')+'\u00d7\u2019\u2026\u2013',PLAIN=/^[ -~\u00d7\u2019\u2026\u2013]*$/;
-const LB=112,LM=16,LW=2048,LH=1536,LC=170,TQ=new Float32Array(1600*12); // letter size, margin, width and height of the picture, height of a row
-let tq=0,LT={},LY=0,LG=null,BLK,DISC,inked=0;const LS=[]; // LS: names in other alphabets, each drawn in one piece
+const FONT='"Lilita One","Lalezar","Arial Rounded MT Bold",sans-serif',ABC=' '+Array.from({length:94},(_,i)=>String.fromCharCode(33+i)).join('')+'\u00d7\u2019\u2026\u2013',PLAIN=/^[ -~\u00d7\u2019\u2026\u2013]*$/;
+let LH=1536;const LB=112,LM=16,LW=2048,LC=170,TQ=new Float32Array(1600*12); // letter size, margin, width and height of the picture, height of a row
+let tq=0,LT={},LY=0,LG=null,BLK,DISC,inked=0;const LS=new Map; // LS: whole words and names, each drawn in one piece
 function brush(g){g.font=`${LB}px ${FONT}`;g.textBaseline='middle';g.textAlign='left';g.lineJoin='round';g.lineWidth=LB*.2;g.globalCompositeOperation='lighter'}
 const inkOn=(g,s,x,y)=>{g.strokeStyle='#0f0';g.strokeText(s,x,y);g.fillStyle='#f00';g.fillText(s,x,y)}; // green: outline, red: the letter itself
 const sheetOf=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle='#000';g.fillRect(0,0,w,h);return g};
 // the letters as plain numbers, two per dot: every phone takes those the same way
 const dotsOf=(g,w,h)=>{const p=new Uint32Array(g.getImageData(0,0,w,h).data.buffer),o=new Uint8Array(w*h*2);for(let i=0;i<p.length;i++){const v=p[i];if(v&65535){o[i*2]=v&255;o[i*2+1]=v>>8&255}}return o};
-function letters(){const g=sheetOf(LW,LH);brush(g);inked=g.measureText('Road squad 0123').width;let x=0,y=0;const room=w=>{if(x+w>LW){x=0;y+=LC}const q=x;x+=w;return q};LT={};LS.length=0;
+function letters(){const g=sheetOf(LW,LC*6);brush(g);inked=g.measureText('Road squad 0123').width;let x=0,y=0;const room=w=>{if(x+w>LW){x=0;y+=LC}const q=x;x+=w;return q};LT={};LS.clear();rows=[];lines.clear();
  for(const s of ABC){const w=g.measureText(s).width,cw=Math.ceil(w)+LM*2,a=room(cw);LT[s]=[a,y,cw,w];if(s!=' ')inkOn(g,s,a+LM,y+LC/2)}
  let a=room(40);g.fillStyle='#ff0';g.fillRect(a,y,40,40);BLK=[a+16,y+16,8];a=room(110);g.fillStyle='#0f0';g.beginPath();g.arc(a+55,y+55,46,0,7);g.fill();g.fillStyle='#f00';g.beginPath();g.arc(a+55,y+55,35,0,7);g.fill();DISC=[a+5,y+5,100];LY=y+LC;
- gl.activeTexture(gl.TEXTURE2);gl.texImage2D(gl.TEXTURE_2D,0,gl.RG8,LW,LH,0,gl.RG,gl.UNSIGNED_BYTE,dotsOf(g,LW,LH));gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)}
-// six places for whole names; the one unused for longest is drawn over, but never one that is on screen now
-function strip(s){let q=LS.find(q=>q.s===s);if(q){q.f=turns;return q}
- if(LS.length<Math.min(6,((LH-LY)/LC|0)*2)){const i=LS.length;LS.push(q={x:(i&1)*LW/2,y:LY+(i>>1)*LC})}else{q=LS.reduce((a,b)=>b.f<a.f?b:a,LS[0]);if(!q||q.f>=turns-1)return null}
- const g=LG||(LG=sheetOf(LW/2,LC));g.globalCompositeOperation='source-over';g.fillStyle='#000';g.fillRect(0,0,LW/2,LC);brush(g);const w=g.measureText(s).width,k=Math.min(1,(LW/2-LM*2)/w);g.save();g.translate(LM,LC/2);g.scale(k,k);inkOn(g,s,0,0);g.restore();
- Object.assign(q,{s,f:turns,k,w,cw:Math.ceil(w*k)+LM*2});gl.activeTexture(gl.TEXTURE2);gl.texSubImage2D(gl.TEXTURE_2D,0,q.x,q.y,LW/2,LC,gl.RG,gl.UNSIGNED_BYTE,dotsOf(g,LW/2,LC));gl.generateMipmap(gl.TEXTURE_2D);return q}
+ gl.activeTexture(gl.TEXTURE2);gl.texImage2D(gl.TEXTURE_2D,0,gl.RG8,LW,LH,0,gl.RG,gl.UNSIGNED_BYTE,null);gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,LW,LC*6,gl.RG,gl.UNSIGNED_BYTE,dotsOf(g,LW,LC*6));gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR)}
+// rows for whole words and names. A full set of rows starts over with the row unused for longest, but never one that is on screen now
+let rows=[],inkWet=false;
+function strip(s){let q=LS.get(s);if(q){q.f=q.r.f=turns;return q}
+ const g=LG||(LG=sheetOf(LW/2,LC));brush(g);g.direction=ARAB.test(s)?'rtl':'ltr';const w=g.measureText(s).width,k=Math.min(1,(LW/2-LM*2)/w),cw=(Math.ceil(w*k)+LM*2+3)&~3; // the graphics chip wants widths it can read four bytes at a time
+ let r=rows.find(r=>r.x+cw<=LW);if(!r&&LY+(rows.length+1)*LC<=LH)rows.push(r={x:0,y:LY+rows.length*LC,f:turns});
+ if(!r){r=rows.reduce((a,b)=>b.f<a.f?b:a,rows[0]);if(!r||r.f>=turns-1)return null;r.x=0;for(const[t,o]of LS)if(o.r===r)LS.delete(t)}
+ g.globalCompositeOperation='source-over';g.fillStyle='#000';g.fillRect(0,0,LW/2,LC);brush(g);g.direction=ARAB.test(s)?'rtl':'ltr';g.save();g.translate(LM,LC/2+(ARAB.test(s)?5:0));g.scale(k,k);inkOn(g,s,0,0);g.restore();
+ LS.set(s,q={s,r,x:r.x,y:r.y,f:turns,k,w,cw});r.x+=cw;r.f=turns;gl.activeTexture(gl.TEXTURE2);gl.texSubImage2D(gl.TEXTURE_2D,0,q.x,q.y,cw,LC,gl.RG,gl.UNSIGNED_BYTE,dotsOf(g,cw,LC));inkWet=true;return q}
+// the smaller sizes of the letters are made once per picture, however many new words it brings
+function dryInk(){if(inkWet){inkWet=false;gl.activeTexture(gl.TEXTURE2);gl.generateMipmap(gl.TEXTURE_2D)}}
+// an Arabic line, cut into words from right to left; numbers and Latin names keep their own direction
+const lines=new Map;function parts(s){let l=lines.get(s);if(!l){if(lines.size>300)lines.clear();l=[];for(const t of s.split(' ')){const p=PLAIN.test(t),o=l[l.length-1];if(p&&o&&o.p)o.t+=' '+t;else l.push({t,p})}lines.set(s,l)}return l}
 // the real lettering can arrive after the first picture: then everything is drawn again with it
-let lateLetters=false;const relabel=()=>{if(!prog)return;if(mode=='play'){lateLetters=true;return}lateLetters=false;const g=LG||(LG=sheetOf(LW/2,LC));brush(g);if(g.measureText('Road squad 0123').width!=inked)letters()};
+let lateLetters=false;const relabel=always=>{if(!prog)return;if(mode=='play'){lateLetters=true;return}lateLetters=false;const g=LG||(LG=sheetOf(LW/2,LC));brush(g);if(always===true||P.lang=='ar'||g.measureText('Road squad 0123').width!=inked)letters()};
 const HEX=new Map,INK=[16/255,39/255,63/255],hex=c=>{let q=HEX.get(c);if(!q){const n=parseInt(c.length<5?c.slice(1).replace(/./g,'$&$&'):c.slice(1),16);HEX.set(c,q=[(n>>16)/255,(n>>8&255)/255,(n&255)/255])}return q};
 function stamp(x,y,w,h,u,v,a,b,c,al){if(tq>=1600)return;let i=tq++*12;TQ[i++]=x;TQ[i++]=y;TQ[i++]=w;TQ[i++]=h;TQ[i++]=u/LW;TQ[i++]=v/LH;TQ[i++]=a/LW;TQ[i++]=b/LH;TQ[i++]=c[0];TQ[i++]=c[1];TQ[i++]=c[2];TQ[i]=al}
 const bare=s=>{s=''+s;if(PLAIN.test(s))return s;const t=s.replace(/[\u2068\u2069]/g,'');return PLAIN.test(t)?t:s};
-function wide(s){s=bare(s);if(!PLAIN.test(s)){const q=strip(s);return q?q.w:1}let w=0;for(let i=0;i<s.length;i++)w+=LT[s[i]][3];return w} // at letter size
+function wide(s){s=bare(s);if(!PLAIN.test(s)){if(P.lang=='ar'&&s.includes(' ')){const l=parts(s);let w=(l.length-1)*LT[' '][3];for(const q of l)w+=wide(q.t);return w}const q=strip(s);return q?q.w:1}let w=0;for(let i=0;i<s.length;i++)w+=LT[s[i]][3];return w} // at letter size
 function word(s,x,y,size,c='#fff',al=1){if(al<.02)return;s=bare(s);const k=size/LB,f=hex(c);
- if(!PLAIN.test(s)){const q=strip(s);if(!q)return;const z=k/q.k;for(let p=-1;p<2;p+=2)stamp(x-q.w*k/2-LM*z,y-LC/2*z,q.cw*z,LC*z,q.x,q.y,q.cw,LC,p<0?INK:f,p*al);return}
+ if(!PLAIN.test(s)){if(P.lang=='ar'&&s.includes(' ')){let X=x+wide(s)*k/2;for(const q of parts(s)){const w=wide(q.t)*k;word(q.t,X-w/2,y,size,c,al);X-=w+LT[' '][3]*k}return}const q=strip(s);if(!q)return;const z=k/q.k;for(let p=-1;p<2;p+=2)stamp(x-q.w*k/2-LM*z,y-LC/2*z,q.cw*z,LC*z,q.x,q.y,q.cw,LC,p<0?INK:f,p*al);return}
  const x0=x-wide(s)*k/2;for(let p=-1;p<2;p+=2){let X=x0;for(let i=0;i<s.length;i++){const q=LT[s[i]];if(s[i]!=' ')stamp(X-LM*k,y-LC/2*k,q[2]*k,LC*k,q[0],q[1],q[2],LC,p<0?INK:f,p*al);X+=q[3]*k}}}
 const fit=(s,size,max)=>size*Math.min(1,max/(wide(s)*size/LB)),slab=(x,y,w,h,c)=>stamp(x,y,w,h,BLK[0],BLK[1],BLK[2],BLK[2],hex(c),1);
 
@@ -619,14 +1368,17 @@ function lighter(){RW=Math.min(cv.width,W*DPR|0);RH=Math.min(cv.height,H*DPR|0);
 
 /* ---------- game state ---------- */
 let S,mode='menu',paused=false,time=0,shake=0,side=1,theme=THEMES[0];
-const army=t=>2+56*Math.pow(t,1.35),power=t=>army(t)*(2.8+8*t);
+// big: how many soldiers stand for one on the first level. Gates, losses and enemies all grow with it
+const army=t=>2+56*Math.pow(t,1.35),power=t=>S.big*army(t)*(2.8+8*t),bigOf=lv=>1+.11*(Math.min(lv,12)-1)+.06*cl(lv-12,0,28),muster=(lv,extra=0)=>Math.round((1+P.up[0]+it('tags')*2+extra)*bigOf(lv));
+// how far the squad reaches: past sixty soldiers they stand closer together, so there is always room to dodge
+const reach=n=>.36*Math.sqrt(Math.min(n,60))*(n>60?Math.pow(n/60,.2):1);
 function look(n){side=n%2?1:-1;theme=THEMES[place(n)];buildSky();document.body.style.background=`linear-gradient(${theme.sky[0]},${theme.sky[1]} 18.5%)`}
 // br: boss rush, short legs with a boss at the end of each. off: endless roads start in a different place every time
 function reset(endless=false,br=false,at=0,day=false){
  const D=day&&dayRoad(),lv=endless?1:at||P.lv,tw=endless?'':D?D.tw:twistOf(lv),off=D?D.off:endless&&(br||P.best)?R()*THEMES.length|0:0;if(!dry)look(lv+off);
- S={lv,endless,day:day?1:0,sec:0,sh:0,aid:0,ks:0,kt:-9,lead:lead(endless?10:lv),br:br?1:0,ord:br?[0,1,2,3,4,5,6,7].map(k=>[R(),k]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]):null,off,tw,stage:0,stT:0,loot:[],ab:4,rally:0,titan:0,storm:0,fire:null,hole:null,bolts:[],tur:[],base:3,t:br?45:0,len:endless?75:Math.min(50+lv*3,75),x:0,tx:0,n:1+P.up[0]+it('tags')*2+(br?24:0),gun:(br?2:lv>21?4:lv>10?3:(lv-1)/4|0)+(it('rifle')?1:0),rate:1,dmg:1,cd:0,
+ S={lv,endless,day:day?1:0,sec:0,sh:0,aid:0,ks:0,kt:-9,lead:lead(endless?10:lv),br:br?1:0,ord:br?[0,1,2,3,4,5,6,7].map(k=>[R(),k]).sort((a,b)=>a[0]-b[0]).map(a=>a[1]):null,off,tw,stage:0,stT:0,loot:[],ab:4,rally:0,titan:0,storm:0,fire:null,hole:null,bolts:[],tur:[],base:3,t:br?45:0,len:endless?75:Math.min(50+lv*3,75),x:0,tx:0,big:bigOf(at||P.lv),n:muster(at||P.lv,br?24:0),gun:(br?2:lv>21?4:lv>10?3:(lv-1)/4|0)+(it('rifle')?1:0),rate:1,dmg:1,cd:0,
   men:[],foes:[],shots:[],items:[],mines:[],bits:[],fx:[],pops:[],fly:[],souls:[],pk:{},goo:[],arcs:[],rings:[],plane:null,bub:0,bubT:0,medT:3,airT:4,tankT:1,droneT:0,mineT:1,sawA:0,lzT:2,lz:0,wallT:4,wall:0,nadT:3,nado:null,sand:0,mirror:0,radT:9,draT:9,corT:5,genT:0,dps:3,picks:0,next:.2,wave:3,k:0,gobs:[],
-  boss:null,dying:null,slowT:0,stop:0,earned:0,scroll:0,hurt:0,bump:0,warn:0,loud:0,over:0,kills:0,top:0,touched:false,cheer:0,critT:0,ban:null,marks:[],passed:[],done:[],paid:false};
+  boss:null,dying:null,slowT:0,stop:0,earned:0,scroll:0,hurt:0,bump:0,warn:0,loud:0,over:0,kills:0,top:0,touched:false,cheer:0,critT:0,ban:null,cap:0,marks:[],passed:[],done:[],paid:false};
  S.men.push({x:0,z:0,f:0,v:0,y:0,k:0,grow:0});
  const hp=HEROES[P.hero].pk;if(hp)S.pk[hp]=1;
  if(it('medal')&&R()<.2+.16*it('medal')){const k=pool()[0];S.pk[k]=pk(k)+1}
@@ -635,7 +1387,7 @@ function reset(endless=false,br=false,at=0,day=false){
  // stuck on a level: from the third try on it starts with a free power, from the fourth with two
  if(!endless&&!D&&!dry&&P.fail[0]==lv)for(;S.aid<Math.min(2,P.fail[1]-1);S.aid++){const k=pool()[0];if(k)S.pk[k]=pk(k)+1}
  if(tw=='arsenal')S.gun=Math.max(4,S.gun+1);
- goblins();
+ goblins();if(first()&&!dry)for(let i=0;i<7;i++)foe('walker',(i%3-1)*.55,-34-i*2.1);
  // arches on the endless road: every friend's distance, and your own best
  if(endless&&!br)S.marks=[...P.board.filter(b=>b.m>=30).map(b=>({m:b.m,n:b.n})),...(P.best>=30?[{m:P.best,me:1}]:[])].sort((a,b)=>a.m-b.m);
  if(dry)return;
@@ -643,15 +1395,15 @@ function reset(endless=false,br=false,at=0,day=false){
  $('lv').textContent=br?'Boss 1':endless?'0 m':day?'Today':'Level '+lv;gunText()}
 // one special road a day, the same for everybody: what is different on it, a combo to start with, and the place
 function dayRoad(d=today()){const q=seeded('road'+d),pickOf=o=>o[q()*o.length|0];return{tw:pickOf(Object.keys(TWISTS)),f:pickOf(Object.keys(FUSE)),off:q()*THEMES.length|0}}
-const leg=()=>S.br?13:52;
-const banner=(a,b='',c='#fff')=>{S.ban={a,b,c,t:0}};
+const leg=()=>S.br?13:52,first=()=>S.lv<2&&!S.endless&&!S.day,ease=()=>S.endless||S.day?0:[0,1,.6,.3][S.lv]||0; // how much help a new player gets
+const banner=(a,b='',c='#fff')=>{S.ban={a:T(a),b:T(b),c,t:0}};
 // gold goblins turn up at these points of a level or stage
 function goblins(){const n=S.tw=='treasure'?4:S.endless||S.lv>1?(P.seen.goblin?(R()<.5?1:0):1):0;S.gobs=Array.from({length:n},(_,i)=>n==1?.25+R()*.45:.12+i*.2+R()*.08)}
-const hard=()=>rough()/S.lead,rough=()=>S.br?.45*Math.pow(1.5,S.stage):S.endless?.42*Math.pow(1.55,S.stage)*Math.pow(1.035,Math.max(0,S.stage-4)**2):S.lv<2?.28:.36+.17*(Math.min(S.lv,12)-1)+.13*cl(S.lv-12,0,8)+.07*cl(S.lv-20,0,20)+.025*Math.max(0,S.lv-40);
+const hard=()=>rough()/S.lead,rough=()=>S.br?.45*Math.pow(1.5,S.stage):S.endless?.42*Math.pow(1.55,S.stage)*Math.pow(1.035,Math.max(0,S.stage-4)**2):S.lv<2?.28:(.36+.17*(Math.min(S.lv,12)-1)+.13*cl(S.lv-12,0,8)+.07*cl(S.lv-20,0,20)+.025*Math.max(0,S.lv-40))*(S.lv>2?.92:1);
 // enemies toughen when the squad is ahead of the curve, by most of the lead: upgrades still help, but don't trivialise a level
-const catchUp=(k=.93)=>{const q=S.base*(1+.09*Object.entries(S.pk).reduce((a,[k,l])=>a+(k=='greed'?0:l),0)+.05*fused())*(1+.015*P.gear.reduce((a,k)=>a+(ITEMS[k][4]?it(k):0),0))/power(cl(S.t/S.len,0,1));return q>1?Math.pow(q,S.br?k*.9:k):1};
+const catchUp=(k=.93)=>{const q=S.base*(1+.09*Object.entries(S.pk).reduce((a,[k,l])=>a+(k=='greed'?0:l),-(S.won1||0))+.05*fused())*(1+.015*P.gear.reduce((a,k)=>a+(ITEMS[k][4]?it(k):0),0))/power(cl(S.t/S.len,0,1));return q>1?Math.pow(q,S.br?k*.9:k):1};
 function gunText(){if(dry)return;const b=[];if(S.rate>1)b.push('rate +'+Math.round((S.rate-1)*100)+'%');if(S.dmg>1)b.push('damage +'+Math.round((S.dmg-1)*100)+'%');$('gun').textContent=[GUNS[S.gun].n,...b].join(', ')}
-const pop=(s,x,y,z,c,big=1)=>{S.pops.push({s,x,y,z,c,big,t:0});if(S.pops.length>26)S.pops.shift()};
+const pop=(s,x,y,z,c,big=1)=>{S.pops.push({s:T(s),x,y,z,c,big,t:0});if(S.pops.length>26)S.pops.shift()};
 function burst(x,y,z,c,n,v=3){for(let i=0;i<n&&S.bits.length<300;i++)S.bits.push({x,y,z,vx:(R()-.5)*v*2,vy:R()*v+1.5,vz:(R()-.5)*v*2,c,t:.35+R()*.35,s:.1+R()*.16,p:0})}
 const pk=k=>S.pk[k]||0;
 const badges=o=>Object.keys(o).map(k=>`<span style="background:${PERKS[k][1]}">${PERKS[k][2]}${o[k]>1?`<i>${o[k]}</i>`:''}</span>`).join('');
@@ -668,14 +1420,14 @@ function offer(n){const o=pool(),w=o.find(k=>!pk(k)&&pk(MATE[k][1]));if(w&&R()<.
 const canPay=c=>P.coins+S.earned>=c,payNow=c=>{const u=Math.min(P.coins,c);P.coins-=u;S.earned-=c-u;bump('spend',c)};
 let picking=false;
 function pick(n=R()<.2*it('orb')?4:3){if(dry)return;const o=offer(n),c=Math.round((10+S.lv*2)/5)*5*2**(S.sh||0);if(!o.length)return;picking=paused=true;pid=null;S.ban=null;
- $('cards').innerHTML=o.map(cardOf).join('');$('shuf').hidden=!canPay(c)||pool().length<=n;$('shuf').textContent=`Shuffle, ${c} coins`;$('shuf').onclick=()=>{if(!picking||!canPay(c))return;payNow(c);S.sh=(S.sh||0)+1;$('pick').hidden=true;$('pick').offsetWidth;pick(n)};
+ $('cards').innerHTML=o.map(cardOf).join('');$('shuf').hidden=S.lv<2&&!S.endless||!canPay(c)||pool().length<=n;$('shuf').textContent=`Shuffle, ${c} coins`;$('shuf').onclick=()=>{if(!picking||!canPay(c))return;payNow(c);S.sh=(S.sh||0)+1;$('pick').hidden=true;$('pick').offsetWidth;pick(n)};
  o.forEach((k,i)=>$('card'+i).onclick=()=>{if(!picking)return;picking=paused=false;$('pick').hidden=true;grant(k)});$('pick').hidden=false}
 let toastT=0,sayQ=[];
 function say(html){if(dry)return;if(toastT>0){if(sayQ.length<4)sayQ.push(html);return}$('toast').innerHTML=html;$('toast').hidden=false;toastT=3.2}
 function meet(t){if(dry||mode!='play'||!LORE[t]||P.seen[t])return;P.seen={...P.seen,[t]:1};save();say(`<b>${LORE[t][0]}</b> ${LORE[t][1]}`)}
 // the first four bosses of a day's boss rush earn a big crate, the first eight an epic one
 function rushPrize(){if(P.rd.d!=today())P.rd={d:today(),n:0};const g=S.stage>7&&P.rd.n<2?'epic':S.stage>3&&P.rd.n<1?'big':'';if(!g)return;P.rd.n=g=='epic'?2:1;P.box[g]++;S.loot.push(CRATES[g][0].toLowerCase());save();say(`<b>${CRATES[g][0]}</b> It is waiting in the shop`)}
-function nextStage(){S.stage++;S.lv=S.stage+1;S.stT=0;S.boss=null;if(S.br){S.earned+=30+S.stage*5;look(S.lv+S.off);rushPrize();banner('Boss '+(S.stage+1),BOSSES[kindNow()]);blip(240,900,.4,.07,'sine');return}
+function nextStage(){S.stage++;S.lv=S.stage+1;S.stT=0;S.cap=0;S.boss=null;if(S.br){S.earned+=30+S.stage*5;look(S.lv+S.off);rushPrize();banner('Boss '+(S.stage+1),BOSSES[kindNow()]);blip(240,900,.4,.07,'sine');return}
  S.earned+=15+S.stage*10;const c=chest();if(c){S.loot.push(c);save();say('Chest: '+esc(c))}
  const o=Object.keys(TWISTS).filter(k=>k!='arsenal'&&k!='surge'&&k!=S.tw);S.tw=R()<.55?o[R()*o.length|0]:'';look(S.lv+S.off);goblins();
  banner('Stage '+(S.stage+1),S.tw?TWISTS[S.tw][0]+': '+TWISTS[S.tw][1].toLowerCase():theme.n);blip(240,900,.4,.07,'sine')}
@@ -795,7 +1547,7 @@ const SUITS={ // name, price, body, trousers, cap, shine
 const suitArt=k=>{const[,,b,d,h]=SUITS[k].map(v=>Array.isArray(v)?rgb(v):v);return`<svg viewBox="0 0 72 84" aria-hidden="true"><ellipse cx="36" cy="79" rx="21" ry="4" fill="#10273f" fill-opacity=".18"/><path fill="${d}" d="M22 54h12v22H22zM38 54h12v22H38z"/><rect x="18" y="33" width="36" height="28" rx="8" fill="${b}"/><path stroke="${b}" stroke-width="9" stroke-linecap="round" d="M20 40l-6 14M52 40l6 14"/><circle cx="36" cy="23" r="12" fill="#f5c299"/><path fill="${h}" d="M21 21c0-20 30-20 30 0z"/><path fill="${h}" d="M19 19h34v5H19z"/><circle cx="32" cy="27" r="1.800" fill="#212938"/><circle cx="40" cy="27" r="1.800" fill="#212938"/></svg>`};
 const suit=()=>SUITS[P.suit]||SUITS.blue;
 // the opening scene: the crate shakes, the lid flies off, and the contents pop out one by one
-function loot(title,kind,list){save();$('lt').textContent=title;$('lb').innerHTML=crateArt(kind);$('lr').innerHTML=list.map((r,i)=>`<div class="t${r.t||0}" style="animation-delay:${.75+i*.16}s"><span style="background:${r.bg}">${r.ic}</span><b>${r.n}</b>${r.s?`<small>${r.s}</small>`:''}</div>`).join('');$('loot').hidden=true;$('loot').offsetWidth;$('loot').hidden=false;$('lok').focus({preventScroll:true});
+function loot(title,kind,list){save();$('lt').textContent=title;$('lb').innerHTML=kind[0]=='<'?kind:crateArt(kind);$('lr').innerHTML=list.map((r,i)=>`<div class="t${r.t||0}" style="animation-delay:${.75+i*.16}s"><span style="background:${r.bg}">${r.ic}</span><b>${r.n}</b>${r.s?`<small>${r.s}</small>`:''}</div>`).join('');$('loot').hidden=true;$('loot').offsetWidth;$('loot').hidden=false;$('lok').focus({preventScroll:true});
  for(let i=0;i<3;i++)blip(150,90,.09,.07,'triangle',i*.17);setTimeout(()=>{boom(.3,1500);chime()},620)}
 
 /* ---------- challenge links: the sender's record and the top of their board, packed into letters and digits ---------- */
@@ -803,17 +1555,17 @@ const LINK='https://claude.ai/artifact/5FRL3gdxyXJPq6NZLuBxXN',B62='0123456789AB
 // names come from other people: plain text, no control or direction marks, twelve characters at most
 const tidy=t=>[...String(t||'').normalize('NFC').replace(/[\p{C}\p{Z}]+/gu,' ').trim()].slice(0,12).join('').trim();
 const mark=b=>{let h=40389;for(const x of b)h=Math.imul(h^x,16777619)>>>0;return(h^h>>>16)&65535};
-function pack(list){const b=[1,list.length],te=new TextEncoder;for(const e of list){const n=te.encode(e.n);b.push(e.i>>16&255,e.i>>8&255,e.i&255,e.m>>16&255,e.m>>8&255,e.m&255,Math.min(255,e.l),Math.max(0,HIDS.indexOf(e.h)),n.length,...n)}
+function pack(list){const b=[1,list.length],te=new TextEncoder;for(const e of list){const n=te.encode(e.n);b.push(e.i>>16&255,e.i>>8&255,e.i&255,e.m>>16&255,e.m>>8&255,e.m&255,Math.min(255,e.l),Math.max(0,HIDS.indexOf(e.h))|(e.r||0)<<4,n.length,...n)}
  const c=mark(b);b.push(c>>8,c&255);let v=0n,t='';for(const x of b)v=v*256n+BigInt(x);while(v){t=B62[Number(v%62n)]+t;v/=62n}return t}
 function unpack(t){let v=0n;for(const c of t){const i=B62.indexOf(c);if(i<0)return null;v=v*62n+BigInt(i)}
  const b=[];while(v){b.unshift(Number(v&255n));v>>=8n}if(b.length<14)return null;const lo=b.pop(),hi=b.pop();if(mark(b)!=hi*256+lo||b[0]!=1)return null;
  const out=[];let p=2;for(let k=0;k<b[1];k++){const q=b.slice(p,p+9);if(q.length<9)return null;const n=tidy(new TextDecoder().decode(new Uint8Array(b.slice(p+9,p+9+q[8]))));p+=9+q[8];
-  const e={i:q[0]*65536+q[1]*256+q[2],m:q[3]*65536+q[4]*256+q[5],l:q[6]||1,h:HIDS[q[7]]||'rook',n};if(!n||e.m>99999)return null;out.push(e)}return out}
-function merge(list){let n=0;for(const e of list){if(e.i==P.id||P.gone.includes(e.i))continue;const o=P.board.find(b=>b.i==e.i);if(!o){P.board.push(e);n++}else if(e.m>o.m||e.l>o.l){Object.assign(o,{n:e.n,h:e.h,m:Math.max(o.m,e.m),l:Math.max(o.l,e.l)});n++}}
+  const e={i:q[0]*65536+q[1]*256+q[2],m:q[3]*65536+q[4]*256+q[5],l:q[6]||1,h:HIDS[q[7]&15]||'rook',r:q[7]>>4,n};if(!n||e.m>99999)return null;out.push(e)}return out}
+function merge(list){let n=0;for(const e of list){if(e.i==P.id||P.gone.includes(e.i))continue;const o=P.board.find(b=>b.i==e.i);if(!o){P.board.push(e);n++}else if(e.m>o.m||e.l>o.l||(e.r||0)>(o.r||0)){Object.assign(o,{n:e.n,h:e.h,m:Math.max(o.m,e.m),l:Math.max(o.l,e.l),r:Math.max(o.r||0,e.r||0)});n++}}
  P.board.sort((a,b)=>b.m-a.m);P.board.length=Math.min(P.board.length,60);save();return n}
-const myself=()=>({i:P.id,n:tidy(P.name)||'You',m:P.best,l:P.lv,h:P.hero,me:1});
-function invite(){const top=P.board.slice(0,4);let c;for(;;){c=pack([myself(),...top]);if(c.length<=160||!top.length)break;top.pop()}
- return(P.best>=30?`I reached ${num(P.best)} m on the endless road in Road squad. Can you beat me?`:`Play Road squad with me! I'm on level ${P.lv}.`)+`\n${LINK}#vs-${c}`}
+const myself=()=>({i:P.id,n:tidy(P.name)||'You',m:P.best,l:P.lv,h:P.hero,r:gradeOf(rankOf(P.xp)[0])+1,me:1});
+function invite(){const say=T;const top=P.board.slice(0,4);let c;for(;;){c=pack([myself(),...top]);if(c.length<=160||!top.length)break;top.pop()}
+ return say(P.best>=30?`I reached ${num(P.best)} m on the endless road in Road squad. Can you beat me?`:`Play Road squad with me! I'm on level ${P.lv}.`)+`\n${LINK}#vs-${c}`}
 // reads a link, a pasted message or a bare code; returns the sender, or null
 function incoming(text){const c=/vs-([0-9A-Za-z]{12,600})/.exec(text||'');const list=c&&unpack(c[1]);if(!list||!list.length)return null;
  P.gone=P.gone.filter(i=>i!=list[0].i);merge(list);return{...list[0],code:c[1],mine:list[0].i==P.id}}
@@ -831,7 +1583,7 @@ function ability(){if(mode!='play'||paused||S.over||S.ab>0)return;const h=HEROES
  if(P.hero=='orbit'){S.hole={x:0,z:-19,t:0,d:2.7+l*.3};blip(220,38,1.5,.18,'sine')}}
 // high-tier gear that acts by itself
 function gearStep(dt){let l;
- if((l=it('radio'))&&(S.radT-=dt)<=0){S.radT=12;S.souls.push({x:S.x+(R()-.5)*5,z:-9,t:0,n:1+l+Math.floor(S.n*.008*l)});pop('Backup!',S.x,3.2,-6,'#5ff06a',.9)}
+ if((l=it('radio'))&&(S.radT-=dt)<=0){S.radT=12;S.souls.push({x:S.x+(R()-.5)*5,z:-9,t:0,n:Math.round((1+l)*S.big)+Math.floor(S.n*.008*l)});pop('Backup!',S.x,3.2,-6,'#5ff06a',.9)}
  if((l=it('dragon'))&&S.foes.length&&(S.draT-=dt)<=0&&!S.fire){S.draT=24-l*2;S.fire={z:0,k:.3+.1*l};boom(.4,600)}
  if((l=it('core'))&&S.foes.length&&(S.corT-=dt)<=0){S.corT=9;S.foes.filter(f=>!f.dead&&f.z>-50).sort((a,b)=>b.hp-a.hp).slice(0,1+l).forEach((f,i)=>S.bolts.push({f,t:.05+i*.08,k:.4}))}}
 function heroStep(dt){for(const k of['ab','rally','titan','storm','lz','wall','sand','mirror'])S[k]=Math.max(0,S[k]-dt);
@@ -866,39 +1618,49 @@ function crowd(dt){let n=0;for(const a of S.foes)if(!(a.dead||a.type=='boss'||a.
  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const m=FR[i]+FR[j],dz=F0[j]-F0[i];if(dz>=m||dz<=-m)continue;const dx=FX[j]-FX[i];if(dx>=m||dx<=-m)continue;const l=Math.sqrt(dx*dx+dz*dz)||.01,q=(m-l)*2.5*dt/l;if(q>0){FX[i]-=dx*q;FX[j]+=dx*q;F0[i]-=dz*q;F0[j]+=dz*q}}
  for(let i=0;i<n;i++){FO[i].x=FX[i];FO[i].z=F0[i]}FO.length=0}
 // places in the squad, worked out once
-const SPOTX=Array.from({length:SHOW},(_,i)=>Math.cos(i*2.39996)*.36*Math.sqrt(i)),SPOTZ=Array.from({length:SHOW},(_,i)=>Math.sin(i*2.39996)*.36*Math.sqrt(i)*.95);
-function squad(dt,shown){const men=S.men,E=HALF-.25;for(let i=0;i<shown;i++){const m=men[i],k=Math.min(1,dt*(13-i*.07));m.y=S.cheer?Math.abs(Math.sin(time*7+i*1.7))*.55:Math.max(0,(m.y||0)-dt*11);m.f+=dt*11;
-  if(!i){m.x+=(S.x-m.x)*k;m.z+=(-.36*Math.sqrt(shown)-(shown>1?.45:0)-(mode=='menu'?4.5:0)-m.z)*k;continue}
-  const x=S.x+SPOTX[i];m.x+=((x<-E?-E:x>E?E:x)-m.x)*k;m.z+=(SPOTZ[i]-m.z)*k}}
+const SPOTX=Array.from({length:SHOW},(_,i)=>Math.cos(i*2.39996)*Math.sqrt(i)),SPOTZ=Array.from({length:SHOW},(_,i)=>Math.sin(i*2.39996)*Math.sqrt(i)*.95);
+function squad(dt,shown,far){const men=S.men,E=HALF-.25,w=far/Math.sqrt(shown||1);for(let i=0;i<shown;i++){const m=men[i],k=Math.min(1,dt*(13-4.2*i/shown));m.y=S.cheer?Math.abs(Math.sin(time*7+i*1.7))*.55:Math.max(0,(m.y||0)-dt*11);m.f+=dt*11;
+  if(!i){m.x+=(S.x-m.x)*k;m.z+=(-far-(shown>1?.45:0)-(mode=='menu'?4.5:0)-m.z)*k;continue}
+  const x=S.x+SPOTX[i]*w;m.x+=((x<-E?-E:x>E?E:x)-m.x)*k;m.z+=(SPOTZ[i]*w-m.z)*k}}
 const lane=(s,w)=>s*LANE+(R()-.5)*w;
+// soldiers drawn: the whole crowd on a phone with room to spare, fewer on a slow one. The rules never look at this
+const crew=()=>dry?60:level<2?SHOW:level<4?100:60;
 const KIND={ // hp and shield are multiples of the current base; bite: soldiers lost on contact
  walker:{hp:1,s:1.08,v:6,bite:1,c:[.90,.22,.24]},runner:{hp:.7,s:.95,v:9,bite:1,c:[.98,.55,.14]},brute:{hp:6,s:1.75,v:4.6,bite:4,c:[.78,.24,.30]},
  slime:{hp:1.2,s:1.25,v:5,bite:2,c:[.36,.80,.30]},mini:{hp:.35,s:.7,v:6.5,bite:1,c:[.50,.90,.36]},bomber:{hp:.9,s:1.1,v:6.6,bite:4,c:[.28,.29,.36]},
  shield:{hp:1,s:1.2,v:5,bite:2,c:[.86,.62,.16],sh:2.4},bat:{hp:.7,s:1,v:7.5,bite:1,c:[.50,.28,.72]},spitter:{hp:1.7,s:1.3,v:6,bite:2,c:[.15,.60,.55],cd:1},healer:{hp:1.8,s:1.15,v:5,bite:1,c:[.96,.94,.92],cd:1},
- roller:{hp:10,s:1.55,v:12,bite:0,c:[.36,.38,.48]},mole:{hp:1.6,s:1.15,v:7,bite:2,c:[.52,.37,.26],under:true},ghost:{hp:1.2,s:1.2,v:5.4,bite:2,c:[.86,.93,1]},goblin:{hp:4.5,s:1.05,v:11,bite:0,c:[1,.80,.16]},frog:{hp:1.3,s:1.2,v:5,bite:2,c:[.24,.74,.50]},flag:{hp:2.4,s:1.25,v:5,bite:1,c:[.72,.20,.50]},truck:{hp:7,s:1.7,v:4.4,bite:5,c:[.40,.50,.62]},egg:{hp:1.5,s:1.1,v:5.2,bite:0,c:[.74,.55,.88]}};
+ roller:{hp:10,s:1.55,v:12,bite:0,c:[.36,.38,.48]},mole:{hp:1.6,s:1.15,v:7,bite:2,c:[.52,.37,.26],under:true},ghost:{hp:1.2,s:1.2,v:5.4,bite:2,c:[.86,.93,1]},goblin:{hp:4.5,s:1.05,v:11,bite:0,c:[1,.80,.16]},frog:{hp:1.3,s:1.2,v:5,bite:2,c:[.24,.74,.50]},flag:{hp:2.4,s:1.25,v:5,bite:1,c:[.72,.20,.50]},truck:{hp:7,s:1.7,v:4.4,bite:5,c:[.40,.50,.62]},cap:{hp:11,s:2.05,v:3.7,bite:6,c:[.60,.13,.20],cd:3},egg:{hp:1.5,s:1.1,v:5.2,bite:0,c:[.74,.55,.88]}};
 const SPECIAL=['slime','bomber','shield','bat','spitter','healer','roller','mole','ghost','frog','flag','truck'];
 function foe(type,x,z){const k=KIND[type],p=cl(S.t/S.len,0,1),base=power(p)*.52/(1+4.2*p)*hard()*catchUp()*(S.tw=='swarm'?.55:1),hp=Math.max(1,k.hp*base);meet(type);
  const f={...FOE,ph:R()*6,...k,type,hp,max:hp,x:cl(x,-HALF+.4,HALF-.4),z,f:R()*6,hit:0};if(k.sh)f.sh=f.shm=base*k.sh;f.v*=1-.04*it('clock');S.foes.push(f);return f}
 function item(kind){const p=cl(S.t/S.len,0,1),e=power(p)*Math.pow(hard(),.5)*catchUp(.75);
  if(kind=='mult'){S.items.push({kind,x:side*LANE,z:FAR,v:.8,step:e*.95,acc:0,hit:0});return}
- if(kind=='gate'){const neg=it('seed')*2-Math.round(2+army(p)*.12),gain=6+army(p)*.42;S.items.push({kind,x:side*LANE,z:S.k<2?-40:FAR,v:neg,gain,step:e*4.5/(gain+2+army(p)*.12)*2.2,acc:0,hit:0})}
+ if(kind=='gate'){const B=S.big,ez=ease(),one=ez==1,v=it('seed')*2-Math.round(2+army(p)*.12),gain=B*(6+army(p)*.42); // on the first levels gates start higher, on the very first the first one stands right ahead
+  S.items.push({kind,x:one&&S.k<2?0:side*LANE,z:S.k<2?one?-31:-40:one&&S.k<6?-50:FAR,v:Math.round(v*B*(1-ez)+ez*(S.k<2?5:S.k<4?6:1)),gain,step:e*4.5/(gain+B*(2+army(p)*.12))*2.2,acc:0,hit:0})}
  else S.items.push({kind,x:side*LANE,z:FAR,hp:Math.ceil(e*4.6*(1-.08*it('bar'))),max:e*4.6,hit:0})}
 // the squad is gone. Once per run, and only when it was a good one, coins bring part of it back
 const chancePrice=()=>Math.round((S.endless?60+S.scroll/10:60+S.lv*12)/10)*10;let asking=false,asked=0;
-function down(){const c=chancePrice(),B=S.boss&&!S.boss.dead?S.boss:null;if(dry||S.sec||S.br||!canPay(c)||(S.endless?S.scroll<200:S.t<S.len*.4))return finish(false);
+// back on their feet: everything close is swept away
+function rise(n,t){S.n=n;S.hurt=0;S.titan=2;S.goo=[];for(const f of S.foes)if(f.type!='boss'&&f.z>-34)strike(f,f.max+f.sh+1,3,true);else if(f.type=='boss'&&f.kind<3)f.z=Math.min(f.z,-17);for(const z of[-2,-14,-28])ring(0,z,9,[1,.8,.3]);boom(.6,500);chime();pop(t,S.x,3.6,-1,'#ffd43b',1.7)}
+function down(){const c=chancePrice(),B=S.boss&&!S.boss.dead?S.boss:null;
+ if(first()&&!dry&&!S.sec){S.sec=1;rise(Math.max(14,Math.round(S.top*.6)),'Reinforcements!');return}
+ if(dry||S.sec||S.br||first()||!canPay(c)||(S.endless?S.scroll<200:S.t<S.len*.4))return finish(false);
  const n=Math.max(6,Math.round(S.top*.25)),far=B?`${BOSSES[B.kind]} has ${Math.max(1,Math.round(B.hp/B.max*100))}% of its health left.`:S.endless?`You are at ${num(S.scroll)} m.`:`You are ${Math.min(99,Math.round(S.t/S.len*100))}% of the way.`;
  S.sec=1;asking=paused=true;asked=performance.now();pid=null;speedTag();ask({pic:bust(P.hero,1),title:'Second chance?',text:`${far} ${n} soldiers can come back, once in this run.`,yes:`Fight on, ${num(c)} coins`,no:'End the run',
-  onYes(){asking=paused=false;speedTag();payNow(c);S.n=n;S.hurt=0;S.titan=2;S.goo=[];for(const f of S.foes)if(f.type!='boss'&&f.z>-34)strike(f,f.max+f.sh+1,3,true);else if(f.type=='boss'&&f.kind<3)f.z=Math.min(f.z,-17);for(const z of[-2,-14,-28])ring(0,z,9,[1,.8,.3]);boom(.6,500);chime();pop('They are back!',S.x,3.6,-1,'#ffd43b',1.7);save()},
+  onYes(){asking=paused=false;speedTag();payNow(c);rise(n,'They are back!');save()},
   onNo(){asking=paused=false;finish(false);S.over=1.2}})}
 function hurt(n,x,z){if(S.over||S.dying||asking)return;if(S.titan>0){pop('Blocked',x,2.2,z,'#9df0a8',.8);return}
  if(it('gen')&&time>S.genT){S.genT=time+30-3*it('gen');ring(S.x,0,3.8,[.4,.7,1]);S.bubHit=.3;pop('Force field!',x,2.4,z,'#8fd0ff',1);blip(700,240,.25,.05,'sine');return}
  if(it('vest')){n*=1-.07*it('vest');n=Math.floor(n)+(R()<n%1?1:0);if(!n)return}
  if(S.bub>0){const b=Math.min(S.bub,n);S.bub-=b;n-=b;S.bubHit=.2;if(S.bub<=0){S.bubT=9;blip(700,120,.3,.07,'sine');ring(S.x,0,3.5,[.4,.7,1]);if(fu('spike'))blast(S.x,-1.5,5.5,S.dps*1.1+3,[.55,.8,1])}if(n<=0){pop('Blocked',x,2.2,z,'#8fd0ff',.8);return}}
- n=Math.min(n,S.n);S.n-=n;S.hurt=.25;buzz(28);if(!calm)shake=.25;burst(x,.7,z,[.2,.5,.95],Math.min(10,3+n));pop('-'+fmt(n),x,2.2,z,'#ff4b45');boom(.25,700);if(S.n<=0){if(it('wing')&&!S.back){S.back=true;S.n=5+5*it('wing');S.titan=1.6;pop('Phoenix!',x,3.4,z,'#ff9a3c',1.6);blast(S.x,-3,7,S.dps*2+5);chime()}else down()}}
+ n=Math.min(n,S.n);S.n-=n;S.hurt=.25;buzz(28);if(!calm)shake=.25;burst(x,.7,z,[.2,.5,.95],Math.min(10,3+n));pop('-'+fmt(n),x,2.2,z,'#ff4b45');boom(.25,700);if(S.n<=0){if(it('wing')&&!S.back){S.back=true;S.n=Math.round((5+5*it('wing'))*S.big);S.titan=1.6;pop('Phoenix!',x,3.4,z,'#ff9a3c',1.6);blast(S.x,-3,7,S.dps*2+5);chime()}else down()}}
 function join(n){S.n+=n;S.bump=.3;track('gates');track('big',n);pop('+'+fmt(n),S.x,2.8,-1,'#5ff06a',1.5);chime()}
 let popT=0;
 const bullet=(x,z,vx,d,g,left)=>({x,z,vx,d,g,left,seen:null,tg:null,dead:false,bn:0});
-const FOE={type:'',x:0,y:0,z:0,f:0,ph:0,s:1,v:0,hp:1,max:1,c:null,c2:null,hit:0,shHit:0,sh:0,shm:0,sl:0,bt:0,fz:0,bl:0,cd:0,age:0,bite:0,under:false,gone:false,gone2:0,hop:0,hs:0,nt:0,nd:0,done:false,dead:false,slam:0,kind:-1,q:8,q2:0,act:3,st:'in',n:0,egg:1,mad:0,dz:0,lane:0,miss:false,two:false,u:0,w:0,l:0,r:0,len:0,k:0,fight:0};
+const FOE={type:'',x:0,y:0,z:0,f:0,ph:0,s:1,v:0,hp:1,max:1,c:null,c2:null,hit:0,shHit:0,sh:0,shm:0,sl:0,bt:0,fz:0,bl:0,cd:0,age:0,bite:0,under:false,gone:false,gone2:0,hop:0,hs:0,nt:0,nd:0,done:false,dead:false,slam:0,rage:0,roar:0,kind:-1,q:8,q2:0,act:3,st:'in',n:0,egg:1,mad:0,dz:0,lane:0,miss:false,two:false,u:0,w:0,l:0,r:0,len:0,k:0,fight:0};
+// at half health a boss loses its temper: a roar, a warning, and one more trick in the rest of the fight
+const TEMPER=['Rocks fall from the sky now','Whole slimes break off it now','It fires twice in a row now','It charges twice now','She dives twice now','It burns both halves in turn now','The gap moves now','Its claws strike faster now'];
+function rage(f){f.rage=1;f.c=f.c.map((v,i)=>v*.62+[1,.16,.08][i]*.38);f.c2=null;f.act=Math.max(f.act,.9);f.roar=.9;S.stop=.06;S.warn=1.1;ring(f.x,f.z,6,[1,.35,.2]);ring(f.x,f.z,11,[1,.6,.2]);bang(f.x,f.z,1.6,[1,.35,.12],2);if(!calm)shake=.45;buzz([50,40,90]);boom(.6,420);blip(190,60,.8,.15,'sawtooth');banner(BOSSES[f.kind]+' is angry!',TEMPER[f.kind],'#ff655c')}
 // drops what no longer counts, without making a new list every step
 function keep(a,ok){let n=0;for(let i=0;i<a.length;i++){const v=a[i];if(ok(v)){if(n<i)a[n]=v;n++}}if(n<a.length)a.length=n}
 const alive=o=>!o.dead,lasts=o=>o.t>0;
@@ -907,17 +1669,19 @@ function strike(f,d,depth=0,ign=false){if(f.dead||f.under||f.gone)return;
  const B=f.type=='boss';if(B)d*=(1+.12*it('fang'))*(f.dz>0?1.6:1);
  f.hp-=d;if(f.hit<(B?-.3:-.1))f.hit=.06; // brief flash, so colours still show under constant fire
  if(B&&f.hp>0){
+  if(!f.rage&&f.hp<f.max*.5&&!S.over&&!S.endless||!f.rage&&f.hp<f.max*.5&&S.endless&&S.stage>1&&!S.over)rage(f);
   if(f.kind==1){const q=Math.floor(f.hp/f.max*8);if(q<f.q){f.q=q;for(const k of[-1,1])foe('mini',f.x+k*1.6,f.z+1)}}
   if(f.kind==5){const q=f.hp<f.max*.34?2:f.hp<f.max*.67?1:0;if(q>f.q2){f.q2=q;ring(f.x,f.z,8,[.4,.9,1]);bang(f.x,f.z+1,1.4,[.4,.85,1],2.2);for(const k of[-1,1])foe('shield',f.x+k*2.2,f.z+1.5)}}}
  if(f.hp>0)return;f.dead=true;if(B)return bossDown(f);
- const g=f.type=='goblin';S.kills++;P.st.k++;streaks();S.earned+=f.type=='brute'||f.type=='truck'?4:g?Math.min(100,22+S.lv*4):1;track('kill');track(f.type);
+ const g=f.type=='goblin';S.kills++;P.st.k++;streaks();S.earned+=f.type=='brute'||f.type=='truck'?4:f.type=='cap'?10+S.lv:g?Math.min(100,22+S.lv*4):1;track('kill');track(f.type);
  burst(f.x,.8*f.s,f.z,f.c,f.type=='brute'||g?14:6,3);if(time>popT){popT=time+.25+R()*.4;boom(.05,1000)}
  if(f.type=='brute'||f.type=='roller'){bang(f.x,f.z,.9);coins(f.x,f.z,4)}
  if(g){coins(f.x,f.z,18);confetti(f.x,f.z,14);pop('+'+Math.min(100,22+S.lv*4)+' coins',f.x,2.6,f.z,'#ffd43b',1.2);for(let i=0;i<3;i++)blip(1500+R()*700,2300,.05,.045,'sine',i*.07)}
  if(f.type=='slime')for(const k of[-1,0,1])foe('mini',f.x+k*.8,f.z-Math.abs(k)*.3);
  if(f.type=='bomber')blast(f.x,f.z,2.7,f.max*4,[1,.55,.1],depth);
+ if(f.type=='cap'){bang(f.x,f.z,1.7);ring(f.x,f.z,6,[1,.82,.3]);confetti(f.x,f.z,26);coins(f.x,f.z,8);if(!calm)shake=.3;const k=offer(1)[0];if(k&&!S.over){S.won1=(S.won1||0)+1;grant(k)}}
  if(f.type=='truck'){bang(f.x,f.z,1.3);coins(f.x,f.z,4);for(let i=0;i<5;i++)foe('walker',f.x+(i-2)*.75,f.z-(i%2)*.9)}
- if(pk('join')&&f.type!='mini'&&f.type!='egg'&&R()<(fu('camp')?.1:.05)*pk('join'))S.souls.push({x:f.x,z:f.z,t:0,n:Math.max(1,Math.round(S.n*.004))});
+ if(pk('join')&&f.type!='mini'&&f.type!='egg'&&R()<(fu('camp')?.1:.05)*pk('join'))S.souls.push({x:f.x,z:f.z,t:0,n:Math.round(Math.max(S.big,S.n*.004))});
  if(pk('chain')&&depth<3)for(const o of near(f.x,f.z,5.5,f).slice(0,1+pk('chain'))){S.arcs.push({a:f.x,b:f.z,c:o.x,d:o.z,t:.16});strike(o,S.dps*.16,depth+1,true)}}
 const RUNS=[30,75,150,300,600];
 function streaks(){S.ks=time-S.kt<1.1?S.ks+1:1;S.kt=time;const i=RUNS.indexOf(S.ks);if(i<0||dry)return;const c=[5,10,20,40,80][i];S.earned+=c;pop(`${S.ks} in a row! +${c}`,0,4.4,-6,'#ffd43b',1.15+i*.12);coins(0,-6,5+i*2);blip(700+i*120,1500+i*200,.18,.05,'triangle')}
@@ -930,7 +1694,7 @@ function confetti(x,z,n){for(let i=0;i<n&&S.bits.length<300;i++)S.bits.push({x:x
 // coins hop out of the world and fly to the counter
 function coins(x,z,n){if(mode!='play')return;const a=proj(x,1.2,z);for(let i=0;i<n&&S.fly.length<50;i++)S.fly.push({x:a[0]+(R()-.5)*44,y:a[1]+(R()-.5)*30,t:-i*.035,d:.5+R()*.25,a:(R()-.5)*120})}
 function struck(i,d){i.hit=.08;
- if(i.kind=='mult'){i.acc+=d;while(i.v<2&&i.acc>=i.step*(1+Math.max(0,i.v-1)*2)){i.acc-=i.step*(1+Math.max(0,i.v-1)*2);i.v=Math.round(i.v*10+1)/10}return}
+ if(i.kind=='mult'){i.acc+=d;while(i.v<(S.endless?Math.max(1.3,2-.12*S.stage):1.999)&&i.acc>=i.step*(1+Math.max(0,i.v-1)*2)){i.acc-=i.step*(1+Math.max(0,i.v-1)*2);i.v=Math.round(i.v*10+1)/10}return}
  if(i.kind=='gate'){i.acc+=d*(1+.4*pk('recruit'))*(fu('post')?1.5:1);let c,was=i.v; // each extra soldier costs more, so a huge army can't snowball
   while(i.acc>=(c=i.step*(1+Math.pow(Math.max(0,i.v)/i.gain,2)*3))){i.acc-=c;i.v++}
   if(i.v>=0&&was<0)blip(500,900,.12,.05,'triangle');return}
@@ -945,8 +1709,8 @@ const itemHit=(i,x)=>Math.abs(x-i.x)<(i.kind=='gate'||i.kind=='mult'?2.1:1.35);
 
 function lob(x,z,tx,wait,boss){S.goo.push({x,z,tx:cl(tx,-HALF+.6,HALF-.6),t:0,d:wait,boss})}
 function powers(dt,rad){let l;
- if(l=pk('medic')){S.medT-=dt;if(S.medT<=0){S.medT=3;const n=Math.ceil(l+S.n*.012*l)*(fu('camp')?2:1);S.n+=n;pop('+'+fmt(n),S.x+rad,2,0,'#5ff06a',.8)}}
- if(l=pk('bubble')){if(S.bub<=0&&(S.bubT-=dt)<=0){S.bub=Math.ceil(2+S.n*.15*l);blip(200,800,.25,.04,'sine')}}
+ if(l=pk('medic')){S.medT-=dt;if(S.medT<=0){S.medT=3;const n=Math.ceil(l*S.big+Math.min(S.n,300*S.big)*.012*l)*(fu('camp')?2:1);S.n+=n;pop('+'+fmt(n),S.x+rad,2,0,'#5ff06a',.8)}}
+ if(l=pk('bubble')){if(S.bub<=0&&(S.bubT-=dt)<=0){S.bub=Math.ceil(2*S.big+S.n*.15*l);blip(200,800,.25,.04,'sine')}}
  if(l=pk('strike')){S.airT-=dt;if(S.airT<=0&&!S.plane){S.airT=12-l*2;S.plane={x:0,z:12,left:near(S.x,-20,45).filter(f=>f.z<-6).sort((a,b)=>b.z-a.z).filter((f,i,a)=>i%Math.ceil(a.length/5)==0).slice(0,5)};if(S.plane.left[0])S.plane.x=S.plane.left[0].x*.5;boom(.25,300)}}
  if(l=pk('tank')){S.tankT-=dt;if(S.tankT<=0&&S.foes.length){S.tankT=1.3;S.tankK=.12;const f=near(S.x,-10,34)[0]||{x:S.x,z:-30},z=rad+.2;S.shots.push(bullet(S.x,z,(f.x-S.x)/Math.max(.2,(z-f.z)/30),S.dps*.3*l,SHELL,1));boom(.2,450)}}
  if(l=pk('drone')){S.droneT-=dt;if(S.droneT<=0){S.droneT=.4;const duo=fu('beam');for(let i=0;i<l*2;i++){const q=drone(i,rad),f=near(q[0],-8,38)[i%3]||near(q[0],-8,38)[0];if(f)S.shots.push(bullet(q[0],q[1],(f.x-q[0])/Math.max(.15,(q[1]-f.z)/(46+f.v)),(S.dps*.035+.4)*(duo?1.6:1),duo?RAY:BEAM,duo?5:1))}}}
@@ -965,38 +1729,39 @@ const saw=(i,n,rad)=>{const big=S.storm>0,a=S.sawA+i*6.2832/n,q=rad+(big?1.6+Mat
 const SHELL=full({c:[1,.85,.3],s:.32,len:.45,splash:2.4,p:1}),BEAM=full({c:[.35,1,.6],s:.13,len:.4,p:1}),RAY=full({c:[1,.40,.55],s:.15,len:1.5,p:1,pierce:5}),BOLT=full({c:[1,.5,.78],s:.14,len:.42,p:1});
 const drone=(i,rad)=>{const s=i%2?1:-1,k=i>>1;return[cl(S.x+s*(rad+.6+k*.5),-HALF-.6,HALF+.6),.2+k*1.1+Math.sin(time*3+i)*.15,1.9+Math.sin(time*4+i*2)*.12]};
 // the ram, the queen and the golem steer themselves; dt is already slowed by frost
-function bossStep(f,dt,rad){f.age=(f.age||0)+dt;f.fight+=dt;if(f.age>35){if(!f.mad){f.mad=1;pop('Enraged!',f.x,4.6,f.z,'#ff655c',1.5);blip(120,60,.6,.12,'sawtooth')}dt*=1+Math.min(1.6,(f.age-35)/25)}f.f+=dt*(f.st=='run'?17:5);f.dz=Math.max(0,(f.dz||0)-dt);f.act-=dt;
+function bossStep(f,dt,rad,hr){f.age=(f.age||0)+dt;f.fight+=dt;if(f.age>35){if(!f.mad){f.mad=1;pop('Enraged!',f.x,4.6,f.z,'#ff655c',1.5);blip(120,60,.6,.12,'sawtooth')}dt*=1+Math.min(1.6,(f.age-35)/25)}f.f+=dt*(f.st=='run'?17:5);f.dz=Math.max(0,(f.dz||0)-dt);f.act-=dt;
  const hit=(n,x)=>{S.touched=true;hurt(f.fight>70?Math.ceil(n*(1+(f.fight-70)/12)):n,x,-rad*.5)}; // a fight can't drag on for ever: past 70 seconds every hit takes more
  if(f.kind==3){ // waits far off, marks a lane, charges down it; a miss leaves it dizzy and easy to hurt
   if(f.st=='in'){f.z=Math.min(-27,f.z+11*dt);if(f.dz<=0)f.x+=cl(S.x-f.x,-1,1)*2.4*dt;if(f.z>=-27&&f.act<=0){f.st='aim';f.act=Math.max(.8,1.4-f.n*.06);f.lane=cl(S.x,-2.7,2.7);blip(150,340,.4,.1,'sawtooth')}}
   else if(f.st=='aim'){f.x+=(f.lane-f.x)*Math.min(1,dt*7);if(R()<dt*14)fx('smoke',f.x+(R()-.5)*2,.5,f.z-2,.7,.5,[.70,.70,.74],{vy:1});if(f.act<=0){f.st='run';f.done=false;boom(.45,350)}}
   else{f.z+=42*dt;if(!calm)shake=Math.max(shake,.09);if(R()<dt*40)fx('smoke',f.x+(R()-.5)*2,.4,f.z-2,.8,.45,[.62,.60,.60],{vy:1.5});
-   if(!f.done&&f.z>-rad-1.2){f.done=true;if(Math.abs(S.x-f.x)<1.6+rad*.5)hit(Math.ceil(S.n*.2)+2,f.x);else f.miss=true}
-   if(f.z>13){f.z=FAR;f.x=0;f.n++;f.st='in';f.act=1;if(f.miss){f.miss=false;f.dz=3.4;pop('Dizzy!',0,3,-30,'#ffd43b',1.2)}}}}
+   if(!f.done&&f.z>-rad-1.2){f.done=true;if(Math.abs(S.x-f.x)<1.6+hr*.5)hit(Math.ceil(S.n*.2)+2,f.x);else f.miss=true}
+   if(f.z>13&&f.rage&&!f.two){f.two=true;f.z=-46;f.x=S.x>0?-2:2;f.st='in';f.act=.2;f.miss=false}
+   else if(f.z>13){f.two=false;f.z=FAR;f.x=0;f.n++;f.st='in';f.act=1;if(f.miss){f.miss=false;f.dz=3.4;pop('Dizzy!',0,3,-30,'#ffd43b',1.2)}}}}
  else if(f.kind==4){ // sweeps the road laying eggs, then dives on a marked spot
   if(f.st=='in'){f.z=Math.min(-22,f.z+12*dt);f.x=Math.sin(f.age*.95)*3.1;f.egg-=dt;if(f.egg<=0&&f.z>-24){f.egg=Math.max(1.9,3-f.n*.15);if(S.foes.filter(o=>o.type=='egg').length<4){foe('egg',f.x,f.z+1);blip(500,250,.15,.05,'sine')}}
    if(f.z>=-22&&f.act<=0){f.st='mark';f.act=Math.max(.85,1.35-f.n*.05);f.lane=cl(S.x,-3.2,3.2);blip(950,480,.55,.07,'sawtooth')}}
   else if(f.st=='mark'){f.x+=(f.lane-f.x)*Math.min(1,dt*4);if(f.act<=0){f.st='dive';f.u=0}}
-  else if(f.st=='dive'){f.u+=dt*2;const k=Math.min(1,f.u);f.z=-22*(1-k);f.y=-1.7*k;if(k==1){ring(f.lane,0,2.4,[.8,.5,1]);bang(f.lane,-.5,.9,[.8,.55,1]);if(!calm)shake=.25;if(Math.abs(S.x-f.lane)<1.1+rad*.5)hit(Math.ceil(S.n*.17)+1,f.lane);f.st='up';f.u=0}}
-  else{f.u+=dt*1.4;const k=Math.min(1,f.u);f.z=-22*k;f.y=-1.7*(1-k);if(k==1){f.st='in';f.act=4;f.n++;f.age=Math.asin(cl(f.x/3.1,-1,1))/.95}}}
+  else if(f.st=='dive'){f.u+=dt*2;const k=Math.min(1,f.u);f.z=-22*(1-k);f.y=-1.7*k;if(k==1){ring(f.lane,0,2.4,[.8,.5,1]);bang(f.lane,-.5,.9,[.8,.55,1]);if(!calm)shake=.25;if(Math.abs(S.x-f.lane)<1.1+hr*.5)hit(Math.ceil(S.n*.17)+1,f.lane);f.st='up';f.u=0}}
+  else{f.u+=dt*1.4;const k=Math.min(1,f.u);f.z=-22*k;f.y=-1.7*(1-k);if(k==1&&f.rage&&!f.two){f.two=true;f.st='mark';f.act=.95;f.lane=cl(S.x,-3.2,3.2);blip(950,480,.4,.07,'sawtooth')}else if(k==1){f.two=false;f.st='in';f.act=4;f.n++;f.age=Math.asin(cl(f.x/3.1,-1,1))/.95}}}
  else if(f.kind==5){ // charges its core, then burns the half of the road the squad stood on
   const stand=Math.min(-rad-3.6,-21+f.n*1.6);
   if(f.st=='in'){f.z=Math.min(stand,f.z+(f.z<stand-8?12:4)*dt);f.x+=cl(-f.x,-1,1)*dt;if(f.z>=stand-.1&&f.act<=0){f.st='aim';f.act=Math.max(.95,1.5-f.n*.05);f.lane=S.x<0?-2.4:2.4;blip(120,900,f.act,.05,'sawtooth')}}
-  else if(f.st=='aim'){if(f.act<=0){f.st='fire';f.act=.85;f.cd=0;f.two=!f.two&&f.n>1&&R()<.5;boom(.4,1400);blip(700,240,.8,.07,'sawtooth')}}
-  else{f.cd-=dt;if(!calm)shake=Math.max(shake,.1);if(f.cd<=0){f.cd=.28;if(Math.abs(S.x-f.lane)<2.3+rad*.3)hit(Math.ceil(S.n*.08)+1,cl(S.x,f.lane-2,f.lane+2))}
+  else if(f.st=='aim'){if(f.act<=0){f.st='fire';f.act=.85;f.cd=0;f.two=!f.two&&(f.rage>0||f.n>1&&R()<.5);boom(.4,1400);blip(700,240,.8,.07,'sawtooth')}}
+  else{f.cd-=dt;if(!calm)shake=Math.max(shake,.1);if(f.cd<=0){f.cd=.28;if(Math.abs(S.x-f.lane)<2.3+hr*.3)hit(Math.ceil(S.n*.08)+1,cl(S.x,f.lane-2,f.lane+2))}
    if(f.act<=0){f.n++;if(f.two){f.st='aim';f.act=.95;f.lane=-f.lane;blip(200,900,.9,.05,'sawtooth')}else{f.st='in';f.act=Math.max(1,1.9-f.n*.08)}}}}
  else if(f.kind==6){f.y=Math.sin(f.age*2.2)*.05; // hovers, then closes two walls of light around a gap
   if(f.st=='in'){f.z=Math.min(-21,f.z+13*dt);f.x+=(Math.sin(f.age*.9)*2.8-f.x)*Math.min(1,dt*3);
    if(f.z>-24&&(f.egg-=dt)<=0){f.egg=Math.max(2.3,3.5-f.n*.15);for(const k of[-1,1])foe('runner',f.x+k*1.4,f.z+1);blip(500,250,.15,.05,'sine')}
-   if(f.z>=-21&&f.act<=0){f.st='aim';f.act=Math.max(.8,1.15-f.n*.04);f.w=Math.max(1.3,rad*.64);f.lane=(S.x>0?-1:1)*(1.5+R()*1.2);blip(300,900,.5,.07,'sine')}}
+   if(f.z>=-21&&f.act<=0){f.st='aim';f.act=Math.max(.8,1.15-f.n*.04);f.w=Math.max(1.3,hr*.64);f.lane=(S.x>0?-1:1)*(1.5+R()*1.2);blip(300,900,.5,.07,'sine')}}
   else if(f.st=='aim'){f.x+=(f.lane-f.x)*Math.min(1,dt*4);if(f.act<=0){f.st='fire';f.len=f.act=Math.max(1.5,2.1-f.n*.06);f.cd=0;f.l=-HALF-.9;f.r=HALF+.9;blip(700,240,.9,.06,'sawtooth')}}
-  else{f.cd-=dt;const k=cl((f.len-f.act)/(f.len*.62),0,1),e=HALF+.9;f.l=-e+(f.lane-f.w+e)*k;f.r=e-(e-f.lane-f.w)*k;
-   if(f.cd<=0&&(S.x-rad*.33<f.l||S.x+rad*.33>f.r)){f.cd=.3;hit(Math.ceil(S.n*.08)+1,S.x)}if(f.act<=0){f.n++;f.st='in';f.act=Math.max(1.5,3.1-f.n*.12)}}}
+  else{f.cd-=dt;if(f.rage)f.lane=cl(f.lane+(f.n%2?1:-1)*1.05*dt,-2.9,2.9);const k=cl((f.len-f.act)/(f.len*.62),0,1),e=HALF+.9;f.l=-e+(f.lane-f.w+e)*k;f.r=e-(e-f.lane-f.w)*k;
+   if(f.cd<=0&&(S.x-hr*.33<f.l||S.x+hr*.33>f.r)){f.cd=.3;hit(Math.ceil(S.n*.08)+1,S.x)}if(f.act<=0){f.n++;f.st='in';f.act=Math.max(1.5,3.1-f.n*.12)}}}
  else{ // strikes two of the three lanes at once, a few times in a row
-  const stand=Math.min(-rad-6.5,-20+f.n*1.1),aim=()=>{const o=[-1,0,1].filter(v=>v!=Math.round(cl(S.x/3,-1,1)));f.st='aim';f.lane=o[R()*o.length|0]*3;f.act=Math.max(.85,1.3-f.k*.12-f.n*.03);blip(150,340,.25,.08,'sawtooth')};
+  const stand=Math.min(-rad-6.5,-20+f.n*1.1),aim=()=>{const o=[-1,0,1].filter(v=>v!=Math.round(cl(S.x/3,-1,1)));f.st='aim';f.lane=o[R()*o.length|0]*3;f.act=Math.max(.85,1.3-f.k*.12-f.n*.03)*(f.rage?.88:1);blip(150,340,.25,.08,'sawtooth')};
   if(f.st=='in'){f.z=Math.min(stand,f.z+(f.z<stand-8?13:4)*dt);f.x+=(Math.sin(f.age*.7)*1.5-f.x)*Math.min(1,dt*2);if(f.z>=stand-.1&&f.act<=0){f.k=0;aim()}}
   else if(f.st=='aim'){f.f+=dt*6;if(f.act<=0){f.st='hit';f.act=.36;f.slam=.3;if(!calm)shake=.28;boom(.4,500);for(const v of[-3,0,3])if(v!=f.lane){ring(v,0,2,[1,.45,.15]);bang(v,-.4,.85,[.95,.55,.15])}if(Math.abs(S.x-f.lane)>1.5)hit(Math.ceil(S.n*.14)+1,S.x)}}
-  else{f.slam-=dt;if(f.act<=0){if(++f.k<(f.n>1?3:2))aim();else{f.st='in';f.act=Math.max(1.4,2.7-f.n*.12);f.n++}}}}}
+  else{f.slam-=dt;if(f.act<=0){if(++f.k<(f.rage?4:f.n>1?3:2))aim();else{f.st='in';f.act=Math.max(1.4,2.7-f.n*.12);f.n++}}}}}
 function spawn(dt,p){const tw=S.tw,k=tw=='swarm'?1.8:tw=='heavy'?.64:S.br?.6:1;
  if(tw=='meteor'&&(S.met=(S.met||2)-dt)<=.01){S.met=1.4+R()*.8;const x=R()<.6?S.x:(R()-.5)*8;S.goo.push({x:0,z:0,tx:cl(x,-HALF+.6,HALF-.6),t:0,d:0,met:1})}
  S.wave-=dt;if(S.wave<=0){if(tw=='bombs'&&p>.08&&R()<.55)foe('bomber',lane(R()<.5?-1:1,3),FAR-4);if(tw=='haunt'&&p>.06&&R()<.6)foe('ghost',lane(R()<.5?-1:1,3),FAR-4);const n=Math.max(1,Math.round((1+(p*5+R()*2|0))*k));S.wave=(1.5-.35*p)*(n/(1+4.2*p))/k;
@@ -1008,7 +1773,8 @@ function spawn(dt,p){const tw=S.tw,k=tw=='swarm'?1.8:tw=='heavy'?.64:S.br?.6:1;
    if(!cap||S.foes.filter(f=>f.type==k).length<cap)for(let i=0,c=k=='bat'?3:(k=='slime'||k=='ghost'||k=='mole'||k=='frog')&&p>.5?2:1;i<c;i++)foe(k,k=='roller'?(R()<.5?-2.6:2.6):lane(k=='bat'?0:s,k=='bat'?7:2.6),FAR-2-i*1.5)}}
  const q=S.endless?S.stT/leg():p;if(S.gobs.length&&q>S.gobs[0]){S.gobs.shift();foe('goblin',R()<.5?-3:3,FAR)}
  if(S.endless?S.t>14+S.picks*26:p>(tw=='surge'?[.12,.32,.52,.72]:[.27,.66])[S.picks]){S.picks++;pick()}
- S.next-=dt;if(S.next<=0&&p<.93){S.next=(S.k?5.7:4.5)*(tw=='gates'?.55:1);const seq=tw=='gates'?['gate','gate','gun','gate','mult','gate','box','gate','rate','mult','gate','dmg']:['gate','gun','gate','box','mult','rate','gate','nuke','gun','gate','dmg','mult'];item(seq[S.k++%12])}}
+ if(!S.cap&&!S.br&&(S.endless?S.stage>0||q>.55:S.lv>2)&&q>.46){S.cap=1;foe('cap',lane(R()<.5?-1:1,1.6),FAR+2);pop('Commander!',0,4.6,-12,'#ffd43b',1.6);blip(330,240,.3,.1,'sawtooth');blip(330,240,.3,.1,'sawtooth',.34)}
+ S.next-=dt;if(S.next<=0&&p<.93){S.next=(S.k<5?5.7-2.4*ease()-(S.k?0:1.2)*(1-ease()):5.7)*(tw=='gates'?.55:1);const seq=first()?['gate','gate','gun','gate','mult','gate','box','gate','rate','gate','dmg','nuke']:tw=='gates'?['gate','gate','gun','gate','mult','gate','box','gate','rate','mult','gate','dmg']:['gate','gun','gate','box','mult','rate','gate','nuke','gun','gate','dmg','mult'];item(seq[S.k++%12])}}
 // the first three have to be beaten before they arrive, so their health grows more slowly than the rest
 const kindNow=()=>S.br?S.ord[S.stage%8]:bossOf(S.lv);
 function callBoss(){const kind=kindNow(),h=rough(),hp=power(1)*6.5*h/S.lead*catchUp()*[1,1,.7,.8,.8,.9,.85,.85][kind]*(kind<3?Math.min(1,Math.pow(1.8/h,.72)):1)*(S.lv<2&&!S.endless?.65:1);
@@ -1019,11 +1785,11 @@ function step(dt){
  if(!dry&&toastT>0&&(toastT-=dt/SP)<=0){$('toast').hidden=true;const q=sayQ.shift();if(q)say(q)}
  time+=dt;S.scroll+=dt*5.2;
  S.x+=(S.tx-S.x)*Math.min(1,dt*16);
- const shown=Math.min(SHOW,Math.max(0,S.n)),men=S.men;
+ const full=Math.min(SHOW,Math.max(0,S.n)),shown=Math.min(crew(),full),far=reach(full),men=S.men;
  while(men.length<shown)men.push({x:S.x+(R()-.5),z:R()-.5,f:R()*6,v:R()*90|0,y:mode=='play'?2.2:0,k:0,grow:0});
  men.length=shown;
- squad(dt,shown);
- const rad=.36*Math.sqrt(shown)+.35;
+ squad(dt,shown,far);
+ const rad=far+.35,hr=reach(Math.min(60,S.n/S.big))+.35;
  for(const k of['hurt','bump','warn','loud'])S[k]=Math.max(0,S[k]-dt);shake=Math.max(0,shake-dt);S.critT-=dt;
 
  if(mode=='play'&&!S.over){
@@ -1032,11 +1798,11 @@ function step(dt){
   if(S.n>S.top){S.top=S.n;track('army',S.n)}if(S.endless&&!S.br)track('dist',S.scroll|0);if((S.mt=(S.mt||0)+dt*5.2)>=10){S.mt-=10;track('run',10)}
   if(p<1)spawn(dt,p);else if(!S.boss)callBoss();
   // squad fire, thinned when huge so phones keep up; damage makes up the difference
-  const g=GUNS[S.gun],calmRate=g.r*S.rate*(1+.08*P.up[2])*(1+.04*it('ammo')),rate=calmRate*(S.rally>0?2:1),vol=shown*rate*g.p,thin=Math.min(1,300/vol);
-  const real=1+.08*it('rifle'),dmg=real*g.d*S.dmg*(1+.15*P.up[1])*(S.n/Math.max(1,shown))/thin;
+  const g=GUNS[S.gun],calmRate=g.r*S.rate*(1+.08*P.up[2])*(1+.04*it('ammo')),rate=calmRate*(S.rally>0?2:1),firing=cl(Math.round(.1296*full/(far*far||1)*Math.min(60,S.n/S.big)),1,shown||1),vol=firing*rate*g.p,thin=Math.min(1,300/vol);
+  const real=1+.08*it('rifle'),dmg=real*g.d*S.dmg*(1+.15*P.up[1])*(S.n/Math.max(1,firing))/thin;
   S.dps=real*S.n*rate*g.p*g.d*S.dmg*(1+.15*P.up[1]);S.base=S.dps/real/(rate/calmRate)*(g.m||1);powers(dt,rad);gearStep(dt);heroStep(dt);
-  if(!S.dying)S.cd+=dt*rate*thin*shown;
-  while(S.cd>=1&&shown){S.cd--;const m=men[(S.shot=(S.shot||0)+7)%shown]||men[0];
+  if(!S.dying)S.cd+=dt*rate*thin*firing;
+  while(S.cd>=1&&shown){S.cd--;const m=men[(S.shot=(S.shot||0)+7)%firing]||men[0];
    m.k=.07;for(let q=it('twin')&&R()<.06*it('twin')?2:1;q--;)for(let j=0;j<g.p;j++)S.shots.push(bullet(m.x+.12+q*.3,m.z-.75,(j-(g.p-1)/2)*2.2+(R()-.5)*.5,dmg,g,g.pierce||1));
    if(S.mirror>0)for(let j=0;j<g.p;j++)S.shots.push(bullet(cl(m.x+twinX(),-HALF,HALF),m.z-.75,(j-(g.p-1)/2)*2.2+(R()-.5)*.5,dmg,g,g.pierce||1));
    if(S.loud>0&&time-lastShot>.12){lastShot=time;const q=S.loud/1.3;g.splash?boom(.12*q,600):g.pierce?blip((g.v?1500:900)*(.85+R()*.3),300,.07,.03*q,'sine'):boom(.07*q,3000)}}
@@ -1065,25 +1831,29 @@ function step(dt){
  // enemies
  for(const f of S.foes){if(f.dead)continue;f.hit-=dt;f.shHit-=dt;f.sl-=dt;f.bt-=dt;f.fz-=dt;const B=f.type=='boss',slow=f.fz>0?0:f.sl>0?(B?.75:.45):1;
   if(f.bt>0&&!S.over){if(R()<dt*7)burst(f.x+(R()-.5)*f.s*.5,f.s,f.z,[1,.5+R()*.3,.1],1,1.5);strike(f,S.dps*.035*pk('burn')*dt,2,true);if(f.dead)continue}
-  if(B&&f.kind>2){if(!S.over)bossStep(f,dt*slow,rad);continue}
+  if(B&&f.rage&&!S.over){if(R()<dt*9)fx('smoke',f.x+(R()-.5)*f.s*.7,f.s*(.8+R()*.6),f.z,.4+R()*.3,.6,[.30,.20,.22],{vy:3});if(f.roar>0){f.roar-=dt;continue}}
+  if(B&&f.kind>2){if(!S.over)bossStep(f,dt*slow,rad,hr);continue}
   f.f+=dt*f.v*1.5*slow;
-  if(f.type=='roller'){f.z+=f.v*slow*dt;if(!f.done&&!S.over&&Math.hypot(f.x-S.x,f.z)<rad*.9+.7){f.done=true;hurt(2+Math.ceil(S.n*.1),f.x,f.z)}if(f.z>9)f.dead=true;continue}
+  if(f.type=='roller'){f.z+=f.v*slow*dt;if(!f.done&&!S.over&&Math.hypot(f.x-S.x,f.z)<hr*.9+.7){f.done=true;hurt(Math.ceil(2*S.big+S.n*.1),f.x,f.z)}if(f.z>9)f.dead=true;continue}
   if(f.type=='goblin'){f.age=(f.age||0)+dt;f.ph+=dt*2.2*slow;f.x=cl(f.x+Math.cos(f.ph)*6.5*dt*slow,-HALF+.5,HALF-.5);if(f.age<8.5)f.z=Math.min(-19,f.z+f.v*slow*dt);else{f.z-=14*slow*dt;if(f.z<FAR)f.dead=true}continue}
   if(f.type=='egg'){f.z+=5.2*dt;if(f.z>-13&&!S.over){f.dead=true;burst(f.x,.7,f.z,f.c,10,4);blip(700,1100,.12,.05);for(const k of[-1,0,1])foe('bat',f.x+k,f.z-Math.abs(k))}continue}
   if(f.under){f.z+=f.v*slow*dt;if(R()<dt*10)burst(f.x,.2,f.z,[.45,.33,.25],1,2);if(f.z>-17){f.under=false;burst(f.x,.3,f.z,[.45,.33,.25],14,4);boom(.18,500)}continue}
   if(f.type=='ghost')f.gone=(f.ph+=dt)%2.6>1.5;
   if(f.type=='frog'){f.ph+=dt*slow;const u=f.ph%1.7;f.gone=u<.8;f.hop=f.gone?Math.sin(u/.8*3.1416):0}
+  if(f.type=='cap'&&f.z>-52&&f.z<-9&&!S.over&&(f.cd-=dt)<=0){f.cd=5;for(const k of[-1,1])foe('runner',f.x+k*1.3,f.z-.4);ring(f.x,f.z,2.6,[1,.8,.25])}
   if(f.type=='flag'&&(f.cd=(f.cd||0)-dt)<=0){f.cd=.3;for(const o of near(f.x,f.z,5.5,f))if(o.type!='boss')o.hs=time+.45}
   const stop=B?-rad-1.6:f.type=='spitter'&&(f.age=(f.age||0)+dt)<17?-23:9;
   if(f.type=='bat'){f.ph+=dt*2.6;f.x=cl(f.x+Math.cos(f.ph)*7*dt*slow,-HALF+.3,HALF-.3)}
   if(f.type=='spitter'&&!S.over&&f.z>-40&&(f.cd-=dt)<=0){f.cd=3;lob(f.x,f.z,S.x,0);f.slam=.3}
   if(f.type=='healer'&&f.z<-2&&(f.cd-=dt)<=0){f.cd=1.2;ring(f.x,f.z,4,[.3,.95,.45]);for(const o of near(f.x,f.z,4.5,f))if(o.type!='boss')o.hp=Math.min(o.max,o.hp+o.max*.3)}
-  if(B&&!S.over&&(f.act-=dt)<=0){f.act=f.kind==2?2.6:4.5;if(f.kind==0&&f.z<-14)for(const k of[-1,1])foe('walker',f.x+k*2,f.z+1);if(f.kind==2)for(const k of[-1,0,1])lob(f.x,f.z,S.x+k*3.4,Math.abs(k)*.2,true)}
+  if(B&&!S.over&&(f.act-=dt)<=0){f.act=f.kind==2?f.rage?3.4:2.6:f.rage&&f.kind==1?3.4:4.5;if(f.kind==0&&f.z<-14)for(const k of[-1,1])foe('walker',f.x+k*2,f.z+1);if(f.kind==2)for(let j=0;j<=f.rage;j++)for(const k of[-1,0,1])lob(f.x,f.z,(j?-S.x*.6:S.x)+k*3.4,Math.abs(k)*.2+j*1.1,true);
+   if(f.rage&&f.kind==0)for(const k of[0,1])S.goo.push({x:0,z:0,tx:cl(k?S.x+(S.x>0?-3.2:3.2):S.x,-HALF+.6,HALF-.6),t:0,d:k*.7,met:1,boss:1});
+   if(f.rage&&f.kind==1&&S.foes.length<60)for(const k of[-1,1])foe('slime',f.x+k*2.2,f.z+1)}
   if(f.z<stop){let z=Math.min(stop,f.z+f.v*slow*(f.hs>time?1.55:1)*(f.type=='frog'?f.gone?2:.25:1)*dt);if(S.wall>0&&!B&&f.type!='bat'&&f.z<=WALL&&z>WALL)z=WALL;f.z=z}
   if(f.type!='spitter'&&f.type!='bat'&&f.type!='truck'&&f.z>-17||f.type=='bat'&&f.z>-7||B)f.x+=cl(S.x-f.x,-1,1)*(B?1.3:f.type=='runner'?3.4:2.6)*dt;
   if(S.over)continue;
   if(B){if(f.z>=stop-.1&&(f.cd-=dt)<=0){f.cd=.35;f.slam=.25;S.touched=true;hurt(Math.ceil(S.n*.14)+1,S.x+(R()-.5)*rad,-rad*.5)}f.slam=Math.max(0,(f.slam||0)-dt)}
-  else if(Math.hypot(f.x-S.x,f.z)<rad+.25*f.s){f.dead=true;burst(f.x,.8,f.z,f.c,5);if(f.type=='bomber'){ring(f.x,f.z,2.7,[1,.55,.1]);bang(f.x,f.z,1.3);boom(.4,600)}hurt(f.bite*(1+(S.n*(.03+.012*S.stage)|0)),f.x,f.z)}
+  else if(Math.hypot((f.x-S.x)*rad/hr,f.z)<rad+.25*f.s){f.dead=true;burst(f.x,.8,f.z,f.c,5);if(f.type=='bomber'){ring(f.x,f.z,2.7,[1,.55,.1]);bang(f.x,f.z,1.3);boom(.4,600)}hurt(Math.round(f.bite*S.big*(1+(S.n/S.big*(.03+.012*S.stage)|0))),f.x,f.z)}
   else if(f.z>6)f.dead=true}
  crowd(dt);keep(S.foes,alive);
 
@@ -1092,10 +1862,10 @@ function step(dt){
   if(!i.done&&i.z>-.4&&!S.over){i.done=true;const near=Math.abs(S.x-i.x);
    if(i.kind=='mult'){if(near<2.3){const d=Math.round(S.n*i.v)-S.n;if(d>0)join(d);else if(d<0&&S.n>1)hurt(Math.min(S.n-1,-d),S.x,-1);i.dead=true;burst(i.x,1.3,0,i.v>=1?[1,.8,.2]:[1,.3,.3],20,4)}}
    else if(i.kind=='gate'){if(near<2.3){if(i.v>0)join(i.v);else if(i.v<0&&S.n>1)hurt(Math.min(S.n-1,-i.v),S.x,-1);i.dead=true;burst(i.x,1.3,0,i.v>=0?[.2,.6,1]:[1,.3,.3],16,4)}}
-   else if(near<1.5+rad*.5){i.dead=true;burst(i.x,1,0,[.85,.55,.22],18,4);bang(i.x,0,1);hurt(Math.ceil(S.n*.25),i.x,0)}}
+   else if(near<1.5+hr*.5){i.dead=true;burst(i.x,1,0,[.85,.55,.22],18,4);bang(i.x,0,1);hurt(Math.ceil(S.n*.25),i.x,0)}}
   if(i.z>9)i.dead=true}
  keep(S.items,alive);
- for(const g of S.goo){g.t+=dt;if(g.t>g.d+1.35){g.dead=true;if(g.met){ring(g.tx,0,2,[1,.55,.15]);bang(g.tx,-.2,1);boom(.2,700)}else{ring(g.tx,0,1.7,[.45,.9,.25]);burst(g.tx,.3,0,[.45,.9,.25],10,4)}if(Math.abs(S.x-g.tx)<1+rad*.55){if(g.boss)S.touched=true;hurt(1+Math.floor(S.n*.07),g.tx,0)}}}
+ for(const g of S.goo){g.t+=dt;if(g.t>g.d+1.35){g.dead=true;if(g.met){ring(g.tx,0,2,[1,.55,.15]);bang(g.tx,-.2,1);boom(.2,700)}else{ring(g.tx,0,1.7,[.45,.9,.25]);burst(g.tx,.3,0,[.45,.9,.25],10,4)}if(Math.abs(S.x-g.tx)<1+hr*.55){if(g.boss)S.touched=true;hurt(Math.floor(S.big+S.n*.07),g.tx,0)}}}
  keep(S.goo,alive);
  for(const a of S.arcs)a.t-=dt;keep(S.arcs,lasts);for(const a of S.rings)a.t+=dt*3;keep(S.rings,a=>a.t<1);
  S.bubHit=Math.max(0,(S.bubHit||0)-dt);S.tankK=Math.max(0,(S.tankK||0)-dt);
@@ -1144,7 +1914,7 @@ function buildSky(){const o=[],t=theme.prop,q=seeded('sky'+t),add=(m,x,y,w,h,d,c
 function lights(){const n=theme.light[3];if(theme.prop=='sea')glow(-17,20.500,-150,52,[1,.95,.75],.55,-1);if(theme.prop=='desert')glow(15,17,-150,70,[1,.80,.45],.6,-1);if(theme.prop=='forest')glow(20,21,-150,46,[1,.96,.7],.5,-1);if(theme.prop=='egypt')glow(-21,24,-150,50,[1,.94,.7],.5,-1);if(theme.prop=='candy')glow(17,23,-150,44,[1,.92,.8],.4,-1);if(theme.prop=='city')glow(9,14.500,-150,90,[1,.55,.45],.6,-1);if(theme.prop=='lava')glow(16,25,-150,70,[1,.40,.12],.8,-1);if(theme.prop=='moon')glow(22,18,-150,40,[.35,.6,1],.6,-1);
  if(n)for(let k=0;k<8;k++){const z=((S.scroll+k*12.5)%100)-88;for(const e of[-1,1]){glow(e*(HALF+.1),4,z,1.2+n*2,[1,.85,.55],n*.4);if(n>.6)glow(e*(HALF-.9),.12,z,6,[1,.80,.48],.17*n,.5)}}
  if(n)for(const q of S.items){if(q.kind=='gate'||q.kind=='mult'){const ok=q.v>=(q.kind=='mult'?1:0);glow(q.x,1.5,q.z,6.5,ok?(q.kind=='mult'?[1,.70,.15]:[.2,.55,1]):[1,.25,.25],.28*n)}else glow(q.x,1.2,q.z,5,q.kind=='box'?[.75,.45,1]:q.kind=='nuke'?[1,.85,.2]:q.kind=='rate'?[.3,1,.75]:q.kind=='dmg'?[1,.45,.35]:[1,.75,.4],.24*n)}
- for(const f of S.foes){if(f.type=='goblin')glow(f.x,1,f.z,3,[1,.82,.25],.18+.3*n);else if(n&&f.type=='ghost')glow(f.x,1.1,f.z,3,[.6,.8,1],(f.gone?.2:.4)*n)}
+ for(const f of S.foes){if(f.type=='goblin'||f.type=='cap')glow(f.x,1,f.z,f.type=='cap'?5:3,[1,.82,.25],.18+.3*n);else if(n&&f.type=='ghost')glow(f.x,1.1,f.z,3,[.6,.8,1],(f.gone?.2:.4)*n)}
  const B=S.dying?S.dying.f:S.boss;if(B&&(!B.dead||S.dying)){const q=B.s;if(B.kind==5){const h=B.st!='in';glow(B.x,.8*q,B.z+.4*q,h?7:4.5,h?[1,.3,.15]:[.3,.85,1],h?.9:.6)}if(B.kind==3&&B.st!='in')glow(B.x,.6*q,B.z+.9*q,3.6,[1,.2,.1],.8);if(B.kind==4)glow(B.x,4.4,B.z,3,[1,.80,.3],.35);if(B.kind==6)glow(B.x,.75*q,B.z,5.5,B.st=='in'?[.3,1,.85]:[1,.4,.3],.2+.35*n)}
  if(B&&!B.dead&&B.kind==5&&B.st=='fire')for(let i=0;i<9;i++)glow(B.lane,1,B.z+3+i*(3-B.z)/8,8,[1,.42,.18],.4);
  if(S.men[0]&&mode!='lose')if(n||S.rally>0)glow(S.men[0].x,.35,S.men[0].z,3.2,[1,.88,.45],S.rally>0?.5:.2*n);
@@ -1159,6 +1929,9 @@ function lights(){const n=theme.light[3];if(theme.prop=='sea')glow(-17,20.500,-1
 function air(){const t=theme.prop,k=t=='snow'?36:t=='lava'?26:t=='forest'?10:t=='reef'?26:t=='candy'?14:0;for(let i=0;i<k;i++){const a=i*73%101/101,b=i*37%97/97,z=(i*59%89/89*46+S.scroll)%46-41,x=(a-.5)*20+Math.sin(time*.9+i)*.9;
  if(t=='snow')put(BALL,x,8.5-(b*8.5+time*1.8)%8.5,z,.13,.13,.13,WHITE,0,0,1);else if(t=='reef'){const q=.14+a*.2;put(ORB,x*1.1,(b*8.5+time*1.2)%8.5,z,q,q,q,[.88,1,1],0,0,1,.55)}else if(t=='candy')put(BOX,x,7.5-(b*7.5+time*.9)%7.5,z,.07,.07,.24,PARTY[i%5],time*2+i,time*3+i);else if(t=='lava'){const y=(b*8+time*1.5)%8;put(BALL,x,y,z,.1,.1,.1,[1,.62,.22],0,0,1);glow(x,y,z,.8,[1,.45,.12],.6)}else put(BOX,x,7.5-(b*7.5+time*1.1)%7.5,z,.22,.03,.14,i%2?[.95,.75,.25]:[.55,.80,.30],time*2+i,time*3+i)}}
 const SKINS=[SKIN,[.80,.58,.42],[.60,.41,.29],[.90,.68,.52],[.44,.30,.22]];
+function trooper(m,gun){const U=suit(),x=m.x,z=m.z,o=m.y||0,v=m.v||0,b=Math.abs(Math.cos(m.f))*.06+o,g=gun>3&&gun!=6?GUNS[gun].c:DARK;
+ put(BOX,x,.22+o,z+Math.sin(m.f)*.1,.36,.42,.22,U[3]);put(BOX,x,.64+b,z,.54,.5,.34,U[2],0,0,U[5]||0);put(BOX,x,.68+b,z+.2,.34,.34,.16,v%3?[.36,.28,.20]:[.30,.36,.24]);
+ put(BALL,x,1.12+b,z,.48,.42,.48,v%11==4?[.93,.95,.98]:v%11==8?[.33,.44,.26]:U[4]);put(BOX,x+.1,.74+b,z-.42+(m.k>0?.07:0),.13,.15,.7,g)}
 function soldier(m,gun){const U=suit(),x=m.x,z=m.z,o=m.y||0,v=m.v||0,SKIN=SKINS[v%5],cap=v%11==4?[.93,.95,.98]:v%11==8?[.33,.44,.26]:U[4],s=Math.sin(m.f)*.75,b=Math.abs(Math.cos(m.f))*.06+o,k=m.k>0?.07:0;
  put(SHADE,x+.1,.03,z,.62,.01,.5,GLOOM,0,0,1,.26);
  limb(x-.12,.42+o,z,.4,.18,s,U[3]);limb(x+.12,.42+o,z,.4,.18,-s,U[3]);
@@ -1245,7 +2018,7 @@ function hero(m){const H=HEROES[P.hero],t=S.titan>0&&P.hero=='titan',k=m.grow=(m
 const twinX=()=>S.x>0?-3.4:3.4;
 function extras(){
  if(S.fire)for(let i=0;i<13;i++){const x=-HALF+i*.77,h=1.5+Math.sin(time*22+i*2)*.5;put(BALL,x,h*.45,S.fire.z,.95,h,.9,[1,.36,.06],0,0,1);put(BALL,x,h*.3,S.fire.z+.15,.55,h*.6,.6,[1,.85,.25],0,0,1)}
- for(const b of S.bolts)if(b.hit&&b.x!=null){let x=b.x,y=0;for(let i=0;i<5;i++){const n=(R()-.5)*.8;put(BOX,b.x+n,y+1,b.z,.2,2.2,.2,[.88,.80,1],0,0,1);y+=2}}const rad=.36*Math.sqrt(S.men.length)+.35;
+ for(const b of S.bolts)if(b.hit&&b.x!=null){let x=b.x,y=0;for(let i=0;i<5;i++){const n=(R()-.5)*.8;put(BOX,b.x+n,y+1,b.z,.2,2.2,.2,[.88,.80,1],0,0,1);y+=2}}const rad=reach(S.over?S.men.length:Math.min(SHOW,Math.max(S.n,1)))+.35;
  for(const m of S.marks){const z=S.scroll-m.m;if(z<-74||z>7)continue;const c=m.me?[1,.72,.08]:[.93,.24,.46];for(const k of[-1,1]){put(TUBE,k*(HALF+.2),2.9,z,.28,5.8,.28,WHITE);put(BALL,k*(HALF+.2),5.95,z,.55,.55,.55,c)}
   const al=cl(-(z+3)/9,0,1);if(al>.02)put(GLASS,0,5.25,z,HALF*2+.3,1.2,.18,c,0,0,.3,al*.95);if(al>.6)for(let i=0;i<13;i++)put(BOX,-4.62+i*.77,4.55,z,.4,.24,.2,i%2?WHITE:DARK);put(BOX,0,.02,z,HALF*2,.02,.5,c,0,0,.6)}
  for(const m of S.mines){const w=Math.sin(time*12+m.x)>0;put(TUBE,m.x,.1,m.z,1,.16,1,[.25,.27,.34]);put(TUBE,m.x,.2,m.z,.62,.1,.62,[.42,.45,.54]);put(BALL,m.x,.3,m.z,.28,.24,.28,fu('ice')?w?[.6,.95,1]:[.2,.5,.8]:w?[1,.25,.2]:[.5,.12,.12],0,0,w?1:0)}
@@ -1301,7 +2074,7 @@ function drawFoe(f){const own=f.type=='boss'?BIG[f.kind]:LOOK[f.type];if(own)ret
  const q=f.s,x=f.x,z=f.z,h=f.hit>0,c=h?WHITE:f.sl>0?ICE:f.c,e=h?.75:0,d=h?WHITE:f.c2||(f.c2=f.c.map(a=>a*.6)),s=Math.sin(f.f)*.8,b=Math.abs(Math.cos(f.f))*.06*q,sk=h?WHITE:[.62,.83,.42];
  put(SHADE,x+.1*q,.03,z,.7*q,.01,.55*q,GLOOM,0,0,1,.28);
  limb(x-.13*q,.42*q,z,.42*q,.19*q,s,d,0,e);limb(x+.13*q,.42*q,z,.42*q,.19*q,-s,d,0,e);
- const big=f.type=='brute'||f.type=='boss';
+ const cap=f.type=='cap',big=f.type=='brute'||f.type=='boss'||cap;
  put(BOX,x,.68*q+b,z,(big?.72:.5)*q,.54*q,(big?.46:.34)*q,c,0,.12,e);
  put(BALL,x,1.1*q+b,z+.06*q,.42*q,.42*q,.42*q,sk,0,0,e);
  put(BALL,x-.09*q,1.13*q+b,z+.25*q,.11*q,.13*q,.06*q,WHITE,0,0,1);put(BALL,x+.09*q,1.13*q+b,z+.25*q,.11*q,.13*q,.06*q,WHITE,0,0,1);
@@ -1309,7 +2082,10 @@ function drawFoe(f){const own=f.type=='boss'?BIG[f.kind]:LOOK[f.type];if(own)ret
  const a=f.type=='bomber'?-2.75:f.type=='boss'?(f.slam>0?-.5:-2.3+Math.sin(f.f)*.2):-1.45+s*.12,w=(big?.42:.31)*q;
  limb(x-w,.88*q+b,z,.48*q,(big?.2:.14)*q,a,sk,0,e);limb(x+w,.88*q+b,z,.48*q,(big?.2:.14)*q,a,sk,0,e);
  if(f.type=='runner')put(BOX,x,1.22*q+b,z,.45*q,.09*q,.45*q,h?WHITE:[.95,.9,.3]);
- if(big){for(const k of[-1,1])put(BALL,x+k*.36*q,.93*q+b,z,.3*q,.26*q,.34*q,h?WHITE:[.35,.37,.45],0,0,e);put(BALL,x,1.22*q+b,z,.46*q,.3*q,.44*q,h?WHITE:[.35,.37,.45],0,0,e)}
+ if(cap){const g=h?WHITE:GOLD,a=time*2.4;put(SHADE,x,.05,z,2.3*q,.01,2.3*q,[1,.78,.2],0,0,1,.34+.12*Math.sin(time*6));for(const k of[-1,1]){put(TUBE,x+k*.4*q,1*q+b,z,.34*q,.1*q,.34*q,g);put(BALL,x+k*.1*q,1.04*q+b,z+.27*q,.17*q,.07*q,.08*q,DARK)}
+  put(TUBE,x,1.32*q+b,z+.02*q,.5*q,.17*q,.5*q,c,0,-.1,e);put(TUBE,x,1.23*q+b,z+.03*q,.47*q,.05*q,.47*q,g,0,-.1);put(BOX,x,1.2*q+b,z+.27*q,.36*q,.04*q,.2*q,DARK);put(BALL,x,1.33*q+b,z+.27*q,.12*q,.12*q,.06*q,g,0,0,.4);
+  put(BOX,x,.68*q+b,z+.24*q,.1*q,.62*q,.03*q,g,0,.12,.1);put(BOX,x,.72*q+b,z-.3*q,.78*q,.86*q,.06*q,h?WHITE:[.80,.12,.16],0,.2+s*.06);put(BOX,x+.62*q,1.05*q+b,z+.42*q,.05*q,1*q,.09*q,[.92,.95,1],.2,.9,.2)}
+ else if(big){for(const k of[-1,1])put(BALL,x+k*.36*q,.93*q+b,z,.3*q,.26*q,.34*q,h?WHITE:[.35,.37,.45],0,0,e);put(BALL,x,1.22*q+b,z,.46*q,.3*q,.44*q,h?WHITE:[.35,.37,.45],0,0,e)}
  if(f.type=='bomber'){const w=Math.sin(time*14)>0;put(BALL,x,1.62*q+b,z,.66*q,.66*q,.66*q,w?[.75,.15,.12]:[.14,.15,.2],0,0,w?.5:0);put(TUBE,x,1.98*q+b,z,.14*q,.14*q,.14*q,[.6,.6,.65]);put(BALL,x,2.1*q+b,z,.17*q,.17*q,.17*q,[1,.8,.2],0,0,1)}
  if(f.type=='shield'){if(f.sh>0){const k=f.shHit>0?WHITE:[.55,.64,.76];put(BOX,x,.72*q,z+.48*q,.98*q,1.15*q,.14*q,k,0,0,f.shHit>0?.7:0);put(BOX,x,.72*q,z+.56*q,.16*q,1*q,.06*q,[1,.8,.2]);put(BOX,x,.8*q,z+.56*q,.8*q,.16*q,.06*q,[1,.8,.2])}put(BALL,x,1.24*q+b,z,.46*q,.28*q,.46*q,[.55,.64,.76])}
  if(f.type=='flag'){const F=h?WHITE:[.95,.24,.24];put(TUBE,x+.36*q,1.35*q+b,z,.08*q,2.3*q,.08*q,[.72,.52,.30]);for(let i=0;i<4;i++)put(BOX,x+(.55+i*.24)*q,(2.15+Math.sin(time*7+i*.9)*.05)*q+b,z,.26*q,.62*q,.06*q,i%2?F:WHITE,Math.sin(time*7+i*.9)*.35,0,.15);put(BALL,x+.36*q,2.55*q+b,z,.16*q,.16*q,.16*q,GOLD);put(BALL,x,1.26*q+b,z,.46*q,.26*q,.46*q,[.95,.80,.25]);const a=(time*1.1+f.ph)%1;put(SHADE,x,.05,z,(2+a*8),.01,(2+a*8),[1,.45,.35],0,0,1,.24*(1-a))}
@@ -1384,7 +2160,7 @@ let fogK=0;const STARC=[[1,.95,.62],[1,.74,.12]];
 function render(){if(!gl)return;
  for(const m of mesh)m.c=0;gc=0;
  cam.x+=(S.x*.28-cam.x)*.12;cam.f+=((S.slowT>0?1:0)-cam.f)*(S.slowT>0?.1:.07);if(cam.f<.002)cam.f=0;const q=shake>0?shake*.5:0;camera((R()-.5)*q,(R()-.5)*q);
- scenery();air();const men=S.men;for(let i=0;i<men.length;i++)i?soldier(men[i],S.gun):hero(men[i]);for(const f of S.foes)drawFoe(f);if(S.dying)drawFoe(S.dying.f);extras();effects();
+ scenery();air();const men=S.men;for(let i=0,q=men.length-60;i<men.length;i++)i?i<q?trooper(men[i],S.gun):soldier(men[i],S.gun):hero(men[i]);for(const f of S.foes)drawFoe(f);if(S.dying)drawFoe(S.dying.f);extras();effects();
  for(const i of [...S.items].sort((a,b)=>a.z-b.z))i.kind=='gate'||i.kind=='mult'?gate(i):crate(i);
  for(const b of S.bits)put(BOX,b.x,b.y,b.z,b.s,b.s,b.s,b.c,b.t*9,b.t*7,.3);
  for(const b of S.shots)if(b.g.splash)shot(b);
@@ -1407,7 +2183,7 @@ function render(){if(!gl)return;
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.depthMask(false);gl.useProgram(prog.p);draw(13);draw(4);draw(3);draw(12);draw(5);
  const flat=(o,data,n,w)=>{gl.bindVertexArray(o.va[turn]);gl.bindBuffer(gl.ARRAY_BUFFER,o.ib[turn]);gl.bufferSubData(gl.ARRAY_BUFFER,0,data,0,n*w);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,n)};
  if(gc){gl.useProgram(glo.p);gl.uniformMatrix4fv(glo.u.vp,false,VP);gl.uniform3fv(glo.u.up,cam.up);gl.uniform3fv(glo.u.eye,cam.eye);gl.blendFunc(gl.ONE,gl.ONE);flat(glo,GD,gc,8)}
- gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.disable(gl.DEPTH_TEST);tq=0;words();if(tq){gl.useProgram(txt.p);gl.uniform2f(txt.u.rs,W,H);flat(txt,TQ,tq,12)}
+ gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.disable(gl.DEPTH_TEST);tq=0;words();dryInk();if(tq){gl.useProgram(txt.p);gl.uniform2f(txt.u.rs,W,H);flat(txt,TQ,tq,12)}
  if(vg>0||turns<5){gl.useProgram(red.p);gl.uniform2f(red.u.rs,W,H);gl.uniform1f(red.u.k,vg);gl.bindVertexArray(sky.va);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
  gl.enable(gl.DEPTH_TEST);gl.disable(gl.SCISSOR_TEST);
  gl.bindVertexArray(null);if(--peek<1&&(mode!='play'||paused||peekGap<200)&&!(trial&&trial.i>3))seen3d();if(cv.style.visibility)cv.style.visibility=''}
@@ -1422,14 +2198,14 @@ function wake(then){const t=$('sub').textContent;for(const b of['go','end','rush
  (function again(){if(asks>=REST.length){$('sub').textContent="The 3D picture can't start. Close the game and open it again. If that doesn't help, WebGL 2 is turned off here: try another browser.";fitAll();return}
   if(asks==3){$('sub').textContent='Starting the 3D picture...'}
   setTimeout(()=>{const c=cv.cloneNode();cv.replaceWith(c);cv=c;gl=open3d(asks++<4);hookUp();if(!gl)return again();for(const b of['go','end'])$(b).disabled=false;$('rush').disabled=P.lv<4;if(asks>3)$('sub').textContent=t;then()},REST[asks])})()}
-const markText=m=>`${m.me?'Your best':iso(m.n)}  ${num(m.m)} m`;
+const markText=m=>`${m.me?T('Your best'):iso(m.n)}  ${T(num(m.m)+' m')}`;
 function words(){
  for(const m of S.marks){const z=S.scroll-m.m;if(z<-150||z>2)continue;const t=markText(m);if(z<-74){if(!m.ink){m.ink=1;soon(()=>wide(t))}continue}const a=proj(0,5.25,z);word(t,a[0],a[1],Math.max(13,fit(t,a[2]*.86,a[2]*8.6)),'#fff',cl(-(z+3)/9,0,1))}
  for(const i of S.items){if(i.z>4)continue;const g=i.kind=='gate'||i.kind=='mult',a=proj(i.x,g?1.5:1.05,i.z+(g?0:.9)),z=a[2];
   if(g)word(i.kind=='mult'?'x'+i.v.toFixed(1):(i.v>0?'+':'')+fmt(i.v),a[0],a[1],Math.max(16,z*1.45));
-  else{word(fmt(Math.ceil(i.hp)),a[0],a[1],Math.max(15,z*.95));if(i.kind!='gun'||S.gun==GUNS.length-1){const b=proj(i.x,2.75,i.z);word({rate:'Fire rate',dmg:'Damage',gun:'Weapon tune-up',box:'Mystery power',nuke:'Clear the road'}[i.kind],b[0],b[1],Math.max(13,z*.62),'#ffd43b')}}}
- for(const f of S.foes)if((f.type=='brute'||f.type=='roller'||f.type=='goblin'||f.type=='truck')&&f.hp<f.max){const a=proj(f.x,f.s*1.75,f.z),w=Math.max(34,a[2]*f.s*.9),h=8;slab(a[0]-w/2-3,a[1]-3,w+6,h+6,'#10273f');slab(a[0]-w/2,a[1],w*cl(f.hp/f.max,0,1),h,'#ef3f3a')}
- if(S.n>0&&mode!='menu'){const r=.36*Math.sqrt(S.men.length),a=proj(S.men[0]?S.men[0].x:S.x,1.75*((S.men[0]||{}).grow||1.4)+.35,S.men[0]?S.men[0].z:0);word(fmt(S.n),a[0],a[1]-8,30+S.bump*30,S.hurt>0?'#ff6b61':'#fff')}
+  else{word(fmt(Math.ceil(i.hp)),a[0],a[1],Math.max(15,z*.95));if(i.kind!='gun'||S.gun==GUNS.length-1){const b=proj(i.x,2.75,i.z);word(T({rate:'Fire rate',dmg:'Damage',gun:'Weapon tune-up',box:'Mystery power',nuke:'Clear the road'}[i.kind]),b[0],b[1],Math.max(13,z*.62),'#ffd43b')}}}
+ for(const f of S.foes)if((f.type=='brute'||f.type=='roller'||f.type=='goblin'||f.type=='truck'||f.type=='cap')&&f.hp<f.max){const a=proj(f.x,f.s*1.75,f.z),w=Math.max(34,a[2]*f.s*.9),h=8;slab(a[0]-w/2-3,a[1]-3,w+6,h+6,'#10273f');slab(a[0]-w/2,a[1],w*cl(f.hp/f.max,0,1),h,'#ef3f3a')}
+ if(S.n>0&&mode!='menu'){const a=proj(S.men[0]?S.men[0].x:S.x,1.75*((S.men[0]||{}).grow||1.4)+.35,S.men[0]?S.men[0].z:0);word(fmt(S.n),a[0],a[1]-8,30+S.bump*30,S.hurt>0?'#ff6b61':'#fff')}
  for(const q of S.pops){const a=proj(q.x,q.y+q.t*1.6,q.z);const hw=Math.min(W/2,wide(q.s)*26*q.big/LB/2+8);word(q.s,cl(a[0],hw,W-hw),a[1],26*q.big,q.c,cl((1.1-q.t)*3,0,1))}
  if(S.ban&&mode=='play'){const q=S.ban,al=cl((2.3-q.t)*2.5,0,1),k=calm?1:q.t<.14?.5+q.t*4.6:1+Math.max(0,.28-q.t)*1,z=fit(q.a,Math.min(64,W*.16),W-30),y=H*.31;word(q.a,W/2,y,z*k,q.c,al);if(q.b&&q.t>.12)word(q.b,W/2,y+z*.5+20,fit(q.b,23,W-30),'#fff',al)}
  for(const c of S.fly){if(c.t<0)continue;const u=c.t/c.d,e=u*u*(3-2*u),w=Math.sin(u*3.14),x=c.x+(cam.cx-c.x)*e+w*c.a,y=c.y+(cam.cy-c.y)*e-w*46;const q=(9-2*u)*1.24;stamp(x-q,y-q,q*2,q*2,DISC[0],DISC[1],DISC[2],DISC[2],hex('#b87a08'),-1);stamp(x-q,y-q,q*2,q*2,DISC[0],DISC[1],DISC[2],DISC[2],hex('#ffc928'),1)}}
@@ -1438,7 +2214,7 @@ function words(){
 let bar=-1,cn=-1,abK='',nx='',vg=0,dg=false;
 function hud(){const b=S.boss?1-cl(S.boss.hp/S.boss.max,0,1):cl(S.endless?S.stT/leg():S.t/S.len,0,1),m=S.br?S.stage+1:S.scroll|0,k=Math.round(b*200)+(S.boss?1e3:0)+(S.endless?m*1e4:0),play=mode=='play';
  if(play){const a=Math.ceil(S.ab*8)+P.hero;if(a!=abK){abK=a;const i=$('abil').querySelector('i');i.hidden=S.ab<=0;i.textContent=Math.ceil(S.ab);i.style.setProperty('--p',cl(S.ab/(S.abMax||4),0,.996).toFixed(3));$('abil').classList.toggle('on',S.ab<=0)}}
- if(k!=bar){bar=k;$('bar').style.transform=`scaleX(${S.boss?1-b:b})`;$('bar').style.background=S.boss?'var(--red)':'';$('lv').textContent=S.boss&&!S.won?BOSSES[S.boss.kind]:S.br?'Boss '+m:S.endless?num(m)+' m':S.day?'Today':'Level '+S.lv}
+ if(k!=bar){bar=k;$('bar').style.transform=`scaleX(${S.boss?1-b:b})`;$('bar').style.background=S.boss?S.boss.rage?'#ff8a1f':'var(--red)':'';$('lv').textContent=S.boss&&!S.won?BOSSES[S.boss.kind]:S.br?'Boss '+m:S.endless?num(m)+' m':S.day?'Today':'Level '+S.lv}
  const c=P.coins+(play&&!S.paid?S.earned:0);if(c!=cn){cn=cn<0?c:cn+Math.sign(c-cn)*Math.min(Math.abs(c-cn),Math.max(1,Math.ceil(Math.abs(c-cn)*.14)));$('coins').textContent=cn<1e5?num(cn):fmt(cn)}
  // who is next to beat on the endless road
  const t=play&&S.endless&&!S.over&&$('menu').hidden?S.marks.find(m=>!m.done):null,x=t?`${t.me?'Your best':iso(t.n)}: ${num(Math.max(1,t.m-S.scroll))} m`:'';if(x!=nx){nx=x;$('next').textContent=x;$('next').hidden=!x}
@@ -1460,7 +2236,7 @@ function goalBar(){const b=$('goal');if(mode=='play'){b.hidden=true;return}const
 const might=k=>(ITEMS[k][4]||0)*2.6+P.items[k],strongest=()=>Object.keys(P.items).filter(k=>P.items[k]).sort((a,b)=>might(b)-might(a)).slice(0,SLOTS),canImprove=()=>{const w=strongest();return w.reduce((a,k)=>a+might(k),0)>P.gear.reduce((a,k)=>a+might(k),0)+.01};
 function shop(){goText();goalBar();const nh=HIDS.find(k=>!P.heroes[k]);$('bhn').hidden=!(nh&&P.coins>=HEROES[nh].cost);$('bgn').hidden=!canImprove();SHOP.forEach(([n,f],i)=>{const b=$('buy'+i),c=cost(i);b.disabled=P.coins<c;b.children[1].textContent=f(P.up[i]);b.children[2].textContent=num(c)});const n=claimable();$('bmn').hidden=!n;$('bmn').textContent=n;const q=crates();$('bsn').hidden=!q;$('bsn').textContent=q}
 $('shop').innerHTML=SHOP.map((s,i)=>`<button id="buy${i}"><b>${s[0]}</b><small></small><span class="c"></span></button>`).join('');
-SHOP.forEach((s,i)=>$('buy'+i).onclick=()=>{if(!pay(cost(i)))return;P.up[i]++;save();chime();if(mode=='menu')S.n=1+P.up[0]+it('tags')*2;shop()});
+SHOP.forEach((s,i)=>$('buy'+i).onclick=()=>{if(!pay(cost(i)))return;P.up[i]++;save();chime();if(mode=='menu')S.n=muster(P.lv);shop()});
 // phones can enlarge all text: take back what goes beyond 12% on the play screen and menus, and 20% on the pages that scroll
 {const i=document.createElement('i');i.style.cssText='position:absolute;visibility:hidden;font:100px/1 sans-serif';i.textContent='x';document.body.append(i);const z=(i.offsetHeight||100)/100*/*z*/1;i.remove();document.documentElement.style.setProperty('--t',Math.min(1,1.12/z));$('sheet').style.setProperty('--t',Math.min(1,1.2/z))}
 // menus and cards always fit the screen: if they would run off it, the whole thing gets a little smaller
@@ -1473,19 +2249,41 @@ const note2=t=>$('res').innerHTML=t.map(t=>`<span>${esc(t)}</span>`).join('');
 // the first button pauses a run; on the menu it opens settings
 const corner=menu=>{$('pi').setAttribute('d',menu?'M2 5h9v2.500H2zM17 5h5v2.500h-5zM12 2.500h4v7.500h-4zM2 16.500h5V19H2zM13 16.500h9V19h-9zM8 14h4v7.500H8z':'M5 3h5v18H5zM14 3h5v18h-5z');$('pause').setAttribute('aria-label',menu?'Settings':'Pause')};
 // pays out a run once, however it ended
-function bank(won){if(S.paid)return;S.paid=true;P.coins+=S.earned;P.st.r++;
+function bank(won){if(S.paid)return;S.paid=true;P.coins+=S.earned;P.st.r++;S.xp0=P.xp;P.xp+=S.gain=points(won);S.ups=[];
+ for(let i=rankOf(S.xp0)[0]+1;i<=rankOf(P.xp)[0];i++){const c=rankPay(i),box=i%3?'':i>20?'epic':'big';P.coins+=c;if(box)P.box[box]++;S.ups.push({i,c,box})}
  if(S.br){S.rec=S.stage>P.rush;P.rush=Math.max(P.rush,S.stage)}
  else if(S.endless){const m=S.scroll|0;S.rec=m>P.best;P.best=Math.max(P.best,m);if(m>=20)P.runs=[...P.runs,{m,h:P.hero,n:S.top,d:today()}].sort((a,b)=>b.m-a.m).slice(0,10)}
  else if(S.day){if(won&&P.dr!=today()){P.dr=today();P.box.big++}}
  else if(won){if(S.lv==P.lv)P.lv++;P.fail=[0,0]}
  else if(S.t>12)P.fail=[S.lv,P.fail[0]==S.lv?P.fail[1]+1:1]}
+// army ranks: every run earns points, lost ones too. Three steps to a rank, and a general keeps collecting
+const GRADES=['Private','Corporal','Sergeant','Lieutenant','Captain','Major','Colonel','General'],need=i=>100+70*i,gradeOf=i=>Math.min(7,i/3|0),rankName=i=>`${GRADES[gradeOf(i)]} ${i<21?i%3+1:i-20}`;
+const rankOf=x=>{let i=0;while(x>=need(i))x-=need(i++);return[i,x]},rankPay=i=>Math.round((60+15*i)/10)*10;
+const points=w=>Math.round((S.br?Math.max(0,S.t-45):S.t)*.9+S.kills*.22+(S.br?S.stage*35:S.endless?S.stage*25:w?45+S.lv*4:0));
+// chevrons, then bars, then stars, on a shield that changes its colour; the dots below count the steps
+const badge=(i,big)=>{const g=gradeOf(i),[a,b]=[['#7f95aa','#5b7089'],['#c98b4e','#96602c'],['#c98b4e','#96602c'],['#4a90e2','#2a66b0'],['#4a90e2','#2a66b0'],['#4a90e2','#2a66b0'],['#8a55e0','#5e30ab'],['#f0a500','#b87700']][g],w='#fff',
+ mark=g<3?Array.from({length:g+1},(_,k)=>`<path d="M14 ${29-k*8+g*4}l10-8 10 8" fill="none" stroke="${w}" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/>`).join(''):g<6?Array.from({length:g-2},(_,k)=>`<rect x="13" y="${23.500-k*8.500+(g-3)*4.250}" width="22" height="5.500" rx="2" fill="${w}"/>`).join(''):g<7?`<path d="M24 14l3 6.500 7 .7-5.200 4.700 1.500 7L24 29.300l-6.300 3.600 1.500-7L14 21.200l7-.7z" fill="${w}"/><path d="M12 22 4 18l2 9zM36 22l8-4-2 9z" fill="${w}"/>`:`<path d="M24 9l4.300 9.300 10.200 1-7.600 6.800 2.200 10L24 31l-9.100 5.100 2.200-10-7.600-6.800 10.200-1z" fill="${w}"/>`;
+ return`<svg viewBox="0 0 48 56" class="badge${big?' big':''}" aria-hidden="true"><path d="M24 1 45 8v20c0 13-9 21-21 26C12 49 3 41 3 28V8z" fill="${b}"/><path d="M24 5 41 10.500V28c0 10.500-7 17-17 21.500C14 45 7 38.500 7 28V10.500z" fill="${a}"/>${mark}${i<21?[0,1,2].map(k=>`<circle cx="${17+k*7}" cy="42" r="2.400" fill="#fff" fill-opacity="${k<=i%3?1:.3}"/>`).join(''):''}</svg>`};
 const starsAt=l=>+(P.sr[l-1]||0),starSum=()=>{let n=0;for(const c of P.sr)n+=+c;return n},TEN=10,chestsDue=()=>Math.max(0,(starSum()/TEN|0)-P.sc);
 function setStars(l,n){const a=[...P.sr.padEnd(l,'0')];a[l-1]=n;P.sr=a.join('')}
 const intro=$('sub').textContent;
+let rkT=0;
+function rankCard(run){const E=$('rk'),[i,x]=rankOf(P.xp);clearTimeout(rkT);E.hidden=!P.st.r;E.className='';if(E.hidden)return;
+ const draw=(i,f,plus)=>E.innerHTML=`${badge(i)}<div><b>${rankName(i)}</b><div class="pb"><i style="width:${f*100}%"></i></div></div>${plus?`<em>+${num(plus)}</em>`:''}`,fill=f=>{const b=E.querySelector('.pb i');b.offsetWidth;b.style.width=f*100+'%'};
+ if(!run||!S.gain)return draw(i,x/need(i));const[a,y]=rankOf(S.xp0);draw(a,y/need(a),S.gain);fill(i>a?1:x/need(i));if(i>a)rkT=setTimeout(()=>{if(mode=='play')return;draw(i,0,S.gain);E.className='up';fill(x/need(i));chime();const top=S.ups.filter(u=>u.box).pop();if(top)rkT=setTimeout(()=>promoted(top),700)},1000)}
+// a new rank gets a scene of its own, unless the player is already somewhere else
+function promoted(u){if(mode=='play'||card||!$('sheet').hidden||!$('loot').hidden)return;loot('Promoted to '+GRADES[gradeOf(u.i)],badge(u.i,1),[aCoin(u.c),{bg:'#8a45d6',ic:ITEMS.coin[2].replace(/<path.*\/>/,'<path d="M3 9h18v13H3zM2 3h20v5H2zM10 3h4v8h-4z"/>'),n:u.box=='epic'?'Epic crate':'Big crate',s:'In the shop',t:u.box=='epic'?1:0}])}
+// new players meet the menus one after the other: upgrades after the first run, then heroes and quests, then everything else. Whoever has played before sees them all
+const knows=n=>P.lv>n||P.st.r>n*4||P.seen['door'+n]>0;
+function doors(){if(mode=='play')return;const on=n=>n?knows(n):P.st.r>0||P.lv>1,run=S&&S.endless&&mode!='menu',L=[];
+ for(const[id,n]of[['shop',0],['tools',1],['bh',1],['bm',1],['bg',2],['bs',2],['bl',2],['end',2],['rush',2]])$(id).hidden=!(on(n)||run&&id=='end');
+ $('tools').style.setProperty('--n',on(2)?5:2);$('play').className=on(2)||run?'':'one';$('shop').className=on(0)&&!P.up.some(Boolean)?'tip':'';
+ for(const[n,t,ids]of[[1,'New: heroes and quests',['bh','bm']],[2,'New: gear, shop, ranks and the endless road',['bg','bs','bl','end']]])if(on(n)&&!P.seen['door'+n]){P.seen={...P.seen,['door'+n]:1};if(P.lv<=n+1&&P.st.r<20){L.push(t);for(const i of ids){$(i).classList.add('fresh');setTimeout(()=>$(i).classList.remove('fresh'),4500)}}}return L}
 const fade=()=>{const f=$('fade');calm||f.animate&&f.animate([{opacity:1},{opacity:0}],{duration:400,easing:'ease'})};
 function headline(t,logo=false){const e=$('ttl');e.textContent=t;e.className=logo?'logo':'';e.offsetWidth;e.classList.add('in')}
 // the road ahead: last level, this one, the next two
 const path=()=>{const n=chestsDue();$('path').innerHTML=[P.lv-1,P.lv,P.lv+1,P.lv+2].filter(l=>l>0).map(l=>`<i class="${l<P.lv?'past':l==P.lv?'now':''}">${l}</i>`).join('')+(P.lv<2?'':`<b><svg viewBox="0 0 24 24" aria-hidden="true">${STAR}</svg>${starSum()} Map${n?`<em>${n}</em>`:''}</b>`)};
+$('rk').onclick=()=>{if(mode=='play')return;clearTimeout(rkT);view='m';sheet('rank',true)};
 $('path').onclick=()=>{if(mode=='play'||P.lv<2)return;mtab='lv';sheet('map',true)};
 const ahead=()=>`${THEMES[place(P.lv)].n}. Boss: ${BOSSES[bossOf(P.lv)]}.`;
 const STAR='<path d="M12 1l3.200 7 7.800.8-5.800 5.200 1.700 7.600L12 17.700l-6.900 3.900 1.700-7.600L1 8.800 8.800 8z"/>';
@@ -1500,8 +2298,8 @@ function menu(k){if(mode=='play'&&flow){flow.l=level;try{localStorage.setItem('r
   else{headline('Squad down');$('sub').textContent=S.boss?`${BOSSES[S.boss.kind]} still had ${Math.max(1,Math.round(S.boss.hp/S.boss.max*100))}% of its health. You earned ${num(S.earned)} coins.`:`You got ${Math.min(99,Math.round(S.t/S.len*100))}% of the way and earned ${num(S.earned)} coins. Spend them and try again.`;if(strength()<suits(S.lv)*.93)L.push('Heroes and gear add strength too')}}
  if(k!='menu'&&S.done.length)L.push(S.done.length>1?`${S.done.length} quests done. Rewards are waiting.`:'Quest done: '+S.done[0]);
  dayCheck();save();
- if(k=='menu'){headline('Road squad',true);const d=P.day.m.filter(m=>m.p>=m.n).length,fresh=P.lv<2&&!P.st.r;$('sub').textContent=fresh?intro:ahead();if(!fresh)L.push(d>2?'All daily quests done':`Daily quests: ${d} of 3 done`)}
- path();
+ if(k=='menu'){headline('Road squad',true);const d=P.day.m.filter(m=>m.p>=m.n).length,fresh=P.lv<2&&!P.st.r;$('sub').textContent=fresh?intro:ahead();if(d>2)L.push('All daily quests done')}
+ $('ara').hidden=k!='menu'||!!P.lang||P.lv>2||!arabLand();path();rankCard(k!='menu');L.unshift(...doors());if(k!='menu')for(const u of S.ups||[])L.push(`${rankName(u.i)}: ${num(u.c)} coins${u.box?` and ${u.box=='epic'?'an epic crate':'a big crate'}`:''}`);
  if(P.lv==10||P.lv==15)L.push(`Beat level ${P.lv} to unlock x${P.lv==10?2:3} speed`);L.push(...NEWS.splice(0));
  note2(L.slice(0,4));$('res').hidden=!L.length;
  again=k=='lose'&&!S.endless?S.day?-1:S.lv<P.lv?S.lv:0:0;goWord=k=='lose'&&!S.endless?'Retry':'Start';$('end').firstChild.textContent=k=='lose'&&S.endless&&!S.br?'Run again':'Endless';$('rush').firstChild.textContent=k=='lose'&&S.br?'Fight again':'Boss rush';$('rush').disabled=P.lv<4;$('rush').lastChild.textContent=P.lv<4?'From level 4':P.rush?`Best ${P.rush} boss${P.rush>1?'es':''}`:'';$('end').lastChild.textContent=P.best?'Best '+num(P.best)+' m':'';$('share').textContent='Challenge friends';shop();if(!card&&CARDS.length)nextCard()}
@@ -1569,16 +2367,17 @@ const SHEETS={
   const chest=`<div class="mis cr ${n?'ok':''}">${crateArt((P.sc+1)%3?'big':'epic')}<div><b>Star chest</b><div class="pb"><i style="width:${n?100:have%TEN*100/TEN}%"></i></div><small>${n?'Ready to open':`${have%TEN} of ${TEN} stars`}. ${(P.sc+1)%3?'Holds a big crate':'This one holds an epic crate'}.</small></div>${n?`<button data-stars="1">Open${n>1?` (${n})`:''}</button>`:''}</div>`;
   let h='';for(let g=Math.ceil(P.lv/10);g>0;g--){const a=g*10-9;let sum=0,t='';for(let l=a;l<a+10;l++){const s=starsAt(l);sum+=s;t+=`<button data-play="${l}" class="${l==P.lv?'now':''}" ${l>P.lv?'disabled':''} aria-label="Level ${l}${l<P.lv?`, ${s} of 3 stars`:''}">${l}<i>${l<P.lv?sv(s>0)+sv(s>1)+sv(s>2):''}</i></button>`}h+=`<h3>Levels ${a} to ${a+9} <small>${sum} of 30 stars</small></h3><div class="lvs">${t}</div>`}
   return tabs+chest+'<p>Play any level again for missing stars. Three stars: keep three quarters of your largest squad alive.</p>'+h}],
- rank:['Leaderboard',()=>{const me=myself(),all=[me,...P.board].sort((a,b)=>b[view]-a[view]||b.m-a.m);
-  const rows=view=='runs'?P.runs.map((q,i)=>`<li><span class="no">${i+1}</span>${bust(q.h||'rook',1)}<b>${num(q.m)} m<small>${q.n?'Largest squad '+num(q.n):'Endless road'}${q.d?', '+q.d.split('-').reverse().slice(0,2).map(Number).join('/'):''}</small></b></li>`):all.map((e,i)=>`<li ${e.me?'class="me"':''}><span class="no">${i+1}</span>${bust(e.h,1)}<b><bdi>${esc(e.n)}</bdi>${e.me&&tidy(P.name)?'<small>You</small>':''}</b><span class="sc">${view=='m'?(e.m?num(e.m)+' m':'No run'):'Level '+e.l}</span>${e.me?'':`<button data-cut="${e.i}" aria-label="Remove ${esc(e.n)}">${CROSS}</button>`}</li>`);
-  return`<label for="nick">Your name on the board</label><input id="nick" maxlength="24" autocomplete="off" value="${esc(P.name)}" placeholder="Type your name">
+ rank:['Ranks',()=>{const me=myself(),all=[me,...P.board].sort((a,b)=>b[view]-a[view]||b.m-a.m);
+  const rows=view=='runs'?P.runs.map((q,i)=>`<li><span class="no">${i+1}</span>${bust(q.h||'rook',1)}<b>${num(q.m)} m<small>${q.n?'Largest squad '+num(q.n):'Endless road'}${q.d?', '+q.d.split('-').reverse().slice(0,2).map(Number).join('/'):''}</small></b></li>`):all.map((e,i)=>`<li ${e.me?'class="me"':''}><span class="no">${i+1}</span>${bust(e.h,1)}<b>${e.me&&!tidy(P.name)?'You':`<bdi>${esc(e.n)}</bdi>`}${e.r||e.me&&tidy(P.name)?`<small>${[e.me&&tidy(P.name)?'You':'',e.r?GRADES[e.r-1]:''].filter(Boolean).join(', ')}</small>`:''}</b><span class="sc">${view=='m'?(e.m?num(e.m)+' m':'No run'):'Level '+e.l}</span>${e.me?'':`<button data-cut="${e.i}" aria-label="Remove ${esc(e.n)}">${CROSS}</button>`}</li>`);
+  const[ri,rx]=rankOf(P.xp),mine=`<div class="myrank">${badge(ri)}<div><b>${rankName(ri)}</b><div class="pb"><i style="width:${100*rx/need(ri)}%"></i></div><small>${num(need(ri)-rx)} points to ${rankName(ri+1)}, for ${num(rankPay(ri+1))} coins${(ri+1)%3?'':ri>19?' and an epic crate':' and a big crate'}.</small></div></div><div class="ladder">${GRADES.map((t,k)=>`<div class="${k<=gradeOf(ri)?'':'no'}">${badge(Math.max(k*3+(k<7?2:0),0))}<small>${t}</small></div>`).join('')}</div><p>Every run earns points, lost ones too. More enemies, more points.</p>`;
+  return mine+`<label for="nick">Your name on the board</label><input id="nick" maxlength="24" autocomplete="off" value="${esc(P.name)}" placeholder="Type your name">
   <button id="send" class="wide">Challenge friends</button><p id="msg" role="status">${esc(note)}${cutOff?' <button id="undo" class="plain">Undo</button>':''}</p>${copyBox?`<textarea id="copy" readonly>${esc(copyBox)}</textarea>`:''}
   <div class="tabs">${[['m','Distance'],['l','Level'],['runs','My runs']].map(([k,n])=>`<button data-view="${k}" aria-pressed="${view==k}">${n}</button>`).join('')}</div>
   ${rows.length?`<ol class="rank">${rows.join('')}</ol>`:'<p class="none">No endless runs yet. Your ten best will be listed here.</p>'}
   ${view!='runs'&&!P.board.length?'<p class="none">No friends here yet. Send a challenge to your chat. When a friend sends one back and you open it, they join your board.</p>':''}
   <label for="code">Add a friend's score</label><div class="pair"><input id="code" autocomplete="off" placeholder="Paste their message"><button id="addc">Add</button></div>
   <p>Each challenge also carries the top of the sender's board, so one link can bring in several friends.</p>`}],
- set:['Settings',()=>[['mute','Sound effects',!P.mute],['tunes','Music',P.tunes],['fast','Full graphics',!P.fast],...(navigator.vibrate?[['buzz','Vibration',P.buzz]]:[])].map(([k,n,on])=>`<button class="tog" role="switch" aria-checked="${on}" data-set="${k}">${n}<i>${on?'On':'Off'}</i></button>`).join('')
+ set:['Settings',()=>`<div class="tabs lang" data-raw="1">${[['en','English'],['ar','العربية']].map(([k,n])=>`<button data-lang="${k}" lang="${k}" aria-pressed="${(P.lang||'en')==k}">${n}</button>`).join('')}</div>`+[['mute','Sound effects',!P.mute],['tunes','Music',P.tunes],['fast','Full graphics',!P.fast],...(navigator.vibrate?[['buzz','Vibration',P.buzz]]:[])].map(([k,n,on])=>`<button class="tog" role="switch" aria-checked="${on}" data-set="${k}">${n}<i>${on?'On':'Off'}</i></button>`).join('')
   +'<p>The game makes its picture a little simpler by itself when a phone is slow. Turn full graphics off if it still feels slow or your phone gets warm.</p>'+flowText()
   +(mode=='play'?'':`<h3>Move your progress</h3><p>${self.ROADAPP?'Played on the link before? Open Settings there, copy your progress code and paste it here.':'Progress is kept on this phone only. To go on in the Android app or on another phone, copy your code here and paste it there, in Settings.'}</p>
   <button id="mvc" class="wide">Copy my progress code</button><p class="note" role="status">${esc(note)}</p>${copyBox?`<textarea id="copy" readonly>${esc(copyBox)}</textarea>`:''}
@@ -1593,7 +2392,7 @@ $('bh').onclick=()=>sheet('hero',true);$('bg').onclick=()=>sheet('gear',true);$(
 $('sheet').addEventListener('input',e=>{if(e.target.id=='nick'){P.name=tidy(e.target.value);save()}});
 $('sheet').addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.id=='code')add();if(e.key=='Enter'&&e.target.id=='mvi')takeCode();if(e.key=='Enter'&&e.target.id=='nick')e.target.blur()});
 $('sheet').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(b.id=='shut'){$('sheet').hidden=true;if(mode=='menu')S.n=1+P.up[0]+it('tags')*2;shop();return}
+ if(b.id=='shut'){$('sheet').hidden=true;if(mode=='menu')S.n=muster(P.lv);shop();return}
  if(b.id=='send')return send();if(b.id=='addc')return add();if(b.id=='mvc')return giveCode();if(b.id=='mvl')return takeCode();
  if(d.use)P.hero=d.use;
  if(d.buy){const h=HEROES[d.buy];if(!pay(h.cost))return;P.heroes={...P.heroes,[d.buy]:1};P.hero=d.buy;chime()}
@@ -1605,6 +2404,7 @@ $('sheet').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b
  if(d.best)P.gear=strongest();
  if(d.road){$('sheet').hidden=true;return start(false,false,0,true)}
  if(d.play){const l=+d.play,s=starsAt(l),old=l<P.lv,tw=twistOf(l);return ask({pic:`<div class="st3">${[1,2,3].map(i=>`<svg viewBox="0 0 24 24" class="${i<=s?'on':''}">${STAR}</svg>`).join('')}</div>`,title:'Level '+l,text:`${THEMES[place(l)].n}. Boss: ${BOSSES[bossOf(l)]}. Road strength ${num(suits(l))}.${tw?` ${TWISTS[tw][0]}: ${TWISTS[tw][1].toLowerCase()}.`:''}${old&&s<3?` Each new star pays ${num(20+l*4)} coins.`:''}`,yes:'Play',no:'Back',onYes(){$('sheet').hidden=true;start(false,false,old?l:0)},onNo(){}})}
+ if(d.lang&&d.lang!=(P.lang||'en')){P.lang=d.lang;speak();arabicFont();$('sheet').innerHTML='';if(mode=='menu')path()}
  if(d.qt){qtab=d.qt;note=''}
  if(d.open)takeCrate(d.open);
  if(d.deal){const D=deals()[+d.deal],c=dealPrice(D);if(D.x||!c||!pay(c))return;const L=[];for(const p of D.c)if(worth(p)){const q=part(p);give(p);L.push(ITEMS[p]?aGear(p):q)}D.x=true;loot(D.n,'big',L)}
@@ -1644,17 +2444,17 @@ function sane(d){const n=(v,a,b)=>Number.isFinite(v)?Math.round(cl(v,a,b)):a,o={
  o.up=[0,1,2].map(i=>n((d.up||[])[i],0,9999));const own=(q,T)=>Object.fromEntries(Object.keys(q||{}).filter(k=>Object.hasOwn(T,k)&&q[k]>0).map(k=>[k,n(q[k],1,IMAX)]));
  o.heroes={rook:1,...own(d.heroes,HEROES)};o.items=own(d.items,ITEMS);o.gear=[...new Set(Array.isArray(d.gear)?d.gear:[])].filter(k=>Object.hasOwn(o.items,k)).slice(0,SLOTS);if(!Object.hasOwn(o.heroes,d.hero))o.hero='rook';
  o.suits=[...new Set(['blue',...(Array.isArray(d.suits)?d.suits:[])])].filter(k=>Object.hasOwn(SUITS,k));if(!o.suits.includes(d.suit))o.suit='blue';o.name=tidy(String(d.name||''));
- const row=e=>e&&e.m>=0&&{i:n(e.i,0,16777215),n:tidy(String(e.n||''))||'Friend',m:n(e.m,0,1e7),l:n(e.l,1,9999),h:Object.hasOwn(HEROES,e.h)?e.h:'rook'};o.board=(Array.isArray(d.board)?d.board:[]).map(row).filter(Boolean).slice(0,100);
+ const row=e=>e&&e.m>=0&&{i:n(e.i,0,16777215),n:tidy(String(e.n||''))||'Friend',m:n(e.m,0,1e7),l:n(e.l,1,9999),r:n(e.r,0,8),h:Object.hasOwn(HEROES,e.h)?e.h:'rook'};o.board=(Array.isArray(d.board)?d.board:[]).map(row).filter(Boolean).slice(0,100);
  o.runs=(Array.isArray(d.runs)?d.runs:[]).filter(q=>q&&q.m>0).map(q=>({m:n(q.m,0,1e7),h:Object.hasOwn(HEROES,q.h)?q.h:'rook',n:n(q.n,0,1e9),d:/^\d{4}-\d\d-\d\d$/.test(q.d)?q.d:''})).slice(0,10);
  const fine=L=>L&&Array.isArray(L.m)&&typeof L.d=='string'&&L.m.every(m=>m&&Object.hasOwn(MIS,m.k)&&m.n>0&&m.p>=0&&m.r>=0);if(!fine(d.day))o.day=null;if(!fine(d.week))o.week=null;o.deals=null;o.open=null;
- o.q=Object.fromEntries(Object.entries(o.q||{}).filter(([k])=>Object.hasOwn(LINES,k)));o.sr=String(d.sr||'').replace(/[^0-3]/g,'1').slice(0,o.lv-1).padEnd(o.lv-1,'1');o.sc=n(d.sc,0,[...o.sr].reduce((a,c)=>a+ +c,0)/10|0);o.fu=Object.fromEntries(Object.keys(d.fu||{}).filter(k=>Object.hasOwn(FUSE,k)).map(k=>[k,1]));o.fail=[0,1].map(i=>n((Array.isArray(d.fail)?d.fail:[])[i],0,9999));o.dr=/^\d{4}-\d\d-\d\d$/.test(d.dr)?d.dr:'';o.st={k:n((d.st||{}).k,0,1e9),b:n((d.st||{}).b,0,1e9),r:n((d.st||{}).r,0,1e9)};return o}
+ o.q=Object.fromEntries(Object.entries(o.q||{}).filter(([k])=>Object.hasOwn(LINES,k)));o.sr=String(d.sr||'').replace(/[^0-3]/g,'1').slice(0,o.lv-1).padEnd(o.lv-1,'1');o.sc=n(d.sc,0,[...o.sr].reduce((a,c)=>a+ +c,0)/10|0);o.fu=Object.fromEntries(Object.keys(d.fu||{}).filter(k=>Object.hasOwn(FUSE,k)).map(k=>[k,1]));o.fail=[0,1].map(i=>n((Array.isArray(d.fail)?d.fail:[])[i],0,9999));o.dr=/^\d{4}-\d\d-\d\d$/.test(d.dr)?d.dr:'';o.st={k:n((d.st||{}).k,0,1e9),b:n((d.st||{}).b,0,1e9),r:n((d.st||{}).r,0,1e9)};o.xp=Number.isFinite(d.xp)&&d.xp>=0?n(d.xp,0,1e8):served(o);o.lang=['ar','en'].includes(d.lang)?d.lang:'';return o}
 async function fromCode(text){const m=/ROADSQUAD\.([pc][\w-]+)\.([0-9a-z]{4})/.exec(String(text).replace(/\s+/g,''));if(!m||sumOf(m[1])!=m[2])return null;
  try{let b=Uint8Array.from(atob(m[1].slice(1).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt());if(m[1][0]=='c')b=await packed(b,false);return sane(JSON.parse(new TextDecoder().decode(b)))}catch(e){return null}}
 async function giveCode(){const t=await toCode(),ok=await toClipboard(t);note=ok?'Copied. Paste it in Settings on the other phone or in the app.':'Copy this code:';copyBox=ok?'':t;sheet('set');$('sheet').querySelector('.note').scrollIntoView({block:'center'});if(!ok){$('copy').focus();$('copy').select()}}
 async function takeCode(){const d=await fromCode($('mvi').value);copyBox='';if(!d){note='That is not a whole progress code. Copy it again and paste all of it.';sheet('set');$('sheet').querySelector('.note').scrollIntoView({block:'center'});return}
  const say=q=>`level ${num(q.lv)}, ${num(q.coins)} coins, ${Object.keys(q.heroes).length} hero${Object.keys(q.heroes).length>1?'es':''}`;
  ask({pic:bust(d.hero||'rook',1),title:'Load this progress?',text:`The code holds ${say(d)}. It replaces what is on this phone now: ${say(P)}.`,yes:'Load it',no:'Keep mine',onNo(){},
-  onYes(){const keep={look:P.look,plain:P.plain};P={...JSON.parse(JSON.stringify(BLANK)),...d,...keep};waiting=null;dayCheck();save();detail();mute();$('sheet').hidden=true;reset();menu('menu');tuneUp();chime();$('res').hidden=false;note2(['Your progress is here.'])}})}
+  onYes(){const keep={look:P.look,plain:P.plain,lang:P.lang};P={...JSON.parse(JSON.stringify(BLANK)),...d,...keep};waiting=null;dayCheck();save();detail();mute();$('sheet').hidden=true;reset();menu('menu');tuneUp();chime();$('res').hidden=false;note2(['Your progress is here.'])}})}
 // the Android app's back button: closes what is open, holds a run, and leaves the game from the title screen
 self.appBack=()=>{if(!$('loot').hidden)$('lok').click();else if(card)answer('onNo');else if(!$('sheet').hidden)$('shut').click();else if(mode=='play'){if(!picking&&!S.over)pause(!paused)}else if(mode!='menu')menu('menu');else location.href='app:exit'};
 // ---- cards that ask one question: a friend's challenge, or a run that was cut off
@@ -1673,7 +2473,7 @@ function cutOffRun(o){waiting=o;const q=o.r,cash=()=>{waiting=null;P.coins+=o.c;
   onNo(){cash();menu('menu');note2([`You got ${num(o.c)} coins`]);$('res').hidden=false}})}
 addEventListener('hashchange',fromLink);
 
-function pause(v){if(mode!='play'||S.over||picking||asking||v==paused)return;paused=v;$('menu').hidden=!v;show(!v,'shop','tools','end','rush');if(v)$('goal').hidden=true;$('play').className=v?'one':'';speedTag();show(false,'share','res');show(v,'quit','opt');show(!v,'abil','gun','perks');if(v){quitAt=0;$('quit').textContent='Quit to main menu';save();headline('Paused');show(false,'path','stars');$('sub').textContent='Your squad is holding position. If you quit, this run ends but you keep its coins.';$('go').textContent='Resume'}}
+function pause(v){if(mode!='play'||S.over||picking||asking||v==paused)return;paused=v;$('menu').hidden=!v;show(!v,'shop','tools','end','rush');if(v)$('goal').hidden=true;$('play').className=v?'one':'';speedTag();show(false,'share','res','rk','ara');show(v,'quit','opt');show(!v,'abil','gun','perks');if(v){quitAt=0;$('quit').textContent='Quit to main menu';save();headline('Paused');show(false,'path','stars');$('sub').textContent='Your squad is holding position. If you quit, this run ends but you keep its coins.';$('go').textContent='Resume'}}
 $('pause').onclick=()=>mode=='play'?pause(!paused):sheet('set',true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause(true);save();AC&&AC.suspend()}else{if(sick<5)peek=peekGap=2;AC&&audio()}});
 const mute=()=>{$('wave').style.display=P.mute?'none':''};
@@ -1751,20 +2551,25 @@ function drill(idle){if(mode=='play'||drilled>=DRILL&&!trial&&!due()){drillS=nul
  soon(drill,100)}
 function inDrill(f){const k=[mode,S,time,shake,lastShot,boomT,P.st,cam.x,cam.f,fogK];dry=true;mode='play';P.st={...P.st};if(drillS)S=drillS;
  try{f()}catch(e){drilled=DRILL;self.drillError=''+e+(e.stack||'')}finally{[mode,S,time,shake,lastShot,boomT,P.st,cam.x,cam.f,fogK]=k;dry=paused=picking=false}}
-function boot(d){load(d);detail();const o=P.open;P.open=null;const whole=o&&o.r&&o.r.n>0&&o.r.t>0;if(whole)waiting=o;else if(o){P.coins+=o.c;P.best=Math.max(P.best,o.m)}dayCheck();if(o&&!whole&&o.c)NEWS.push(`Your interrupted run paid ${num(o.c)} coins`);
+const arabPhone=()=>(navigator.languages||[navigator.language||'']).some(l=>/^ar/i.test(l)),arabLand=()=>{try{return arabPhone()||/Cairo|Riyadh|Dubai|Amman|Baghdad|Beirut|Damascus|Kuwait|Qatar|Bahrain|Muscat|Aden|Khartoum|Tripoli|Tunis|Algiers|Casablanca|Gaza|Hebron|Nouakchott/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)}catch(e){return false}};
+const speakUp=l=>{P.lang=l;speak();arabicFont();save();if(mode=='menu')menu('menu')};
+$('ara').onclick=()=>speakUp('ar');
+function boot(d){load(d);if(!P.lang&&!P.st.r&&P.lv<2&&arabPhone())P.lang='ar';speak(true);detail();const o=P.open;P.open=null;const whole=o&&o.r&&o.r.n>0&&o.r.t>0;if(whole)waiting=o;else if(o){P.coins+=o.c;P.best=Math.max(P.best,o.m)}dayCheck();if(o&&!whole&&o.c)NEWS.push(`Your interrupted run paid ${num(o.c)} coins`);
  // one time only: an update on 29 December cut off endless runs before they could pay out
  if(!P.gift){P.gift=1;if(P.best>=300||P.lv>=5){P.coins+=1500;NEWS.push('1,500 coins for runs the update cut off')}save()}
  reset();mute();menu('menu');if(whole)cutOffRun(o);fromLink();
- if(P.ver<3){if(P.st.r||P.lv>1)ask({pic:crateArt('epic'),title:'Big update',text:`New: a road map with stars and chests, powers that combine, a second chance in a run, and one special road a day. Your ${num(starSum())} levels already count as stars.`,yes:'Show me the map',no:'Later',onYes(){mtab='lv';sheet('map',true)},onNo(){}});P.ver=3;save()}
+ if(!P.lang&&(P.st.r||P.lv>1)&&!P.seen.lang&&arabLand()){P.seen={...P.seen,lang:1};save();ask({pic:badge(rankOf(P.xp)[0],1),title:'اللعبة بالعربية الآن',text:'The whole game can be in Arabic now. You can change it any time in Settings.',yes:'العربية',no:'Stay with English',onYes(){speakUp('ar')},onNo(){speakUp('en')}})}
+ if(P.ver<4){if(P.st.r||P.lv>1){P.seen={...P.seen,door1:1,door2:1};if(mode=='menu')shop(),doors()}if(P.st.r||P.lv>1)ask({pic:badge(rankOf(P.xp)[0],1),title:'Big update',text:`New: much bigger squads, army ranks, commanders that drop powers, and bosses that get angry. For all you have done so far, you start as ${rankName(rankOf(P.xp)[0])}.`,yes:'Show my rank',no:'Later',onYes(){view='m';sheet('rank',true)},onNo(){}});P.ver=4;save()}
  if(self.ROADAPP&&!P.seen.app){P.seen={...P.seen,app:1};save();if(P.lv<2&&!P.coins)ask({pic:bust('rook',1),title:'Played before?',text:'Bring your level, coins and heroes along. In the link version, open Settings and tap Copy my progress code. Then paste it here.',yes:'Paste my code',no:'Start fresh',onYes(){sheet('set',true);$('mvi').scrollIntoView({block:'center'});$('mvi').focus()},onNo(){}})}
  gl?begin():wake(begin)}
+const arabicFont=()=>{if(P.lang=='ar'&&document.fonts)document.fonts.load(`${LB}px "Lalezar"`,'أهلا').then(q=>q.length&&relabel(true)).catch(()=>{})};
 function begin(){initGL();resize();
- if(document.fonts){document.fonts.load(`${LB}px "Lilita One"`).then(q=>q.length&&relabel()).catch(()=>{});document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',relabel)}addEventListener('resize',()=>{resize();fitAll()});
+ if(document.fonts){document.fonts.load(`${LB}px "Lilita One"`).then(q=>q.length&&relabel()).catch(()=>{});arabicFont();document.fonts.addEventListener&&document.fonts.addEventListener('loadingdone',relabel)}addEventListener('resize',()=>{resize();fitAll()});
  setTimeout(tuneUp,900);setTimeout(()=>{if(mode=='play')return;if(!P.mute||P.tunes)ear();setTimeout(()=>warm(),300)},350);
  // a preview scene behind the title
  if(mode=='menu'){S.items.push({kind:'gate',x:LANE,z:-17,v:12,step:9e9,acc:0,hit:0});for(let i=0;i<9;i++)foe('walker',lane(-1,3.6),-15-i*2.2);S.foes.length=6;foe('slime',-3.2,-12);foe('goblin',2.6,-24);foe('bomber',-1.4,-14);foe('shield',-2.6,-17);foe('brute',-1.6,-20);S.foes.forEach(f=>f.v=0);S.items.length=1;}
  requestAnimationFrame(frame)}
-self.game={fitAll,pickNow:()=>pick(),strength,lead,suits,WANT,FUSE,MATE,dayRoad,setStars,starSum,chestsDue,combine,fused,offer,down,get asking(){return asking},get clarity(){return{drilled,drillError:self.drillError,look:P.look,part:RW/cv.width,trial,trials,level,fixed,DPR,sick,asks,plain:P.plain,shadow:gfx.shadow,drawn:mesh.map(m=>m.c)}},pace,detail,toCode,fromCode,sane,get S(){return S},bump,claim,deals,dealPrice,crack,loot,roll,LINES,WEEK,SUITS,BUNDLES,speed,topSpeed,weekOf,price,get waiting(){return waiting},get card(){return card},save,get P(){return P},get mode(){return mode},step,start,ability,chips,cost,sheet,render,hud,reset,menu,pause,dayCheck,track,today,before,pack,unpack,merge,incoming,invite,fromLink,tidy,bake,LOOPS,foe,item,bossStep,look,get theme(){return theme},GUNS,PERKS,HEROES,ITEMS,MIS,BOSSES,TWISTS,frame};
+self.game={fitAll,T,lost,arabic,speakUp,LORE,TWISTS,BOSSES,BOSSTIP,TEMPER,GUNS,THEMES,SUITS,BUNDLES,GRADES,TIER,reach,crew,muster,bigOf,rage,first,rise,finish,strike,grant,rankOf,rankName,points,badge,doors,rankCard,pickNow:()=>pick(),strength,lead,suits,WANT,FUSE,MATE,dayRoad,setStars,starSum,chestsDue,combine,fused,offer,down,get asking(){return asking},get clarity(){return{drilled,drillError:self.drillError,look:P.look,part:RW/cv.width,trial,trials,level,fixed,DPR,sick,asks,plain:P.plain,shadow:gfx.shadow,drawn:mesh.map(m=>m.c)}},pace,detail,toCode,fromCode,sane,get S(){return S},bump,claim,deals,dealPrice,crack,loot,roll,LINES,WEEK,SUITS,BUNDLES,speed,topSpeed,weekOf,price,get waiting(){return waiting},get card(){return card},save,get P(){return P},get mode(){return mode},step,start,ability,chips,cost,sheet,render,hud,reset,menu,pause,dayCheck,track,today,before,pack,unpack,merge,incoming,invite,fromLink,tidy,bake,LOOPS,foe,item,bossStep,look,get theme(){return theme},GUNS,PERKS,HEROES,ITEMS,MIS,BOSSES,TWISTS,frame};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 }
 </script>

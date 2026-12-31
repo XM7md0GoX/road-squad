@@ -41,3 +41,4 @@ The tools need Python 3 with `cryptography`, `fonttools` and `pillow`. `source/a
 ## Lettering
 
 Lilita One, Copyright (c) 2011 Juan Montoreano, with Reserved Font Name "Lilita", under the SIL Open Font License 1.1 (`source/app/OFL.txt`).
+Lalezar, Copyright 2015 The Lalezar Project Authors (https://github.com/BornaIz/Lalezar), under the SIL Open Font License 1.1 (`source/app/OFL-Lalezar.txt`). The app carries only its Arabic letters.

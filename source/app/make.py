@@ -9,7 +9,12 @@ PKG='com.roadsquad.game';KEY,PASS=os.environ.get('ROADSQUAD_KEY','roadsquad-sign
 HERE=os.path.dirname(os.path.abspath(__file__));near=lambda f:open(os.path.join(HERE,f),encoding='utf8').read()
 def lettering(): # Lilita One, unchanged, only packed as WOFF, so it is there without internet
     f=TTFont(os.path.join(HERE,'LilitaOne-Regular.ttf'),recalcBBoxes=False,recalcTimestamp=False);f.flavor='woff';o=io.BytesIO();f.save(o)
-    return '<style>/* Lilita One, Copyright (c) 2011 Juan Montoreano, with Reserved Font Name Lilita. SIL Open Font License 1.1, https://openfontlicense.org */\n@font-face{font-family:"Lilita One";font-display:block;src:url(data:font/woff;base64,'+base64.b64encode(o.getvalue()).decode()+') format("woff")}</style>'
+    return '<style>/* Lilita One, Copyright (c) 2011 Juan Montoreano, with Reserved Font Name Lilita. SIL Open Font License 1.1, https://openfontlicense.org */\n@font-face{font-family:"Lilita One";font-display:block;src:url(data:font/woff;base64,'+base64.b64encode(o.getvalue()).decode()+') format("woff")}</style>'+arabic()
+def arabic(): # Lalezar, only its Arabic letters
+    from fontTools import subset
+    o=subset.Options();o.layout_features=['init','medi','fina','isol','rlig','liga','calt','ccmp','locl','mark','mkmk','kern'];o.hinting=False;o.glyph_names=False;o.notdef_outline=True;o.name_IDs=[0,1,2,3,4,5,6,13,14];o.recalc_timestamp=False
+    f=subset.load_font(os.path.join(HERE,'Lalezar-Regular.ttf'),o);s=subset.Subsetter(o);s.populate(unicodes=range(0x600,0x700));s.subset(f);f.flavor='woff';b=io.BytesIO();f.save(b)
+    return '\n<style>/* Lalezar, Copyright 2015 The Lalezar Project Authors (https://github.com/BornaIz/Lalezar), Arabic letters only. SIL Open Font License 1.1, https://openfontlicense.org */\n@font-face{font-family:"Lalezar";font-display:block;src:url(data:font/woff;base64,'+base64.b64encode(b.getvalue()).decode()+') format("woff")}</style>'
 def mark(t): # the same fingerprint as in updates.js
     u=t.encode('utf-16-le');M=0xffffffff;im=lambda x,y:x*y&M;x,y=0xdeadbeef,0x41c6ce57
     for i in range(0,len(u),2):c=u[i]|u[i+1]<<8;x=im(x^c,2654435761);y=im(y^c,1597334677)
@@ -23,7 +28,7 @@ def page(src,v,where=None):
     s=open(src,encoding='utf8').read()
     def r(a,b):
         nonlocal s;assert s.count(a)==1,(s.count(a),a[:60]);s=s.replace(a,b)
-    r('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">',f"<script>self.ROADAPP=1;self.ROADV={v};try{{const t=JSON.parse(localStorage.getItem('roadsquad-app')).top;if(t>0)document.documentElement.style.setProperty('--sa',t/devicePixelRatio+'px')}}catch(e){{}}"+(f';self.ROADSRC="{where}"' if where else '')+'</script>\n'+lettering())
+    r('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Lalezar&display=swap">',f"<script>self.ROADAPP=1;self.ROADV={v};try{{const t=JSON.parse(localStorage.getItem('roadsquad-app')).top;if(t>0)document.documentElement.style.setProperty('--sa',t/devicePixelRatio+'px')}}catch(e){{}}"+(f';self.ROADSRC="{where}"' if where else '')+'</script>\n'+lettering())
     s=re.sub(r'<meta name="claude:search"[^>]*>\n','',s,count=1)
     r('initial-scale=1,user-scalable=no"','initial-scale=1,user-scalable=no,viewport-fit=cover"')
     r('<button id="mvl">Load</button></div>`)]};','<button id="mvl">Load</button></div>`)+ROADNOTE()]};')
