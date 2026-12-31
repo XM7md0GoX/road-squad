@@ -132,8 +132,23 @@ def main():
     # 10. a big crowd, then everything in Arabic
     p.js("(()=>{const S=game.S;S.picks=99;self.__crowd=setInterval(()=>{if(game.mode=='play'){game.S.n=160;game.S.over=0}},60)})()");time.sleep(7);road(p,'crowd');say('crowd:',p.js("[game.S.men.length,game.clarity.level,JSON.stringify(game.P.look)].join(' ')"));p.js("clearInterval(self.__crowd)")
     p.js("(()=>{const P=game.P;P.lv=12;P.st.r=30;P.seen={...P.seen,door1:1,door2:1,lang:1};game.menu('menu');game.speakUp('ar')})()");time.sleep(3);shot('arabic-title');ok('the title is in Arabic',p.js("document.documentElement.dir=='rtl'&&!/[a-z]{3}/i.test(document.getElementById('menu').innerText)"),p.js("document.getElementById('menu').innerText"));ok('with its own letters',p.js("document.fonts.check('20px Lalezar','\u0641')"))
-    p.js("(()=>{game.start();game.S.picks=99;game.S.n=60})()");time.sleep(2);shot('arabic-start');time.sleep(3);p.js("game.grant('drone')");time.sleep(1);road(p,'arabic-run');p.js("game.sheet('rank',true)");time.sleep(2);shot('arabic-ranks');p.js("document.getElementById('shut').click()");say('page errors:',p.errs[:10]);say(re.sub(r'\n\s*\n','\n',sh('dumpsys meminfo',PKG))[:900])
-try:main()
+    p.js("(()=>{game.start();game.S.picks=99;game.S.n=60})()");time.sleep(2);shot('arabic-start');time.sleep(3);p.js("game.grant('drone')");time.sleep(1);road(p,'arabic-run');p.js("game.sheet('rank',true)");time.sleep(2);shot('arabic-ranks');p.js("document.getElementById('shut').click()");
+    # 11. the new places with their bosses, the stall on the endless road, an elite level
+    p.js("(()=>{const P=game.P;P.lv=24;P.sr='3'.repeat(23);P.coins=5000;game.speakUp('en');game.menu('menu')})()");time.sleep(1)
+    for lv,kind in((11,8),(14,9),(17,10),(20,11)):
+        p.js("(()=>{clearInterval(self.__c);game.start(false,false,%d);const S=game.S;S.picks=99;S.cap=1;S.t=S.len-2;self.__c=setInterval(()=>{if(game.mode!='play')return;const S=game.S;S.n=90;S.over=0;if(S.boss)S.boss.hp=Math.max(S.boss.hp,S.boss.max*.6)},60)})()"%lv);time.sleep(12);road(p,'level-%d'%lv);ok('level %d has its own boss'%lv,p.js("game.S.boss?game.S.boss.kind:-1")==kind,p.js("game.S.boss?game.S.boss.kind:-1"));p.js("(()=>{clearInterval(self.__c);game.menu('menu')})()");time.sleep(.5)
+    p.js("(()=>{game.start(true);const S=game.S;S.picks=99;S.n=S.top=80;S.stage=2;S.stall={z:-44,s:1,done:false}})()");time.sleep(2);road(p,'stall');ok('the stall opens its card',p.until("!document.getElementById('pick').hidden&&document.getElementById('pt').textContent=='Roadside stall'",25));time.sleep(1);shot('stall-card');p.js("document.getElementById('card1').click()");ok('and sells soldiers',p.js("document.getElementById('pick').hidden&&game.S.n>80"),p.js("game.S.n"))
+    p.js("(()=>{game.menu('menu');game.sheet('map',true);document.querySelector('[data-mt=lv]').click()})()");time.sleep(1);shot('map');p.js("document.querySelector('[data-play=\"5\"]').click()");time.sleep(1);shot('elite-card');p.tap('#de',"game.mode=='play'&&game.S.el==1");time.sleep(5);road(p,'elite-level');ok('the elite level runs',p.js("game.S.el==1&&game.S.lv==5"))
+    say('page errors:',p.errs[:10]);say(re.sub(r'\n\s*\n','\n',sh('dumpsys meminfo',PKG))[:900])
+def google(): # Google's services update themselves on a fresh virtual phone, and Android then stops every app that uses their fonts
+    return any(PKG in l and 'in dying proc com.google.android.gms' in l for l in sh('logcat','-d').split('\n'))
+def careful():
+    for k in range(3):
+        try:return main()
+        except Exception:
+            if k>1 or not google():raise
+            say("Google's services stopped the app. Starting over");score[:]=[0,0];sh('logcat','-c');time.sleep(20);adb('uninstall',PKG)
+try:careful()
 except Exception as e:
     import traceback;traceback.print_exc();score[1]+=1
     try:shot('stopped-here');say(front())
