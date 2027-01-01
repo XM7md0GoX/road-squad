@@ -1,0 +1,192 @@
+01-01 04:25:47.469 D/AndroidRuntime(  308): >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+01-01 04:25:47.537 I/AndroidRuntime(  308): Using default boot image
+01-01 04:25:47.537 I/AndroidRuntime(  308): Leaving lock profiling enabled
+01-01 04:25:47.608 D/AndroidRuntime(  312): >>>>>> START com.android.internal.os.ZygoteInit uid 0 <<<<<<
+01-01 04:25:47.708 I/AndroidRuntime(  312): Using default boot image
+01-01 04:25:47.708 I/AndroidRuntime(  312): Leaving lock profiling enabled
+01-01 04:25:49.174 I/SystemConfig(  523): Reading permissions from /system/etc/permissions/android.software.webview.xml
+01-01 04:25:50.780 I/PackageManager(  523): /product/overlay/GoogleWebViewOverlay.apk changed; collecting certs
+01-01 04:25:51.084 I/PackageManager(  523): /product/app/WebViewGoogle changed; collecting certs
+01-01 04:25:51.490 I/SystemServerTiming(  523): StartWebViewUpdateService
+01-01 04:25:51.490 I/SystemServiceManager(  523): Starting com.android.server.webkit.WebViewUpdateService
+01-01 04:25:51.491 D/SystemServerTiming(  523): StartWebViewUpdateService took to complete: 1ms
+01-01 04:25:52.610 I/SystemServerTiming(  523): OnBootPhase_480_com.android.server.webkit.WebViewUpdateService
+01-01 04:25:52.610 D/SystemServerTiming(  523): OnBootPhase_480_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+01-01 04:25:52.626 I/SystemServerTiming(  523): OnBootPhase_500_com.android.server.webkit.WebViewUpdateService
+01-01 04:25:52.626 D/SystemServerTiming(  523): OnBootPhase_500_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+01-01 04:25:52.764 I/SystemServerTiming(  523): OnBootPhase_520_com.android.server.webkit.WebViewUpdateService
+01-01 04:25:52.764 D/SystemServerTiming(  523): OnBootPhase_520_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+01-01 04:25:52.774 I/SystemServerTiming(  523): OnBootPhase_550_com.android.server.webkit.WebViewUpdateService
+01-01 04:25:52.774 D/SystemServerTiming(  523): OnBootPhase_550_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+01-01 04:25:52.915 I/SystemServerTimingAsync(  523): InitThreadPoolExec:WebViewFactoryPreparation
+01-01 04:25:52.915 D/SystemServerInitThreadPool(  523): Started executing WebViewFactoryPreparation
+01-01 04:25:52.915 I/SystemServer(  523): WebViewFactoryPreparation
+01-01 04:25:52.915 I/SystemServerTimingAsync(  523): WebViewFactoryPreparation
+01-01 04:25:52.915 I/WebViewUpdateServiceImpl(  523): One-time migration: enabling com.google.android.webview
+01-01 04:25:52.930 D/SystemServerTimingAsync(  523): WebViewFactoryPreparation took to complete: 15ms
+01-01 04:25:52.930 D/SystemServerInitThreadPool(  523): Finished executing WebViewFactoryPreparation
+01-01 04:25:52.930 D/SystemServerTimingAsync(  523): InitThreadPoolExec:WebViewFactoryPreparation took to complete: 15ms
+01-01 04:25:52.944 I/ActivityManager(  523): Start proc 902:WebViewLoader-x86/1037 [android.webkit.WebViewLibraryLoader$RelroFileCreator] for null
+01-01 04:25:52.944 W/WebViewLoader-(  902): Unexpected CPU variant for X86 using defaults: x86_64
+01-01 04:25:52.949 W/WebViewLoader-(  917): Unexpected CPU variant for X86 using defaults: x86_64
+01-01 04:25:52.951 I/ActivityManager(  523): Start proc 917:WebViewLoader-x86_64/1037 [android.webkit.WebViewLibraryLoader$RelroFileCreator] for null
+01-01 04:25:52.956 I/SystemServerTiming(  523): OnBootPhase_600_com.android.server.webkit.WebViewUpdateService
+01-01 04:25:52.956 D/SystemServerTiming(  523): OnBootPhase_600_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+01-01 04:25:52.960 V/WebViewLibraryLoader(  917): RelroFileCreator (64bit = true), package: com.google.android.webview library: libmonochrome.so
+01-01 04:25:52.963 V/WebViewLibraryLoader(  902): RelroFileCreator (64bit = false), package: com.google.android.webview library: libmonochrome.so
+01-01 04:25:52.963 I/WebViewLoader-(  917): The ClassLoaderContext is a special shared library.
+01-01 04:25:52.964 D/nativeloader(  917): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86_64:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86_64:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+01-01 04:25:52.964 D/NavigationModeController(  758):     /product/overlay/GoogleWebViewOverlay.apk
+01-01 04:25:52.964 I/WebViewLoader-(  917): The ClassLoaderContext is a special shared library.
+01-01 04:25:52.965 D/nativeloader(  917): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86_64:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86_64:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+01-01 04:25:52.967 I/WebViewLoader-(  902): The ClassLoaderContext is a special shared library.
+01-01 04:25:52.967 D/nativeloader(  902): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86:/product/lib:/system/product/lib
+01-01 04:25:52.968 I/WebViewLoader-(  902): The ClassLoaderContext is a special shared library.
+01-01 04:25:52.974 D/nativeloader(  902): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86:/product/lib:/system/product/lib
+01-01 04:25:53.000 I/WebViewLoader-(  902): System.exit called, status: 0
+01-01 04:25:53.000 I/AndroidRuntime(  902): VM exiting with result code 0, cleanup skipped.
+01-01 04:25:53.003 I/ActivityManager(  523): Process WebViewLoader-x86 (pid 902) has died: psvc PER 
+01-01 04:25:53.010 I/WebViewLoader-(  917): System.exit called, status: 0
+01-01 04:25:53.010 I/AndroidRuntime(  917): VM exiting with result code 0, cleanup skipped.
+01-01 04:25:53.014 I/ActivityManager(  523): Process WebViewLoader-x86_64 (pid 917) has died: psvc PER 
+01-01 04:25:53.016 I/WebViewZygoteInit(  984): Starting WebViewZygoteInit
+01-01 04:25:53.053 I/SystemServerTiming(  523): ssm.onStartUser-0_com.android.server.webkit.WebViewUpdateService
+01-01 04:25:53.053 D/SystemServerTiming(  523): ssm.onStartUser-0_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+01-01 04:25:53.056 V/StorageManagerService(  523): Package com.google.android.overlay.googlewebview does not have legacy storage
+01-01 04:25:53.057 V/StorageManagerService(  523): Package com.google.android.webview does not have legacy storage
+01-01 04:25:53.064 I/WebViewZygoteInit(  984): Beginning application preload for com.google.android.webview
+01-01 04:25:53.065 I/webview_zygote(  984): The ClassLoaderContext is a special shared library.
+01-01 04:25:53.065 D/nativeloader(  984): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86:/product/lib:/system/product/lib
+01-01 04:25:53.066 I/webview_zygote(  984): The ClassLoaderContext is a special shared library.
+01-01 04:25:53.066 D/nativeloader(  984): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86:/product/lib:/system/product/lib
+01-01 04:25:53.077 I/WebViewZygoteInit(  984): Application preload done
+01-01 04:25:56.222 I/ActivityManagerTiming(  523): OnBootPhase_1000_com.android.server.webkit.WebViewUpdateService
+01-01 04:25:56.222 D/ActivityManagerTiming(  523): OnBootPhase_1000_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+01-01 04:25:57.277 I/SystemServerTimingAsync(  523): ssm.onUnlockingUser-0_com.android.server.webkit.WebViewUpdateService
+01-01 04:25:57.277 D/SystemServerTimingAsync(  523): ssm.onUnlockingUser-0_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+01-01 04:26:02.998 I/WebViewFactory( 2110): Loading com.google.android.webview version 83.0.4103.106 (code 410410686)
+01-01 04:26:03.000 D/nativeloader( 2110): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86:/product/lib:/system/product/lib
+01-01 04:26:03.001 D/nativeloader( 2110): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86:/product/lib:/system/product/lib
+01-01 04:26:03.071 I/ActivityManager(  523): Start proc 2977:com.google.android.webview:webview_service/u0a144 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+01-01 04:26:03.078 W/webview_servic( 2977): Unexpected CPU variant for X86 using defaults: x86_64
+01-01 04:26:03.115 I/webview_servic( 2977): The ClassLoaderContext is a special shared library.
+01-01 04:26:03.115 D/nativeloader( 2977): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86:/product/lib:/system/product/lib
+01-01 04:26:03.116 I/webview_servic( 2977): The ClassLoaderContext is a special shared library.
+01-01 04:26:03.116 D/nativeloader( 2977): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86:/product/lib:/system/product/lib
+01-01 04:26:04.343 D/NavigationModeController(  758):     /product/overlay/GoogleWebViewOverlay.apk
+01-01 04:26:05.068 D/NavigationModeController(  758):     /product/overlay/GoogleWebViewOverlay.apk
+01-01 04:26:06.251 D/AndroidRuntime( 3180): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 04:26:06.253 I/AndroidRuntime( 3180): Using default boot image
+01-01 04:26:06.253 I/AndroidRuntime( 3180): Leaving lock profiling enabled
+01-01 04:26:06.494 D/AndroidRuntime( 3180): Calling main entry com.android.commands.input.Input
+01-01 04:26:06.640 D/AndroidRuntime( 3180): Shutting down VM
+01-01 04:26:06.912 D/NavigationModeController(  758):     /product/overlay/GoogleWebViewOverlay.apk
+01-01 04:26:07.697 D/AndroidRuntime( 3210): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 04:26:07.699 I/AndroidRuntime( 3210): Using default boot image
+01-01 04:26:07.699 I/AndroidRuntime( 3210): Leaving lock profiling enabled
+01-01 04:26:07.869 D/AndroidRuntime( 3210): Calling main entry com.android.commands.svc.Svc
+01-01 04:26:07.870 D/AndroidRuntime( 3210): Shutting down VM
+01-01 04:26:11.778 I/SystemServerTimingAsync(  523): ssm.onUnlockedUser-0_com.android.server.webkit.WebViewUpdateService
+01-01 04:26:11.778 D/SystemServerTimingAsync(  523): ssm.onUnlockedUser-0_com.android.server.webkit.WebViewUpdateService took to complete: 0ms
+01-01 04:26:14.235 I/PackageDexOptimizer(  523): Running dexopt (dexoptNeeded=1) on: /data/app/~~ChwwL5u2xP0A57uPScTnxg==/com.roadsquad.game-GnawxSsg_WCB4UyvL4IsWQ==/base.apk pkg=com.roadsquad.game isa=x86_64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~ChwwL5u2xP0A57uPScTnxg==/com.roadsquad.game-GnawxSsg_WCB4UyvL4IsWQ==/oat classLoaderContext=PCL[]{}
+01-01 04:26:14.267 V/installd(  452): DexInv: --- BEGIN '/data/app/~~ChwwL5u2xP0A57uPScTnxg==/com.roadsquad.game-GnawxSsg_WCB4UyvL4IsWQ==/base.apk' ---
+01-01 04:26:14.786 I/dex2oat32( 4036): /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=speed-profile --classpath-dir=/data/app/~~ChwwL5u2xP0A57uPScTnxg==/com.roadsquad.game-GnawxSsg_WCB4UyvL4IsWQ== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=install
+01-01 04:26:15.338 I/ActivityManager(  523): Killing 2977:com.google.android.webview:webview_service/u0a144 (adj 985): empty #17
+01-01 04:26:15.763 V/installd(  452): DexInv: --- END '/data/app/~~ChwwL5u2xP0A57uPScTnxg==/com.roadsquad.game-GnawxSsg_WCB4UyvL4IsWQ==/base.apk' (success) ---
+01-01 04:26:15.773 V/BackupManagerService(  523): [UserID:0] restoreAtInstall pkg=com.roadsquad.game token=1 restoreSet=0
+01-01 04:26:15.984 I/ActivityTaskManager(  523): START u0 {flg=0x10000000 cmp=com.roadsquad.game/.Main} from uid 2000
+01-01 04:26:16.161 I/ActivityManager(  523): Start proc 4147:com.roadsquad.game/u0a167 for pre-top-activity {com.roadsquad.game/com.roadsquad.game.Main}
+01-01 04:26:16.168 W/.roadsquad.gam( 4147): Unexpected CPU variant for X86 using defaults: x86_64
+01-01 04:26:16.181 I/GsaVoiceInteractionSrv( 1783): O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.roadsquad.game flg=0x4000010 (has extras) }
+01-01 04:26:16.186 D/AvrcpMediaPlayerList(  736): Name of package changed: com.roadsquad.game
+01-01 04:26:16.186 I/MediaProvider( 1748): Invalidating LocalCallingIdentity cache for package com.roadsquad.game. Reason: package android.intent.action.PACKAGE_ADDED
+01-01 04:26:16.306 I/WebViewFactory( 4147): Loading com.google.android.webview version 83.0.4103.106 (code 410410686)
+01-01 04:26:16.310 I/.roadsquad.gam( 4147): The ClassLoaderContext is a special shared library.
+01-01 04:26:16.311 D/nativeloader( 4147): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86_64:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86_64:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+01-01 04:26:16.315 I/.roadsquad.gam( 4147): The ClassLoaderContext is a special shared library.
+01-01 04:26:16.315 D/nativeloader( 4147): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86_64:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86_64:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+01-01 04:26:16.479 W/webview_servic( 4191): Unexpected CPU variant for X86 using defaults: x86_64
+01-01 04:26:16.480 I/ActivityManager(  523): Start proc 4191:com.google.android.webview:webview_service/u0a144 for service {com.google.android.webview/org.chromium.android_webview.services.VariationsSeedServer}
+01-01 04:26:16.506 I/webview_servic( 4191): The ClassLoaderContext is a special shared library.
+01-01 04:26:16.507 D/nativeloader( 4191): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86:/product/lib:/system/product/lib
+01-01 04:26:16.513 E/chromium( 4147): [ERROR:filesystem_posix.cc(62)] mkdir /data/user/0/com.roadsquad.game/cache/WebView/Crashpad: No such file or directory (2)
+01-01 04:26:16.529 I/TetheringManager( 4147): registerTetheringEventCallback:com.roadsquad.game
+01-01 04:26:16.541 I/ActivityManager(  523): Start proc 4214:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai9000 for  {com.roadsquad.game/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 04:26:16.551 I/webview_servic( 4191): The ClassLoaderContext is a special shared library.
+01-01 04:26:16.551 D/nativeloader( 4191): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86:/product/lib:/system/product/lib
+01-01 04:26:16.616 W/chromium( 4147): [WARNING:dns_config_service_posix.cc(341)] Failed to read DnsConfig.
+01-01 04:26:17.130 D/AvrcpMediaPlayerList(  736): Name of package changed: com.roadsquad.game
+01-01 04:26:17.754 W/GCM     ( 1219): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.roadsquad.game flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+01-01 04:26:17.754 W/GCM     ( 1219): Unexpected forwarded intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.roadsquad.game flg=0x4000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) }
+01-01 04:26:18.275 I/ChromeSync( 1401): [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.roadsquad.game flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+01-01 04:26:18.277 I/FontsPackageChangeOp( 1401): Package com.roadsquad.game has no metadata
+01-01 04:26:18.303 I/.roadsquad.gam( 4147): Background young concurrent copying GC freed 34912(1852KB) AllocSpace objects, 6(184KB) LOS objects, 91% free, 2406KB/26MB, paused 93us total 102.983ms
+01-01 04:26:18.395 I/ChromeSync( 1401): [Persistence,AffiliationManager] One of affiliation or grouping data for android://d4GhNpqI7kc6ey7DD4v4GktoZvom0CxvCGky9wLgWkTxkU9e4AWA4OelQ6JFJXmGOdnxMRZdwPdOOBK-LkKu1w==@com.roadsquad.game/ was not found. Marking affiliation data as stale...
+01-01 04:26:18.404 I/Fitness ( 1219): OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.roadsquad.game flg=0x5000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+01-01 04:26:18.532 D/ArtManagerInternalImpl(  523): /data/misc/iorapd/com.roadsquad.game/2/com.roadsquad.game.Main/compiled_traces/compiled_trace.pb doesn't exist
+01-01 04:26:18.532 I/ActivityTaskManager(  523): Displayed com.roadsquad.game/.Main: +1s324ms
+01-01 04:26:19.965 I/ActivityManager(  523): Start proc 4754:com.android.chrome/u0a131 for service {com.android.chrome/org.chromium.chrome.browser.customtabs.CustomTabsConnectionService}
+01-01 04:26:20.847 I/anhw    ( 1219): Scheduling Phenotype for a PhenotypeSyncImmediately(6, org.chromium.net.cronet) one off with window [1, 2] in seconds [CONTEXT service_id=51 ]
+01-01 04:26:21.127 I/ActivityManager(  523): Killing 4191:com.google.android.webview:webview_service/u0a144 (adj 985): empty #17
+01-01 04:26:23.489 W/BroadcastQueue(  523): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.roadsquad.game flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+01-01 04:26:23.489 W/BroadcastQueue(  523): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.roadsquad.game flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+01-01 04:26:23.489 W/BroadcastQueue(  523): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.roadsquad.game flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+01-01 04:26:23.489 W/BroadcastQueue(  523): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.roadsquad.game flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+01-01 04:26:23.489 W/BroadcastQueue(  523): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.roadsquad.game flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+01-01 04:26:23.489 W/BroadcastQueue(  523): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.roadsquad.game flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+01-01 04:26:24.619 I/Fitness ( 1219): OnPackageChangedOperation got intent: Intent { act=android.intent.action.PACKAGE_CHANGED dat=package:com.roadsquad.game flg=0x5000010 cmp=com.google.android.gms/.chimera.PersistentIntentOperationService (has extras) } [CONTEXT service_id=17 ]
+01-01 04:26:30.231 D/AndroidRuntime( 5795): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+01-01 04:26:30.247 I/AndroidRuntime( 5795): Using default boot image
+01-01 04:26:30.247 I/AndroidRuntime( 5795): Leaving lock profiling enabled
+01-01 04:26:30.450 D/AndroidRuntime( 5795): Calling main entry com.android.commands.input.Input
+01-01 04:26:30.456 D/AndroidRuntime( 5795): Shutting down VM
+01-01 04:26:31.041 W/ActivityTaskManager(  523): Activity top resumed state loss timeout for ActivityRecord{d7dbd21 u0 com.roadsquad.game/.Main t9}
+01-01 04:26:39.975 I/ActivityManager(  523): Force stopping com.roadsquad.game appid=10167 user=0: from pid 6002
+01-01 04:26:39.975 I/ActivityManager(  523): Killing 4147:com.roadsquad.game/u0a167 (adj 700): stop com.roadsquad.game due to from pid 6002
+01-01 04:26:39.976 W/ActivityTaskManager(  523): Force removing ActivityRecord{d7dbd21 u0 com.roadsquad.game/.Main t9 f}}: app died, no saved state
+01-01 04:26:39.977 I/AndroidRuntime( 4214): VM exiting with result code 0, cleanup skipped.
+01-01 04:26:39.982 I/ActivityManager(  523): Killing 4214:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a167i0 (adj 0): isolated not needed
+01-01 04:26:41.028 I/ActivityManager(  523): Force stopping com.roadsquad.game appid=10167 user=-1: installPackageLI
+01-01 04:26:41.028 I/PackageManager(  523): Update package com.roadsquad.game code path from /data/app/~~ChwwL5u2xP0A57uPScTnxg==/com.roadsquad.game-GnawxSsg_WCB4UyvL4IsWQ== to /data/app/~~ZlPiuSgFyIU9dubXV8C2Jw==/com.roadsquad.game-vAez_TkJPL6yeEMEIn9nkw==; Retain data and using new
+01-01 04:26:41.028 I/PackageManager(  523): Update package com.roadsquad.game resource path from /data/app/~~ChwwL5u2xP0A57uPScTnxg==/com.roadsquad.game-GnawxSsg_WCB4UyvL4IsWQ== to /data/app/~~ZlPiuSgFyIU9dubXV8C2Jw==/com.roadsquad.game-vAez_TkJPL6yeEMEIn9nkw==; Retain data and using new
+01-01 04:26:41.039 I/PackageDexOptimizer(  523): Running dexopt (dexoptNeeded=1) on: /data/app/~~ZlPiuSgFyIU9dubXV8C2Jw==/com.roadsquad.game-vAez_TkJPL6yeEMEIn9nkw==/base.apk pkg=com.roadsquad.game isa=x86_64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~ZlPiuSgFyIU9dubXV8C2Jw==/com.roadsquad.game-vAez_TkJPL6yeEMEIn9nkw==/oat classLoaderContext=PCL[]{}
+01-01 04:26:41.039 V/installd(  452): DexInv: --- BEGIN '/data/app/~~ZlPiuSgFyIU9dubXV8C2Jw==/com.roadsquad.game-vAez_TkJPL6yeEMEIn9nkw==/base.apk' ---
+01-01 04:26:41.048 I/dex2oat32( 6011): /apex/com.android.art/bin/dex2oat32 --input-vdex-fd=-1 --output-vdex-fd=9 --updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt --resolve-startup-const-strings=true --max-image-block-size=524288 --compiler-filter=speed-profile --classpath-dir=/data/app/~~ZlPiuSgFyIU9dubXV8C2Jw==/com.roadsquad.game-vAez_TkJPL6yeEMEIn9nkw== --class-loader-context=PCL[]{} --generate-mini-debug-info --compact-dex-level=none --compilation-reason=install
+01-01 04:26:41.069 V/installd(  452): DexInv: --- END '/data/app/~~ZlPiuSgFyIU9dubXV8C2Jw==/com.roadsquad.game-vAez_TkJPL6yeEMEIn9nkw==/base.apk' (success) ---
+01-01 04:26:41.072 I/ActivityManager(  523): Force stopping com.roadsquad.game appid=10167 user=0: pkg removed
+01-01 04:26:41.082 I/MediaProvider( 1748): Invalidating LocalCallingIdentity cache for package com.roadsquad.game. Reason: package android.intent.action.PACKAGE_REMOVED
+01-01 04:26:41.082 W/BroadcastQueue(  523): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.roadsquad.game flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+01-01 04:26:41.082 W/BroadcastQueue(  523): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.roadsquad.game flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+01-01 04:26:41.083 W/BroadcastQueue(  523): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.roadsquad.game flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+01-01 04:26:41.086 I/GsaVoiceInteractionSrv( 1783): O received Intent { act=android.intent.action.PACKAGE_REMOVED dat=package:com.roadsquad.game flg=0x4000010 (has extras) }
+01-01 04:26:41.097 I/MediaProvider( 1748): Invalidating LocalCallingIdentity cache for package com.roadsquad.game. Reason: package android.intent.action.PACKAGE_ADDED
+01-01 04:26:41.098 W/BroadcastQueue(  523): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.roadsquad.game flg=0x4000010 (has extras) } to com.google.android.packageinstaller/com.android.packageinstaller.PackageInstalledReceiver
+01-01 04:26:41.098 W/BroadcastQueue(  523): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.roadsquad.game flg=0x4000010 (has extras) } to com.google.android.gms/.games.chimera.GamesSystemBroadcastReceiverProxy
+01-01 04:26:41.098 W/BroadcastQueue(  523): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.roadsquad.game flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+01-01 04:26:41.098 W/BroadcastQueue(  523): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.roadsquad.game flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+01-01 04:26:41.099 W/BroadcastQueue(  523): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.roadsquad.game flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+01-01 04:26:41.100 D/AvrcpMediaPlayerList(  736): Name of package changed: com.roadsquad.game
+01-01 04:26:41.102 I/GsaVoiceInteractionSrv( 1783): O received Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.roadsquad.game flg=0x4000010 (has extras) }
+01-01 04:26:41.103 I/GsaVoiceInteractionSrv( 1783): O received Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.roadsquad.game flg=0x4000010 (has extras) }
+01-01 04:26:41.113 W/BroadcastQueue(  523): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.roadsquad.game flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+01-01 04:26:41.114 W/BroadcastQueue(  523): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.roadsquad.game flg=0x4000010 (has extras) } to com.google.android.gms/.gass.chimera.PackageChangeBroadcastReceiver
+01-01 04:26:41.123 W/BroadcastQueue(  523): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.roadsquad.game flg=0x4000010 (has extras) } to com.google.android.gms/.chimera.GmsIntentOperationService$PersistentTrustedReceiver
+01-01 04:26:41.123 W/BroadcastQueue(  523): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.roadsquad.game flg=0x4000010 (has extras) } to com.google.android.googlequicksearchbox/com.google.android.apps.gsa.googlequicksearchbox.GelStubAppWatcher
+01-01 04:26:41.123 I/ActivityTaskManager(  523): START u0 {flg=0x10000000 cmp=com.roadsquad.game/.Main} from uid 2000
+01-01 04:26:41.123 W/BroadcastQueue(  523): Background execution not allowed: receiving Intent { act=android.intent.action.PACKAGE_REPLACED dat=package:com.roadsquad.game flg=0x4000010 (has extras) } to com.google.android.ims/.receivers.RcsAutoStartReceiver
+01-01 04:26:41.199 I/ActivityManager(  523): Start proc 6051:com.roadsquad.game/u0a167 for pre-top-activity {com.roadsquad.game/com.roadsquad.game.Main}
+01-01 04:26:41.206 W/.roadsquad.gam( 6051): Unexpected CPU variant for X86 using defaults: x86_64
+01-01 04:26:41.258 I/ChromeSync( 1401): [Sync,SyncIntentOperation] Handling the intent: Intent { act=android.intent.action.PACKAGE_ADDED dat=package:com.roadsquad.game flg=0x4000010 cmp=com.google.android.gms/.chimera.GmsIntentOperationService (has extras) }.
+01-01 04:26:41.272 I/ChromeSync( 1401): [Persistence,AffiliationManager] One of affiliation or grouping data for android://d4GhNpqI7kc6ey7DD4v4GktoZvom0CxvCGky9wLgWkTxkU9e4AWA4OelQ6JFJXmGOdnxMRZdwPdOOBK-LkKu1w==@com.roadsquad.game/ was not found. Marking affiliation data as stale...
+01-01 04:26:41.274 I/WebViewFactory( 6051): Loading com.google.android.webview version 83.0.4103.106 (code 410410686)
+01-01 04:26:41.278 I/.roadsquad.gam( 6051): The ClassLoaderContext is a special shared library.
+01-01 04:26:41.278 D/nativeloader( 6051): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86_64:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86_64:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+01-01 04:26:41.279 I/.roadsquad.gam( 6051): The ClassLoaderContext is a special shared library.
+01-01 04:26:41.279 D/nativeloader( 6051): classloader namespace configured for unbundled product apk. library_path=/product/app/WebViewGoogle/lib/x86_64:/product/app/WebViewGoogle/WebViewGoogle.apk!/lib/x86_64:/product/app/TrichromeLibrary/TrichromeLibrary.apk!/lib/x86_64:/product/lib64:/system/product/lib64
+01-01 04:26:41.299 I/FontsPackageChangeOp( 1401): Package com.roadsquad.game has no metadata
+01-01 04:26:41.339 I/ActivityManager(  523): Start proc 6115:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i1 for  {com.roadsquad.game/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 04:26:41.352 I/TetheringManager( 6051): registerTetheringEventCallback:com.roadsquad.game
+01-01 04:26:41.362 W/chromium( 6051): [WARNING:dns_config_service_posix.cc(341)] Failed to read DnsConfig.
+01-01 04:26:41.595 W/SQLiteLog( 1401): (28) double-quoted string literal: "com.roadsquad.game"
+01-01 04:26:41.963 D/ArtManagerInternalImpl(  523): /data/misc/iorapd/com.roadsquad.game/3/com.roadsquad.game.Main/compiled_traces/compiled_trace.pb doesn't exist
+01-01 04:26:41.965 I/ActivityTaskManager(  523): Displayed com.roadsquad.game/.Main: +815ms
