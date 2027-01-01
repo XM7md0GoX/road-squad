@@ -1,0 +1,285 @@
+== Android's own checks of the app file, tools 37.0.0
+-- test/final.apk
+
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V2 Signer: certificate DN: CN=Road squad
+V2 Signer: certificate SHA-256 digest: 870c944b375b8689c594704c841eec6d0654bb63a536276ba8167eb18c3fede2
+V2 Signer: certificate SHA-1 digest: 70530b40f0715c61079b5b8f2a3283d8716bc41e
+V2 Signer: certificate MD5 digest: d5590d73fe83bceeb45eaa5baac869a2
+V2 Signer: key algorithm: RSA
+V2 Signer: key size (bits): 2048
+V2 Signer: public key SHA-256 digest: 0db0de94f51a3f3e82af03ce0ce58fd92fe511288d307cae34f773075c971a47
+V2 Signer: public key SHA-1 digest: 1c3996f6b322f9a5b123522c18b8fa2b97836748
+V2 Signer: public key MD5 digest: 9b386c38037606ed14e19ca6c8283a0f
+package: name='com.roadsquad.game' versionCode='4' versionName='1.3'
+minSdkVersion:'24'
+targetSdkVersion:'35'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.VIBRATE'
+application-label:'Road squad'
+application-icon-640:'res/ic.xml'
+application-icon-65534:'res/ic.xml'
+application: label='Road squad' icon='res/ic.xml'
+launchable-activity: name='com.roadsquad.game.Main'  label='' icon=''
+feature-group: label=''
+  uses-gl-es: '0x30000'
+  uses-feature: name='android.hardware.faketouch'
+  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'
+  uses-feature: name='android.hardware.screen.portrait'
+  uses-implied-feature: name='android.hardware.screen.portrait' reason='one or more activities have specified a portrait orientation'
+main
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+supports-any-density: 'true'
+locales: '--_--'
+densities: '640' '65534'
+Verification successful
+-- test/new.apk
+
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V2 Signer: certificate DN: CN=Road squad
+V2 Signer: certificate SHA-256 digest: 870c944b375b8689c594704c841eec6d0654bb63a536276ba8167eb18c3fede2
+V2 Signer: certificate SHA-1 digest: 70530b40f0715c61079b5b8f2a3283d8716bc41e
+V2 Signer: certificate MD5 digest: d5590d73fe83bceeb45eaa5baac869a2
+V2 Signer: key algorithm: RSA
+V2 Signer: key size (bits): 2048
+V2 Signer: public key SHA-256 digest: 0db0de94f51a3f3e82af03ce0ce58fd92fe511288d307cae34f773075c971a47
+V2 Signer: public key SHA-1 digest: 1c3996f6b322f9a5b123522c18b8fa2b97836748
+V2 Signer: public key MD5 digest: 9b386c38037606ed14e19ca6c8283a0f
+package: name='com.roadsquad.game' versionCode='3' versionName='1.2'
+minSdkVersion:'24'
+targetSdkVersion:'35'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.VIBRATE'
+application-label:'Road squad'
+application-icon-640:'res/ic.xml'
+application-icon-65534:'res/ic.xml'
+application: label='Road squad' icon='res/ic.xml'
+launchable-activity: name='com.roadsquad.game.Main'  label='' icon=''
+feature-group: label=''
+  uses-gl-es: '0x30000'
+  uses-feature: name='android.hardware.faketouch'
+  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'
+  uses-feature: name='android.hardware.screen.portrait'
+  uses-implied-feature: name='android.hardware.screen.portrait' reason='one or more activities have specified a portrait orientation'
+main
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+supports-any-density: 'true'
+locales: '--_--'
+densities: '640' '65534'
+Verification successful
+-- test/old.apk
+
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v3.2 scheme (APK Signature Scheme v3.2): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+V2 Signer: certificate DN: CN=Road squad
+V2 Signer: certificate SHA-256 digest: 870c944b375b8689c594704c841eec6d0654bb63a536276ba8167eb18c3fede2
+V2 Signer: certificate SHA-1 digest: 70530b40f0715c61079b5b8f2a3283d8716bc41e
+V2 Signer: certificate MD5 digest: d5590d73fe83bceeb45eaa5baac869a2
+V2 Signer: key algorithm: RSA
+V2 Signer: key size (bits): 2048
+V2 Signer: public key SHA-256 digest: 0db0de94f51a3f3e82af03ce0ce58fd92fe511288d307cae34f773075c971a47
+V2 Signer: public key SHA-1 digest: 1c3996f6b322f9a5b123522c18b8fa2b97836748
+V2 Signer: public key MD5 digest: 9b386c38037606ed14e19ca6c8283a0f
+package: name='com.roadsquad.game' versionCode='2' versionName='1.1'
+minSdkVersion:'24'
+targetSdkVersion:'35'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.VIBRATE'
+application-label:'Road squad'
+application-icon-640:'res/ic.xml'
+application-icon-65534:'res/ic.xml'
+application: label='Road squad' icon='res/ic.xml'
+launchable-activity: name='com.roadsquad.game.Main'  label='' icon=''
+feature-group: label=''
+  uses-gl-es: '0x30000'
+  uses-feature: name='android.hardware.faketouch'
+  uses-implied-feature: name='android.hardware.faketouch' reason='default feature for all apps'
+  uses-feature: name='android.hardware.screen.portrait'
+  uses-implied-feature: name='android.hardware.screen.portrait' reason='one or more activities have specified a portrait orientation'
+main
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+supports-any-density: 'true'
+locales: '--_--'
+densities: '640' '65534'
+Verification successful
+== installing Android 33
+yes: standard output: Broken pipe
+Loading package information...                                                  Loading local repository...                                                     [                                       ] 3% Loading local repository...        [                                       ] 3% Fetch remote repository...         [=                                      ] 3% Fetch remote repository...         [=                                      ] 4% Fetch remote repository...         [=                                      ] 5% Fetch remote repository...         [==                                     ] 5% Fetch remote repository...         [==                                     ] 6% Fetch remote repository...         [==                                     ] 7% Fetch remote repository...         [==                                     ] 7% Computing updates...               [===                                    ] 8% Computing updates...               [===                                    ] 10% Computing updates...              [===                                    ] 10% Installing Android Emulator       [===                                    ] 10% Downloading emulator-linux_x64-169[====                                   ] 10% Downloading emulator-linux_x64-169[====                                   ] 11% Downloading emulator-linux_x64-169[====                                   ] 12% Downloading emulator-linux_x64-169[=====                                  ] 13% Downloading emulator-linux_x64-169[=====                                  ] 14% Downloading emulator-linux_x64-169[=====                                  ] 15% Downloading emulator-linux_x64-169[======                                 ] 15% Downloading emulator-linux_x64-169[======                                 ] 16% Downloading emulator-linux_x64-169[======                                 ] 17% Downloading emulator-linux_x64-169[=======                                ] 18% Downloading emulator-linux_x64-169[=======                                ] 19% Downloading emulator-linux_x64-169[=======                                ] 20% Downloading emulator-linux_x64-169[========                               ] 20% Downloading emulator-linux_x64-169[========                               ] 21% Downloading emulator-linux_x64-169[========                               ] 21% Unzipping...                      [========                               ] 21% Unzipping... emulator/            [========                               ] 21% Unzipping... emulator/resources/  [========                               ] 21% Unzipping... emulator/qsn         [========                               ] 21% Unzipping... emulator/emulator    [========                               ] 21% Unzipping... emulator/netsimd     [========                               ] 22% Unzipping... emulator/netsimd     [========                               ] 22% Unzipping... emulator/bin64/      [========                               ] 22% Unzipping... emulator/qemu/       [========                               ] 22% Unzipping... emulator/NOTICE.txt  [========                               ] 22% Unzipping... emulator/crashpad_han[========                               ] 22% Unzipping... emulator/source.prope[========                               ] 22% Unzipping... emulator/nimble_bridg[========                               ] 22% Unzipping... emulator/LICENSE     [========                               ] 22% Unzipping... emulator/lib/        [========                               ] 22% Unzipping... emulator/qemu-img    [========                               ] 22% Unzipping... emulator/include/    [========                               ] 22% Unzipping... emulator/NOTICE.csv  [========                               ] 22% Unzipping... emulator/lib64/      [========                               ] 22% Unzipping... emulator/emulator-che[========                               ] 22% Unzipping... emulator/crashreport [========                               ] 22% Unzipping... emulator/mksdcard    [========                               ] 22% Unzipping... emulator/resources/To[========                               ] 22% Unzipping... emulator/resources/de[========                               ] 22% Unzipping... emulator/resources/To[========                               ] 22% Unzipping... emulator/resources/de[========                               ] 22% Unzipping... emulator/resources/To[========                               ] 22% Unzipping... emulator/resources/ma[========                               ] 22% Unzipping... emulator/resources/de[========                               ] 22% Unzipping... emulator/resources/sk[========                               ] 22% Unzipping... emulator/resources/de[========                               ] 22% Unzipping... emulator/resources/ma[========                               ] 22% Unzipping... emulator/resources/po[========                               ] 22% Unzipping... emulator/resources/ma[=========                              ] 23% Unzipping... emulator/resources/ma[=========                              ] 23% Unzipping... emulator/resources/sk[=========                              ] 23% Unzipping... emulator/resources/ma[=========                              ] 23% Unzipping... emulator/bin64/e2fsck[=========                              ] 23% Unzipping... emulator/bin64/fsck.e[=========                              ] 23% Unzipping... emulator/bin64/tune2f[=========                              ] 23% Unzipping... emulator/bin64/resize[=========                              ] 23% Unzipping... emulator/bin64/mkfs.e[=========                              ] 23% Unzipping... emulator/qemu/linux-x[=========                              ] 24% Unzipping... emulator/qemu/linux-x[=========                              ] 25% Unzipping... emulator/qemu/linux-x[==========                             ] 25% Unzipping... emulator/qemu/linux-x[==========                             ] 26% Unzipping... emulator/qemu/linux-x[==========                             ] 26% Unzipping... emulator/lib/emulator[==========                             ] 26% Unzipping... emulator/lib/rtc_serv[==========                             ] 26% Unzipping... emulator/lib/advanced[==========                             ] 26% Unzipping... emulator/lib/cmake/  [==========                             ] 26% Unzipping... emulator/lib/emulator[==========                             ] 26% Unzipping... emulator/lib/control_[==========                             ] 26% Unzipping... emulator/lib/emulated[==========                             ] 26% Unzipping... emulator/lib/rtc_serv[==========                             ] 26% Unzipping... emulator/lib/emu-orig[==========                             ] 26% Unzipping... emulator/lib/hardware[==========                             ] 26% Unzipping... emulator/lib/pkgconfi[==========                             ] 26% Unzipping... emulator/lib/pc-bios/[==========                             ] 26% Unzipping... emulator/lib/snapshot[==========                             ] 26% Unzipping... emulator/lib/adb_serv[==========                             ] 26% Unzipping... emulator/lib/hostapd.[==========                             ] 26% Unzipping... emulator/lib/grpc_end[==========                             ] 26% Unzipping... emulator/lib/ca-bundl[==========                             ] 26% Unzipping... emulator/lib/ui_contr[==========                             ] 26% Unzipping... emulator/lib/snapshot[==========                             ] 26% Unzipping... emulator/lib/ice_conf[==========                             ] 26% Unzipping... emulator/lib/libflatb[==========                             ] 26% Unzipping... emulator/lib/emulator[==========                             ] 26% Unzipping... emulator/lib/waterfal[==========                             ] 26% Unzipping... emulator/lib/emulated[==========                             ] 26% Unzipping... emulator/lib/cmake/fl[==========                             ] 26% Unzipping... emulator/lib/pkgconfi[==========                             ] 26% Unzipping... emulator/lib/pc-bios/[==========                             ] 26% Unzipping... emulator/include/flat[==========                             ] 26% Unzipping... emulator/lib64/libgli[==========                             ] 26% Unzipping... emulator/lib64/libpro[==========                             ] 26% Unzipping... emulator/lib64/qt/   [==========                             ] 26% Unzipping... emulator/lib64/liband[==========                             ] 26% Unzipping... emulator/lib64/libgfx[==========                             ] 26% Unzipping... emulator/lib64/gles_l[==========                             ] 26% Unzipping... emulator/lib64/liband[==========                             ] 26% Unzipping... emulator/lib64/vulkan[==========                             ] 26% Unzipping... emulator/lib64/gles_s[==========                             ] 26% Unzipping... emulator/lib64/libemu[==========                             ] 26% Unzipping... emulator/lib64/libpro[==========                             ] 26% Unzipping... emulator/lib64/liband[==========                             ] 26% Unzipping... emulator/lib64/libtcm[==========                             ] 26% Unzipping... emulator/lib64/libima[==========                             ] 26% Unzipping... emulator/lib64/libc++[==========                             ] 26% Unzipping... emulator/lib64/liband[==========                             ] 26% Unzipping... emulator/lib64/libabs[==========                             ] 26% Unzipping... emulator/lib64/gles_a[==========                             ] 26% Unzipping... emulator/lib64/libsha[==========                             ] 26% Unzipping... emulator/lib64/libc++[==========                             ] 26% Unzipping... emulator/lib64/qt/res[==========                             ] 26% Unzipping... emulator/lib64/qt/lib[==========                             ] 26% Unzipping... emulator/lib64/qt/tra[==========                             ] 26% Unzipping... emulator/lib64/qt/plu[==========                             ] 26% Unzipping... emulator/lib64/qt/res[==========                             ] 27% Unzipping... emulator/lib64/qt/res[==========                             ] 27% Unzipping... emulator/lib64/qt/lib[===========                            ] 28% Unzipping... emulator/lib64/qt/lib[===========                            ] 29% Unzipping... emulator/lib64/qt/lib[===========                            ] 30% Unzipping... emulator/lib64/qt/lib[============                           ] 30% Unzipping... emulator/lib64/qt/lib[============                           ] 30% Unzipping... emulator/lib64/qt/tra[============                           ] 30% Unzipping... emulator/lib64/qt/plu[============                           ] 30% Unzipping... emulator/lib64/gles_l[============                           ] 31% Unzipping... emulator/lib64/gles_l[============                           ] 31% Unzipping... emulator/lib64/vulkan[============                           ] 32% Unzipping... emulator/lib64/vulkan[============                           ] 32% Unzipping... emulator/lib64/gles_s[============                           ] 32% Unzipping... emulator/lib64/gles_a[=============                          ] 33% Unzipping... emulator/lib64/gles_a[=====================                  ] 55% Unzipping... emulator/lib64/gles_a[=====================                  ] 55% Installing Google APIs Intel x86_6[=====================                  ] 55% Downloading x86_64-33_r17.zip... e[======================                 ] 55% Downloading x86_64-33_r17.zip... e[======================                 ] 56% Downloading x86_64-33_r17.zip... e[======================                 ] 57% Downloading x86_64-33_r17.zip... e[=======================                ] 58% Downloading x86_64-33_r17.zip... e[=======================                ] 59% Downloading x86_64-33_r17.zip... e[=======================                ] 60% Downloading x86_64-33_r17.zip... e[========================               ] 60% Downloading x86_64-33_r17.zip... e[========================               ] 61% Downloading x86_64-33_r17.zip... e[========================               ] 62% Downloading x86_64-33_r17.zip... e[=========================              ] 63% Downloading x86_64-33_r17.zip... e[=========================              ] 64% Downloading x86_64-33_r17.zip... e[=========================              ] 65% Downloading x86_64-33_r17.zip... e[==========================             ] 65% Downloading x86_64-33_r17.zip... e[==========================             ] 66% Downloading x86_64-33_r17.zip... e[==========================             ] 66% Unzipping... emulator/lib64/gles_a[==========================             ] 66% Unzipping... x86_64/NOTICE.txt    [==========================             ] 66% Unzipping... x86_64/VerifiedBootPa[==========================             ] 66% Unzipping... x86_64/advancedFeatur[==========================             ] 66% Unzipping... x86_64/build.prop    [==========================             ] 66% Unzipping... x86_64/encryptionkey.[==========================             ] 66% Unzipping... x86_64/kernel-ranchu [==========================             ] 66% Unzipping... x86_64/ramdisk.img   [==========================             ] 66% Unzipping... x86_64/source.propert[==========================             ] 66% Unzipping... x86_64/system.img    [==========================             ] 67% Unzipping... x86_64/system.img    [===========================            ] 68% Unzipping... x86_64/system.img    [===========================            ] 69% Unzipping... x86_64/system.img    [===========================            ] 70% Unzipping... x86_64/system.img    [============================           ] 70% Unzipping... x86_64/system.img    [============================           ] 71% Unzipping... x86_64/system.img    [============================           ] 72% Unzipping... x86_64/system.img    [=============================          ] 73% Unzipping... x86_64/system.img    [=============================          ] 74% Unzipping... x86_64/system.img    [=============================          ] 75% Unzipping... x86_64/system.img    [==============================         ] 75% Unzipping... x86_64/system.img    [==============================         ] 76% Unzipping... x86_64/system.img    [==============================         ] 77% Unzipping... x86_64/system.img    [==============================         ] 77% Unzipping... x86_64/userdata.img  [==============================         ] 77% Unzipping... x86_64/vendor.img    [==============================         ] 77% Unzipping... x86_64/data/local.pro[==============================         ] 77% Unzipping... x86_64/data/misc/apns[==============================         ] 77% Unzipping... x86_64/data/misc/emul[==============================         ] 77% Unzipping... x86_64/data/misc/gcec[==============================         ] 77% Unzipping... x86_64/data/misc/mode[==============================         ] 78% Unzipping... x86_64/data/misc/mode[=======================================] 100% Unzipping... x86_64/data/misc/mod
+
+Loading local repository...                                                     [=========                              ] 25% Loading local repository...       Auto-selecting single ABI x86_64
+config: /home/runner/.config/.android/avd/phone.avd/config.ini
+started after about 42 s: google/sdk_gphone64_x86_64/emu64x:13/TE1A.240213.009/12342917:userdebug/dev-keys
+[    0] Android 13 Physical size: 1080x2340 Physical density: 440
+[    0] newest published version 16 New mode after your first rebirth: Last stand. Hold a wall against waves of enemies, and build something after each one.
+[    1] PASS the old app installs 
+[    5] Starting: Intent { cmp=com.roadsquad.game/.Main } Status: ok LaunchState: COLD Activity: com.roadsquad.game/.Main TotalTime: 3044 WaitTime: 3073 Complete
+[   19] Mozilla/5.0 (Linux; Android 13; sdk_gphone64_x86_64 Build/TE1A.240213.009; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/109.0.5414.123 Mobile Safari/537.36
+[   20] PASS the old app starts 
+[   20] 393 802 2.75 Android Emulator OpenGL ES Translator (Google SwiftShader)
+[   34] PASS the new app installs over it 
+[   36] Starting: Intent { cmp=com.roadsquad.game/.Main } Status: ok LaunchState: COLD Activity: com.roadsquad.game/.Main TotalTime: 1795 WaitTime: 1797 Complete
+[   49] PASS the new app starts 
+[   55] version 16 file:///android_asset/index.html
+[   59] PASS progress is still there [12,4321,"volt"]
+[   62] PASS the buttons keep clear of the camera hole page 393x851 screen 393x851 engine says 0px app says 49.45454545454545 buttons start at 61.45454788208008
+[   66] PASS updates itself 16 <h3>Updates</h3><p id="updn" role="status">Game version 16. This is the newest one.</p><button id="upd" class="wide">Check now</button>
+[   75] PASS progress is still there after the update 
+[   76] PASS and the buttons still keep clear page 393x851 screen 393x851 engine says 0px app says 49.45454545454545 buttons start at 61.45454788208008
+[   77] note: New mode after your first rebirth: Last stand. Hold a wall against waves of enemies, and build something after each one.
+[   78] {"shell":3,"top":136,"bad":{},"list":[{"v":16,"n":503160,"tries":0,"note":"New mode after your first rebirth: Last stand. Hold a wall against waves of enemies, and build something after each one.","ran":1}],"said":16}
+[   82] PASS the road is visible: title-after-update [(211, 221, 230), (255, 255, 255), (255, 255, 255), (255, 255, 255), (31, 25, 85), (255, 255, 255)] repaired 0 times, without smooth edges: None
+[   87] addresses: raw.githubusercontent.com 200 v16, api.github.com 200 v16, cdn.jsdelivr.net 200 v14
+[  102] Starting: Intent { cmp=com.roadsquad.game/.Main } Status: ok LaunchState: COLD Activity: com.roadsquad.game/.Main TotalTime: 2019 WaitTime: 2020 Complete
+[  112] page 393x852 screen 393x851 engine says 0px app says 49.45454545454545 buttons start at 61.45454788208008
+[  114] PASS a tap on Check now 
+[  114] PASS asks the repository Game version 16. This is the newest one.
+[  117] PASS a tap starts the level 
+[  123] PASS a drag moves the squad (0, 3.9989386713037467)
+[  126] PASS the speed button works 
+[  131] pictures a second here, drawn without a graphics chip: 4 picture step 4
+[  133] PASS the road is visible: run [(90, 69, 146), (101, 78, 151), (252, 252, 253), (90, 69, 146), (32, 29, 92), (47, 36, 100)] repaired 1 times, without smooth edges: None
+[  147] PASS shots hit and enemies fall soldiers 124, beaten 3, play
+[  148] PASS Back pauses 
+[  151] PASS Back goes on 
+[  154] home: topResumedActivity=ActivityRecord{4e1e2a1 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity} t8}
+[  154] Starting: Intent { cmp=com.roadsquad.game/.Main } Warning: Activity not started, its current task has been brought to the front Status: ok LaunchState: HOT Activity: com.roadsquad.game/.Main TotalTime: 220 WaitTime: 222 Complete
+[  155] PASS the run is still there after a visit to the home screen play
+[  162] PASS the road is visible: back-from-home [(90, 69, 146), (90, 69, 146), (17, 39, 63), (90, 69, 146), (60, 44, 116), (46, 35, 100)] repaired 1 times, without smooth edges: None
+[  162] run so far: 10.4 s, play
+[  172] restarting adbd as root
+[  178] engines: 7338 com.google.android.webview:sandboxed_process0:org.chromium.content.app.Sandbo
+[  178] kill done
+[  186] app process before and after: 7287 7287 front: topResumedActivity=ActivityRecord{1ad0b7f u0 com.roadsquad.game/.Main} t11}
+[  187] PASS starts again after its engine was shut down 
+[  188] PASS and offers the run back Your run is safe / 3
+[  198] PASS the share sheet opens topResumedActivity=ActivityRecord{e9cc001 u0 android/com.android.internal.app.ChooserActivity} t11}
+[  210] PASS a link opens in the browser topResumedActivity=ActivityRecord{5160f4c u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity} t12}
+[  222] PASS Back on the title screen leaves the app topResumedActivity=ActivityRecord{4e1e2a1 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity} t8}
+[  225] PASS and it is still running when opened again 
+[  225] page errors so far: []
+[  241] Starting: Intent { cmp=com.roadsquad.game/.Main } Status: ok LaunchState: COLD Activity: com.roadsquad.game/.Main TotalTime: 893 WaitTime: 895 Complete
+[  248] PASS starts without internet, same version 16 {"shell":3,"top":68,"bad":{},"list":[{"v":16,"n":503160,"tries":0,"note":"New mode after your first rebirth: Last stand. Hold a wall against waves of enemies, and build something after each one.","ran":1}],"said":16}
+[  251] PASS says so when asked Couldn't get the update. Check your internet and try again.
+[  251] PASS the lettering is there without internet 
+[  278] PASS the finished app installs over it 
+[  288] PASS it starts 
+[  290] version 16 file:///android_asset/game.html {"shell":4,"top":136,"bad":{},"list":[],"said":16}
+[  290] PASS nothing old left behind 
+[  291] PASS progress survived everything [12,4324,"Omar"]
+[  297] PASS the road is visible: finished-app [(255, 255, 255), (90, 69, 146), (92, 76, 158), (16, 39, 63), (27, 135, 67), (255, 255, 255)] repaired 0 times, without smooth edges: None
+[  305] PASS the road is visible: finished-app-run [(240, 208, 254), (90, 69, 146), (90, 69, 146), (255, 243, 115), (34, 27, 86), (46, 35, 100)] repaired 0 times, without smooth edges: None
+[  306] PASS installs on a new phone 
+[  315] PASS starts on a new phone 
+[  325] PASS asks about progress from the link Played before?
+[  336] PASS the road is visible: first-level [(125, 137, 154), (158, 172, 194), (166, 181, 205), (244, 245, 247), (14, 147, 229), (5, 124, 208)] repaired 4 times, without smooth edges: Fri Jan 01 2027
+[  348] PASS the road is visible: crowd [(149, 163, 184), (153, 167, 189), (153, 167, 189), (255, 255, 255), (28, 219, 255), (13, 164, 249)] repaired 4 times, without smooth edges: Fri Jan 01 2027
+[  349] crowd: 150 0 
+[  357] PASS the title is in Arabic فرقة الطريق
+
+مدينة الليل. الزعيم: الكبش الحديدي.
+
+11
+12
+13
+14
+0 الخريطة
+جندي 1
+طريق اليوم: اربح صندوقًا كبيرًا
+زحام البوابات، مع درع شائك
+الجنود
+تبدأ مع 2
+40
+الضرر
+⁦+0%⁩
+40
+سرعة الإطلاق
+⁦+0%⁩
+40
+الأبطال
+المعدات
+المتجر
+2
+المهام
+1
+الرتب
+بلا نهاية
+تحدي الزعماء
+ابدأ المرحلة 12
+القوة: أنت 100، الطريق 395
+[  359] PASS with its own letters 
+[  373] PASS the road is visible: arabic-run [(241, 210, 255), (93, 71, 151), (89, 69, 144), (71, 50, 81), (55, 43, 98), (45, 38, 95)] repaired 4 times, without smooth edges: Fri Jan 01 2027
+[  389] PASS the road is visible: level-11 [(255, 233, 216), (194, 120, 109), (217, 88, 79), (31, 77, 162), (69, 98, 128), (89, 118, 147)] repaired 4 times, without smooth edges: Fri Jan 01 2027
+[  391] PASS level 11 has its own boss 8
+[  405] PASS the road is visible: level-14 [(86, 80, 214), (83, 77, 207), (137, 132, 241), (74, 102, 99), (54, 46, 168), (59, 42, 187)] repaired 4 times, without smooth edges: Fri Jan 01 2027
+[  407] PASS level 14 has its own boss 9
+[  419] PASS the road is visible: level-17 [(255, 255, 255), (190, 203, 236), (179, 192, 223), (25, 95, 225), (163, 221, 254), (219, 254, 254)] repaired 4 times, without smooth edges: Fri Jan 01 2027
+[  420] PASS level 17 has its own boss 10
+[  434] PASS the road is visible: level-20 [(255, 243, 115), (150, 151, 96), (152, 153, 97), (29, 99, 171), (96, 189, 75), (43, 139, 41)] repaired 4 times, without smooth edges: Fri Jan 01 2027
+[  435] PASS level 20 has its own boss 11
+[  440] PASS the road is visible: stall [(17, 40, 64), (17, 40, 64), (17, 40, 64), (16, 39, 64), (16, 40, 64), (16, 39, 64)] repaired 4 times, without smooth edges: Fri Jan 01 2027
+[  442] PASS the stall opens its card 
+[  446] PASS and sells soldiers 103
+[  463] PASS the road is visible: elite-level [(247, 237, 255), (117, 116, 186), (124, 124, 198), (255, 40, 55), (255, 244, 255), (60, 68, 108)] repaired 4 times, without smooth edges: Fri Jan 01 2027
+[  463] PASS the elite level runs 
+[  473] PASS the road is visible: special-soldiers-and-fork [(199, 118, 75), (170, 105, 96), (183, 113, 103), (66, 66, 38), (96, 121, 147), (65, 96, 129)] repaired 4 times, without smooth edges: Fri Jan 01 2027
+[  475] PASS special soldiers walk along {"shield":4,"sniper":4,"rocket":4}
+[  483] PASS the road is visible: dangerous-way [(181, 112, 102), (210, 121, 110), (171, 122, 101), (94, 98, 59), (145, 167, 185), (100, 128, 155)] repaired 4 times, without smooth edges: Fri Jan 01 2027
+[  484] PASS the dangerous way counts down {"risk":1,"t":11.13333333333332}Danger: 12 s
+[  492] PASS the road is visible: title-with-falcon [(16, 39, 63), (16, 39, 63), (16, 39, 63), (16, 39, 63), (16, 39, 63), (16, 39, 63)] repaired 4 times, without smooth edges: Fri Jan 01 2027
+[  501] PASS the road is visible: ghost [(163, 178, 201), (153, 167, 188), (140, 152, 172), (37, 137, 255), (10, 125, 207), (7, 136, 220)] repaired 4 times, without smooth edges: Fri Jan 01 2027
+[  501] PASS a ghost races along 
+[  511] PASS the rebirth button opens its page 
+[  514] PASS it asks first 
+[  517] PASS reborn [1,1,35]
+[  525] PASS Glory buys a skill 
+[  535] PASS the road is visible: two-heroes [(212, 119, 26), (149, 150, 95), (150, 151, 95), (120, 162, 147), (70, 175, 52), (41, 165, 43)] repaired 4 times, without smooth edges: Fri Jan 01 2027
+[  538] PASS the second button works by itself [5.349999999999998,0,24.85000000000001]
+[  543] PASS the road is visible: giant-beside-the-hero [(115, 121, 81), (143, 144, 91), (148, 149, 94), (112, 157, 147), (50, 146, 47), (61, 164, 45)] repaired 4 times, without smooth edges: Fri Jan 01 2027
+[  563] PASS Last stand starts from the title screen 
+[  568] PASS the road is visible: last-stand [(216, 59, 1), (119, 63, 28), (102, 57, 30), (63, 155, 254), (109, 111, 58), (255, 186, 88)] repaired 4 times, without smooth edges: Fri Jan 01 2027
+[  569] PASS the first wave is under way [1,"rest"]
+[  570] PASS after the wave there is a choice 
+[  573] PASS a tap takes it 
+[  579] PASS the road is visible: last-stand-wave-9 [(130, 93, 84), (112, 98, 93), (182, 96, 40), (93, 133, 176), (255, 187, 90), (255, 186, 88)] repaired 4 times, without smooth edges: Fri Jan 01 2027
+[  580] PASS wave 9 is fought at the wall [9,4]
+[  581] page errors: []
+[  581] Applications Memory Usage (in Kilobytes):
+Uptime: 640240 Realtime: 640240
+** MEMINFO in pid 9452 [com.roadsquad.game] **
+                   Pss  Private  Private  SwapPss      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    30816    30804        0       16    32396    38200    28630     4492
+  Dalvik Heap     1868     1772        0       14     9412     4827     2414     2413
+ Dalvik Other     1164     1124        0        3     3028                           
+        Stack     1152     1152        0        0     1160                           
+       Ashmem     3102      156        0        0     6568                           
+    Other dev      108       96       12        0      388                           
+     
+[  581] 78 passed, 0 failed
+test ended with 0
+OK: killing emulator, bye bye
+OK

@@ -1,0 +1,400 @@
+01-01 04:28:01.182 I/android.webview( 6398): Using CollectorTypeCC GC.
+01-01 04:28:01.183 W/android.webview( 6398): Unexpected CPU variant for x86: x86_64.
+01-01 04:28:01.183 W/android.webview( 6398): Known variants: atom, sandybridge, silvermont, kabylake, default
+01-01 04:28:01.257 W/android.webview( 6398): Entry not found
+01-01 04:28:01.257 D/nativeloader( 6398): Configuring classloader-namespace for other apk /data/app/~~yr2yuWDGooGhG1MpCYrFiw==/com.google.android.trichromelibrary_541412337-eHwMaOIIAA7jLldbi_NGlA==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~0Yj8pkMvx10vDZq1H9lk2A==/com.google.android.webview-E7dOTEh6ygyo2C2uvm-6Rw==/lib/x86_64:/data/app/~~0Yj8pkMvx10vDZq1H9lk2A==/com.google.android.webview-E7dOTEh6ygyo2C2uvm-6Rw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~yr2yuWDGooGhG1MpCYrFiw==/com.google.android.trichromelibrary_541412337-eHwMaOIIAA7jLldbi_NGlA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
+01-01 04:28:01.262 D/nativeloader( 6398): Configuring classloader-namespace for other apk /data/app/~~0Yj8pkMvx10vDZq1H9lk2A==/com.google.android.webview-E7dOTEh6ygyo2C2uvm-6Rw==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~0Yj8pkMvx10vDZq1H9lk2A==/com.google.android.webview-E7dOTEh6ygyo2C2uvm-6Rw==/lib/x86_64:/data/app/~~0Yj8pkMvx10vDZq1H9lk2A==/com.google.android.webview-E7dOTEh6ygyo2C2uvm-6Rw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~yr2yuWDGooGhG1MpCYrFiw==/com.google.android.trichromelibrary_541412337-eHwMaOIIAA7jLldbi_NGlA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.google.android.webview
+01-01 04:28:01.296 V/GraphicsEnvironment( 6398): ANGLE Developer option for 'com.google.android.webview' set to: 'default'
+01-01 04:28:01.298 V/GraphicsEnvironment( 6398): ANGLE GameManagerService for com.google.android.webview: false
+01-01 04:28:01.305 I/cr_WebViewApkApp( 6398): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview
+01-01 04:28:12.326 I/AndroidRuntime( 6491): VM exiting with result code 0, cleanup skipped.
+01-01 04:28:12.501 I/AndroidRuntime( 6510): VM exiting with result code 0, cleanup skipped.
+01-01 04:28:12.640 I/AndroidRuntime( 6529): VM exiting with result code 0, cleanup skipped.
+01-01 04:28:12.826 I/AndroidRuntime( 6548): VM exiting with result code 0, cleanup skipped.
+01-01 04:28:12.997 I/AndroidRuntime( 6567): VM exiting with result code 0, cleanup skipped.
+01-01 04:28:18.292 I/AndroidRuntime( 6651): VM exiting with result code 0, cleanup skipped.
+01-01 04:28:18.356 I/AndroidRuntime( 6670): VM exiting with result code 0, cleanup skipped.
+01-01 04:28:20.020 I/AndroidRuntime( 6734): VM exiting with result code 0, cleanup skipped.
+01-01 04:28:20.113 I/AndroidRuntime( 6753): VM exiting with result code 0, cleanup skipped.
+01-01 04:28:20.299 I/AndroidRuntime( 6772): VM exiting with result code 0, cleanup skipped.
+01-01 04:28:22.288 I/AndroidRuntime( 6818): VM exiting with result code 0, cleanup skipped.
+01-01 04:28:22.377 I/AndroidRuntime( 6840): VM exiting with result code 0, cleanup skipped.
+01-01 04:28:22.491 I/AndroidRuntime( 6860): VM exiting with result code 0, cleanup skipped.
+01-01 04:28:24.817 I/ActivityManager(  509): Force stopping com.roadsquad.game appid=10174 user=0: from pid 7121
+01-01 04:28:24.818 I/ActivityManager(  509): Killing 5473:com.roadsquad.game/u0a174 (adj 700): stop com.roadsquad.game due to from pid 7121
+01-01 04:28:24.848 I/WindowManager(  509): WIN DEATH: Window{9d2663f u0 com.roadsquad.game/com.roadsquad.game.Main}
+01-01 04:28:24.848 W/InputManager-JNI(  509): Input channel object '9d2663f com.roadsquad.game/com.roadsquad.game.Main (client)' was disposed without first being removed with the input manager!
+01-01 04:28:24.899 W/ActivityManager(  509): Exception when unbinding service com.roadsquad.game/org.chromium.content.app.SandboxedProcessService0:0
+01-01 04:28:24.899 I/ActivityManager(  509): Killing 5530:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a174i1 (adj 900): isolated not needed
+01-01 04:28:24.919 W/ActivityTaskManager(  509): Force removing ActivityRecord{2a120d4 u0 com.roadsquad.game/.Main} t10 f}}: app died, no saved state
+01-01 04:28:24.939 W/UsageStatsService(  509): Unexpected activity event reported! (com.roadsquad.game/com.roadsquad.game.Main event : 23 instanceId : 6305319)
+01-01 04:28:24.942 V/ActivityManager(  509): Got obituary of 5473:com.roadsquad.game
+01-01 04:28:24.945 D/CarrierSvcBindHelper( 1070): onHandleForceStop: [com.roadsquad.game]
+01-01 04:28:28.788 I/Launcher.IconCache( 1107): Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.roadsquad.game/com.roadsquad.game.Main}
+01-01 04:28:29.421 I/ActivityTaskManager(  509): START u0 {flg=0x10000000 cmp=com.roadsquad.game/.Main} from uid 2000
+01-01 04:28:29.513 I/ActivityManager(  509): Start proc 7287:com.roadsquad.game/u0a174 for next-top-activity {com.roadsquad.game/com.roadsquad.game.Main}
+01-01 04:28:29.554 I/.roadsquad.game( 7287): Using CollectorTypeCC GC.
+01-01 04:28:29.554 W/.roadsquad.game( 7287): Unexpected CPU variant for x86: x86_64.
+01-01 04:28:29.554 W/.roadsquad.game( 7287): Known variants: atom, sandybridge, silvermont, kabylake, default
+01-01 04:28:29.718 D/CoreBackPreview(  509): Window{1b734b2 u0 Splash Screen com.roadsquad.game}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a57c780, mPriority=0}
+01-01 04:28:29.814 D/nativeloader( 7287): Configuring classloader-namespace for other apk /data/app/~~_sk0l5-DiaHPuSz3BztK6g==/com.roadsquad.game-9x33IRlWx_iNFwv3poz7qQ==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~_sk0l5-DiaHPuSz3BztK6g==/com.roadsquad.game-9x33IRlWx_iNFwv3poz7qQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.roadsquad.game
+01-01 04:28:29.987 V/GraphicsEnvironment( 7287): ANGLE Developer option for 'com.roadsquad.game' set to: 'default'
+01-01 04:28:30.004 V/GraphicsEnvironment( 7287): ANGLE GameManagerService for com.roadsquad.game: false
+01-01 04:28:30.083 I/WebViewFactory( 7287): Loading com.google.android.webview version 109.0.5414.123 (code 541412337)
+01-01 04:28:30.174 W/.roadsquad.game( 7287): Entry not found
+01-01 04:28:30.175 D/nativeloader( 7287): Configuring classloader-namespace for other apk /data/app/~~yr2yuWDGooGhG1MpCYrFiw==/com.google.android.trichromelibrary_541412337-eHwMaOIIAA7jLldbi_NGlA==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~0Yj8pkMvx10vDZq1H9lk2A==/com.google.android.webview-E7dOTEh6ygyo2C2uvm-6Rw==/lib/x86_64:/data/app/~~0Yj8pkMvx10vDZq1H9lk2A==/com.google.android.webview-E7dOTEh6ygyo2C2uvm-6Rw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~yr2yuWDGooGhG1MpCYrFiw==/com.google.android.trichromelibrary_541412337-eHwMaOIIAA7jLldbi_NGlA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+01-01 04:28:30.180 D/nativeloader( 7287): Configuring classloader-namespace for other apk /data/app/~~0Yj8pkMvx10vDZq1H9lk2A==/com.google.android.webview-E7dOTEh6ygyo2C2uvm-6Rw==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~0Yj8pkMvx10vDZq1H9lk2A==/com.google.android.webview-E7dOTEh6ygyo2C2uvm-6Rw==/lib/x86_64:/data/app/~~0Yj8pkMvx10vDZq1H9lk2A==/com.google.android.webview-E7dOTEh6ygyo2C2uvm-6Rw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~yr2yuWDGooGhG1MpCYrFiw==/com.google.android.trichromelibrary_541412337-eHwMaOIIAA7jLldbi_NGlA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+01-01 04:28:30.323 I/cr_VariationsUtils( 7287): Failed reading seed file "/data/user/0/com.roadsquad.game/app_webview/variations_seed_new"
+01-01 04:28:30.521 W/chromium( 7287): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+01-01 04:28:30.575 I/ActivityManager(  509): Start proc 7338:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {com.roadsquad.game/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 04:28:30.595 E/chromium( 7287): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.roadsquad.game/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
+01-01 04:28:30.595 E/chromium( 7287): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+01-01 04:28:30.596 E/chromium( 7287): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.roadsquad.game/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+01-01 04:28:30.596 E/chromium( 7287): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+01-01 04:28:30.725 I/cr_WebViewApkApp( 7338): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-01 04:28:30.827 D/CoreBackPreview(  509): Window{f401b28 u0 com.roadsquad.game/com.roadsquad.game.Main}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a0fc1d4, mPriority=0}
+01-01 04:28:31.443 I/ActivityTaskManager(  509): Displayed com.roadsquad.game/.Main: +2s19ms
+01-01 04:28:31.581 I/GoogleInputMethodService( 1699): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.roadsquad.game fieldId=-1 fieldName=null extras=null}, false)
+01-01 04:28:32.420 W/InputManager-JNI(  509): Input channel object '1b734b2 Splash Screen com.roadsquad.game (client)' was disposed without first being removed with the input manager!
+01-01 04:28:32.436 D/CoreBackPreview(  509): Window{1b734b2 u0 Splash Screen com.roadsquad.game EXITING}: Setting back callback null
+01-01 04:28:39.760 I/chromium( 7338): [INFO:audio_latency.cc(179)] audioHardwareBufferSize = 2116
+01-01 04:28:39.911 D/.roadsquad.game( 7287): PlayerBase::PlayerBase()
+01-01 04:28:42.610 I/GoogleInputMethodService( 1699): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.roadsquad.game fieldId=-1 fieldName=null extras=null}, false)
+01-01 04:28:50.018 I/AndroidRuntime( 7591): VM exiting with result code 0, cleanup skipped.
+01-01 04:28:50.285 I/AndroidRuntime( 7613): VM exiting with result code 0, cleanup skipped.
+01-01 04:29:02.828 I/.roadsquad.game( 7287): Background concurrent copying GC freed 33216(1782KB) AllocSpace objects, 6(120KB) LOS objects, 49% free, 2415KB/4830KB, paused 88us,10us total 136.623ms
+01-01 04:29:08.136 I/AndroidRuntime( 7705): VM exiting with result code 0, cleanup skipped.
+01-01 04:29:10.760 I/AndroidRuntime( 7737): VM exiting with result code 0, cleanup skipped.
+01-01 04:29:13.232 I/AndroidRuntime( 7758): VM exiting with result code 0, cleanup skipped.
+01-01 04:29:15.363 I/AndroidRuntime( 7780): VM exiting with result code 0, cleanup skipped.
+01-01 04:29:16.988 I/AndroidRuntime( 7839): VM exiting with result code 0, cleanup skipped.
+01-01 04:29:17.226 I/AndroidRuntime( 7860): VM exiting with result code 0, cleanup skipped.
+01-01 04:29:20.339 W/ActivityTaskManager(  509): Activity top resumed state loss timeout for ActivityRecord{1ad0b7f u0 com.roadsquad.game/.Main} t11}
+01-01 04:29:22.853 I/ActivityTaskManager(  509): START u0 {flg=0x10000000 cmp=com.roadsquad.game/.Main} from uid 2000
+01-01 04:29:23.228 I/GoogleInputMethodService( 1699): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.roadsquad.game fieldId=-1 fieldName=null extras=null}, false)
+01-01 04:29:25.737 I/AndroidRuntime( 7947): VM exiting with result code 0, cleanup skipped.
+01-01 04:29:32.589 I/AndroidRuntime( 8011): VM exiting with result code 0, cleanup skipped.
+01-01 04:29:47.040 I/ActivityManager(  509): Process com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 (pid 7338) has died: fg  BTOP
+01-01 04:29:47.041 W/ActivityManager(  509): Scheduling restart of crashed service com.roadsquad.game/org.chromium.content.app.SandboxedProcessService0:0 in 1000ms for connection
+01-01 04:29:47.044 E/chromium( 7287): [ERROR:aw_browser_terminator.cc(156)] Renderer process (7338) crash detected (code -1).
+01-01 04:29:47.045 I/ActivityThread( 7287): Schedule relaunch activity: com.roadsquad.game.Main
+01-01 04:29:47.056 D/CoreBackPreview(  509): Window{f401b28 u0 com.roadsquad.game/com.roadsquad.game.Main}: Setting back callback null
+01-01 04:29:47.098 I/ActivityManager(  509): Start proc 8064:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0i3 for  {com.roadsquad.game/org.chromium.content.app.SandboxedProcessService0:1}
+01-01 04:29:47.127 I/WindowManager(  509): finishDrawing of relaunch: Window{f401b28 u0 com.roadsquad.game/com.roadsquad.game.Main} 82ms
+01-01 04:29:47.151 I/cr_WebViewApkApp( 8064): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1
+01-01 04:29:51.322 I/chromium( 8064): [INFO:audio_latency.cc(179)] audioHardwareBufferSize = 2116
+01-01 04:30:01.777 I/GoogleInputMethodService( 1699): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.roadsquad.game fieldId=-1 fieldName=null extras=null}, false)
+01-01 04:30:07.432 D/.roadsquad.game( 7287): PlayerBase::PlayerBase()
+01-01 04:30:07.477 I/GoogleInputMethodService( 1699): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.roadsquad.game fieldId=-1 fieldName=null extras=null}, false)
+01-01 04:30:09.841 I/ActivityTaskManager(  509): START u0 {cmp=com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity (has extras)} from uid 10125
+01-01 04:30:09.936 D/CoreBackPreview(  509): Window{12323ac u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@e91b662, mPriority=-1}
+01-01 04:30:09.936 D/CoreBackPreview(  509): Window{12323ac u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b68b3f3, mPriority=0}
+01-01 04:30:10.255 I/ActivityTaskManager(  509): Displayed com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity: +468ms
+01-01 04:30:11.193 I/ActivityManager(  509): Start proc 8230:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0ai0 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 04:30:11.295 I/cr_SplitCompatApp( 8230): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 isIsolated=true
+01-01 04:30:11.446 I/ActivityManager(  509): Start proc 8261:com.android.chrome:privileged_process0/u0a125 for service {com.android.chrome/org.chromium.content.app.PrivilegedProcessService0}
+01-01 04:30:11.672 E/cr_ChromiumAndroidLinker( 8261): ReserveAddressWithHint: Address range starting at 0x730350410000 was not free to use
+01-01 04:30:11.700 E/cr_ChromiumAndroidLinker( 8261): RelroIsIdentical: Incoming RELRO size does not match RELRO of the loaded library
+01-01 04:30:11.700 E/cr_ChromiumAndroidLinker( 8261): CompareRelroAndReplaceItBy: RELRO is not identical
+01-01 04:30:12.718 D/AppWidgetServiceImpl(  509): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderSearch} won't be persisted.
+01-01 04:30:12.718 D/AppWidgetServiceImpl(  509): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.quickactionsearchwidget.QuickActionSearchWidgetProvider$QuickActionSearchWidgetProviderDino} won't be persisted.
+01-01 04:30:12.718 D/AppWidgetServiceImpl(  509): Provider info from ComponentInfo{com.android.chrome/org.chromium.chrome.browser.searchwidget.SearchWidgetProvider} won't be persisted.
+01-01 04:30:19.482 D/CoreBackPreview(  509): Window{12323ac u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8c024e2, mPriority=-1}
+01-01 04:30:20.890 I/ActivityTaskManager(  509): START u0 {flg=0x10000000 cmp=com.roadsquad.game/.Main} from uid 0
+01-01 04:30:21.169 D/.roadsquad.game( 7287): PlayerBase::PlayerBase()
+01-01 04:30:21.179 I/GoogleInputMethodService( 1699): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.roadsquad.game fieldId=-1 fieldName=null extras=null}, false)
+01-01 04:30:22.915 W/chromium( 3137): [WARNING:controller_impl.cc(1190)] Background download complete, client: 6, completion type: 0, file size:5398
+01-01 04:30:22.920 W/chromium( 3137): [WARNING:controller_impl.cc(1190)] Background download complete, client: 6, completion type: 0, file size:5225
+01-01 04:30:22.967 I/ActivityManager(  509): Start proc 8343:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0ai1 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:1}
+01-01 04:30:22.985 I/ActivityManager(  509): Start proc 8344:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:2/u0ai2 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:2}
+01-01 04:30:23.029 W/chromium( 3137): [WARNING:controller_impl.cc(1190)] Background download complete, client: 6, completion type: 0, file size:5112
+01-01 04:30:23.064 I/cr_SplitCompatApp( 8344): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:2 isIsolated=true
+01-01 04:30:23.081 I/ActivityManager(  509): Start proc 8373:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:3/u0ai3 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:3}
+01-01 04:30:23.089 I/cr_SplitCompatApp( 8343): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1 isIsolated=true
+01-01 04:30:23.160 I/chromium( 8344): [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+01-01 04:30:23.161 I/cr_SplitCompatApp( 8373): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:3 isIsolated=true
+01-01 04:30:23.163 I/ActivityManager(  509): Killing 8344:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:2/u0a125i-8998 (adj 0): isolated not needed
+01-01 04:30:23.339 I/chromium( 8373): [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+01-01 04:30:23.361 I/chromium( 8343): [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+01-01 04:30:23.377 I/ActivityManager(  509): Killing 8373:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:3/u0a125i-8997 (adj 0): isolated not needed
+01-01 04:30:23.401 I/ActivityManager(  509): Killing 8343:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0a125i-8999 (adj 0): isolated not needed
+01-01 04:30:27.292 I/ActivityTaskManager(  509): moveTaskToBack: Task{d2542d9 #11 type=standard A=10174:com.roadsquad.game}
+01-01 04:30:27.817 W/ActivityTaskManager(  509): Activity top resumed state loss timeout for ActivityRecord{1ad0b7f u0 com.roadsquad.game/.Main} t11}
+01-01 04:30:30.980 I/ActivityTaskManager(  509): START u0 {flg=0x10000000 cmp=com.roadsquad.game/.Main} from uid 0
+01-01 04:30:31.075 I/GoogleInputMethodService( 1699): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.roadsquad.game fieldId=-1 fieldName=null extras=null}, false)
+01-01 04:30:35.586 W/ActivityTaskManager(  509): Activity top resumed state loss timeout for ActivityRecord{1ad0b7f u0 com.roadsquad.game/.Main} t11}
+01-01 04:30:43.854 I/ActivityManager(  509): Force stopping com.roadsquad.game appid=10174 user=0: from pid 8447
+01-01 04:30:43.854 I/ActivityManager(  509): Killing 7287:com.roadsquad.game/u0a174 (adj 700): stop com.roadsquad.game due to from pid 8447
+01-01 04:30:43.854 I/ActivityManager(  509): Killing 8064:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0a174i3 (adj 0): isolated not needed
+01-01 04:30:43.855 W/ActivityTaskManager(  509): Force removing ActivityRecord{1ad0b7f u0 com.roadsquad.game/.Main} t11 f}}: app died, no saved state
+01-01 04:30:43.855 W/InputManager-JNI(  509): Input channel object 'f401b28 com.roadsquad.game/com.roadsquad.game.Main (client)' was disposed without first being removed with the input manager!
+01-01 04:30:43.855 W/UsageStatsService(  509): Unexpected activity event reported! (com.roadsquad.game/com.roadsquad.game.Main event : 23 instanceId : 1164446)
+01-01 04:30:43.875 D/CarrierSvcBindHelper( 1070): onHandleForceStop: [com.roadsquad.game]
+01-01 04:30:43.899 V/ActivityManager(  509): Got obituary of 7287:com.roadsquad.game
+01-01 04:30:46.412 I/AndroidRuntime( 1036): VM exiting with result code 0, cleanup skipped.
+01-01 04:30:49.527 I/ActivityTaskManager(  509): START u0 {flg=0x10000000 cmp=com.roadsquad.game/.Main} from uid 0
+01-01 04:30:49.534 D/CoreBackPreview(  509): Window{e945ec5 u0 Splash Screen com.roadsquad.game}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@263774b, mPriority=0}
+01-01 04:30:49.538 I/ActivityManager(  509): Start proc 8534:com.roadsquad.game/u0a174 for next-top-activity {com.roadsquad.game/com.roadsquad.game.Main}
+01-01 04:30:49.549 I/.roadsquad.game( 8534): Using CollectorTypeCC GC.
+01-01 04:30:49.550 W/.roadsquad.game( 8534): Unexpected CPU variant for x86: x86_64.
+01-01 04:30:49.550 W/.roadsquad.game( 8534): Known variants: atom, sandybridge, silvermont, kabylake, default
+01-01 04:30:49.632 D/nativeloader( 8534): Configuring classloader-namespace for other apk /data/app/~~_sk0l5-DiaHPuSz3BztK6g==/com.roadsquad.game-9x33IRlWx_iNFwv3poz7qQ==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~_sk0l5-DiaHPuSz3BztK6g==/com.roadsquad.game-9x33IRlWx_iNFwv3poz7qQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.roadsquad.game
+01-01 04:30:49.645 V/GraphicsEnvironment( 8534): ANGLE Developer option for 'com.roadsquad.game' set to: 'default'
+01-01 04:30:49.646 V/GraphicsEnvironment( 8534): ANGLE GameManagerService for com.roadsquad.game: false
+01-01 04:30:49.689 I/WebViewFactory( 8534): Loading com.google.android.webview version 109.0.5414.123 (code 541412337)
+01-01 04:30:49.692 W/.roadsquad.game( 8534): Entry not found
+01-01 04:30:49.695 D/nativeloader( 8534): Configuring classloader-namespace for other apk /data/app/~~yr2yuWDGooGhG1MpCYrFiw==/com.google.android.trichromelibrary_541412337-eHwMaOIIAA7jLldbi_NGlA==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~0Yj8pkMvx10vDZq1H9lk2A==/com.google.android.webview-E7dOTEh6ygyo2C2uvm-6Rw==/lib/x86_64:/data/app/~~0Yj8pkMvx10vDZq1H9lk2A==/com.google.android.webview-E7dOTEh6ygyo2C2uvm-6Rw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~yr2yuWDGooGhG1MpCYrFiw==/com.google.android.trichromelibrary_541412337-eHwMaOIIAA7jLldbi_NGlA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+01-01 04:30:49.698 D/nativeloader( 8534): Configuring classloader-namespace for other apk /data/app/~~0Yj8pkMvx10vDZq1H9lk2A==/com.google.android.webview-E7dOTEh6ygyo2C2uvm-6Rw==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~0Yj8pkMvx10vDZq1H9lk2A==/com.google.android.webview-E7dOTEh6ygyo2C2uvm-6Rw==/lib/x86_64:/data/app/~~0Yj8pkMvx10vDZq1H9lk2A==/com.google.android.webview-E7dOTEh6ygyo2C2uvm-6Rw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~yr2yuWDGooGhG1MpCYrFiw==/com.google.android.trichromelibrary_541412337-eHwMaOIIAA7jLldbi_NGlA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+01-01 04:30:49.754 I/cr_VariationsUtils( 8534): Failed reading seed file "/data/user/0/com.roadsquad.game/app_webview/variations_seed_new"
+01-01 04:30:49.789 I/ActivityManager(  509): Start proc 8562:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i4 for  {com.roadsquad.game/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 04:30:49.864 W/chromium( 8534): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+01-01 04:30:49.903 E/chromium( 8534): [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+01-01 04:30:49.906 E/chromium( 8534): [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+01-01 04:30:49.918 I/cr_WebViewApkApp( 8562): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-01 04:30:50.073 D/CoreBackPreview(  509): Window{76fc5ad u0 com.roadsquad.game/com.roadsquad.game.Main}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f183c73, mPriority=0}
+01-01 04:30:50.423 I/ActivityTaskManager(  509): Displayed com.roadsquad.game/.Main: +893ms
+01-01 04:30:50.460 I/GoogleInputMethodService( 1699): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.roadsquad.game fieldId=-1 fieldName=null extras=null}, false)
+01-01 04:30:50.690 D/CoreBackPreview(  509): Window{12323ac u0 com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity}: Setting back callback null
+01-01 04:30:50.693 W/InputManager-JNI(  509): Input channel object '12323ac com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity (client)' was disposed without first being removed with the input manager!
+01-01 04:30:50.701 W/UsageStatsService(  509): Unexpected activity event reported! (com.android.chrome/org.chromium.chrome.browser.firstrun.FirstRunActivity event : 23 instanceId : 69366655)
+01-01 04:30:50.897 D/CoreBackPreview(  509): Window{e945ec5 u0 Splash Screen com.roadsquad.game EXITING}: Setting back callback null
+01-01 04:30:50.897 W/InputManager-JNI(  509): Input channel object 'e945ec5 Splash Screen com.roadsquad.game (client)' was disposed without first being removed with the input manager!
+01-01 04:30:56.247 I/chromium( 8562): [INFO:audio_latency.cc(179)] audioHardwareBufferSize = 2116
+01-01 04:30:56.568 D/.roadsquad.game( 8534): PlayerBase::PlayerBase()
+01-01 04:30:59.290 I/GoogleInputMethodService( 1699): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.roadsquad.game fieldId=-1 fieldName=null extras=null}, false)
+01-01 04:31:12.268 I/ActivityManager(  509): Start proc 8885:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:4/u0ai4 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:4}
+01-01 04:31:12.345 I/cr_SplitCompatApp( 8885): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:4 isIsolated=true
+01-01 04:31:12.408 I/chromium( 8885): [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+01-01 04:31:12.409 I/ActivityManager(  509): Killing 8885:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:4/u0a125i-8996 (adj 0): isolated not needed
+01-01 04:31:12.900 I/GoogleInputMethodService( 1699): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.roadsquad.game fieldId=-1 fieldName=null extras=null}, true)
+01-01 04:31:13.054 I/WindowManager(  509): Screen frozen for +322ms due to Window{76fc5ad u0 com.roadsquad.game/com.roadsquad.game.Main}
+01-01 04:31:13.294 I/GoogleInputMethodService( 1699): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.roadsquad.game fieldId=-1 fieldName=null extras=null}, true)
+01-01 04:31:14.060 I/GoogleInputMethodService( 1699): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.roadsquad.game fieldId=-1 fieldName=null extras=null}, true)
+01-01 04:31:14.310 I/GoogleInputMethodService( 1699): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.roadsquad.game fieldId=-1 fieldName=null extras=null}, true)
+01-01 04:31:14.513 I/GoogleInputMethodService( 1699): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.roadsquad.game fieldId=-1 fieldName=null extras=null}, true)
+01-01 04:31:14.605 I/ActivityManager(  509): Start proc 8931:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:5/u0ai5 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:5}
+01-01 04:31:14.763 I/cr_SplitCompatApp( 8931): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:5 isIsolated=true
+01-01 04:31:14.916 I/ActivityManager(  509): Killing 8931:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:5/u0a125i-8995 (adj 0): isolated not needed
+01-01 04:31:15.358 I/GoogleInputMethodService( 1699): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.roadsquad.game fieldId=-1 fieldName=null extras=null}, true)
+01-01 04:31:15.989 W/WindowManager(  509): Force clearing orientation change: Window{76fc5ad u0 com.roadsquad.game/com.roadsquad.game.Main}
+01-01 04:31:15.997 I/WindowManager(  509): Screen frozen for +2s681ms due to Window{76fc5ad u0 com.roadsquad.game/com.roadsquad.game.Main}
+01-01 04:31:17.246 I/Launcher.IconCache( 1107): Database bulk icon loading failed, using fallback bulk icon loading for: ComponentInfo{com.roadsquad.game/com.roadsquad.game.Main}
+01-01 04:31:17.554 I/ActivityManager(  509): Start proc 8978:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:6/u0ai6 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:6}
+01-01 04:31:17.681 I/cr_SplitCompatApp( 8978): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:6 isIsolated=true
+01-01 04:31:18.031 I/chromium( 8978): [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+01-01 04:31:18.033 I/ActivityManager(  509): Killing 8978:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:6/u0a125i-8994 (adj 0): isolated not needed
+01-01 04:31:20.952 I/ActivityManager(  509): Start proc 9005:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:7/u0ai7 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:7}
+01-01 04:31:20.982 I/cr_SplitCompatApp( 9005): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:7 isIsolated=true
+01-01 04:31:20.995 I/chromium( 9005): [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+01-01 04:31:20.997 I/ActivityManager(  509): Killing 9005:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:7/u0a125i-8993 (adj 0): isolated not needed
+01-01 04:31:24.053 I/ActivityManager(  509): Start proc 9034:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:8/u0ai8 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:8}
+01-01 04:31:24.094 I/cr_SplitCompatApp( 9034): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:8 isIsolated=true
+01-01 04:31:24.108 I/chromium( 9034): [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+01-01 04:31:24.109 I/ActivityManager(  509): Killing 9034:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:8/u0a125i-8992 (adj 0): isolated not needed
+01-01 04:31:24.245 I/ActivityManager(  509): Start proc 9056:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:9/u0ai9 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:9}
+01-01 04:31:24.277 I/cr_SplitCompatApp( 9056): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:9 isIsolated=true
+01-01 04:31:24.303 I/chromium( 9056): [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+01-01 04:31:24.304 I/ActivityManager(  509): Killing 9056:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:9/u0a125i-8991 (adj 0): isolated not needed
+01-01 04:31:24.544 I/ActivityManager(  509): Start proc 9078:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:10/u0ai10 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:10}
+01-01 04:31:24.582 I/cr_SplitCompatApp( 9078): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:10 isIsolated=true
+01-01 04:31:24.594 I/chromium( 9078): [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+01-01 04:31:24.595 I/ActivityManager(  509): Killing 9078:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:10/u0a125i-8990 (adj 0): isolated not needed
+01-01 04:31:24.938 I/ActivityManager(  509): Start proc 9101:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:11/u0ai11 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:11}
+01-01 04:31:24.980 I/cr_SplitCompatApp( 9101): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:11 isIsolated=true
+01-01 04:31:24.993 I/chromium( 9101): [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+01-01 04:31:24.995 I/ActivityManager(  509): Killing 9101:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:11/u0a125i-8989 (adj 0): isolated not needed
+01-01 04:31:25.450 I/ActivityManager(  509): Start proc 9123:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:12/u0ai12 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:12}
+01-01 04:31:25.492 I/cr_SplitCompatApp( 9123): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:12 isIsolated=true
+01-01 04:31:25.583 I/chromium( 9123): [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+01-01 04:31:25.584 I/ActivityManager(  509): Killing 9123:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:12/u0a125i-8988 (adj 0): isolated not needed
+01-01 04:31:26.121 I/ActivityManager(  509): Force stopping com.roadsquad.game appid=10174 user=0: from pid 9147
+01-01 04:31:26.122 I/ActivityManager(  509): Killing 8534:com.roadsquad.game/u0a174 (adj 700): stop com.roadsquad.game due to from pid 9147
+01-01 04:31:26.122 I/ActivityManager(  509): Killing 8562:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a174i4 (adj 0): isolated not needed
+01-01 04:31:26.122 W/ActivityTaskManager(  509): Force removing ActivityRecord{154710e u0 com.roadsquad.game/.Main} t13 f}}: app died, no saved state
+01-01 04:31:26.123 W/InputManager-JNI(  509): Input channel object '76fc5ad com.roadsquad.game/com.roadsquad.game.Main (client)' was disposed without first being removed with the input manager!
+01-01 04:31:26.123 W/UsageStatsService(  509): Unexpected activity event reported! (com.roadsquad.game/com.roadsquad.game.Main event : 23 instanceId : 229513993)
+01-01 04:31:26.131 D/CarrierSvcBindHelper( 1070): onHandleForceStop: [com.roadsquad.game]
+01-01 04:31:26.137 V/ActivityManager(  509): Got obituary of 8534:com.roadsquad.game
+01-01 04:31:26.311 I/ActivityManager(  509): Start proc 9150:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:13/u0ai13 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:13}
+01-01 04:31:26.343 I/cr_SplitCompatApp( 9150): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:13 isIsolated=true
+01-01 04:31:26.361 I/chromium( 9150): [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+01-01 04:31:26.362 I/ActivityManager(  509): Killing 9150:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:13/u0a125i-8987 (adj 0): isolated not needed
+01-01 04:31:27.166 I/ActivityManager(  509): Force stopping com.roadsquad.game appid=10174 user=-1: installPackageLI
+01-01 04:31:27.166 I/PackageManager(  509): Update package com.roadsquad.game code path from /data/app/~~_sk0l5-DiaHPuSz3BztK6g==/com.roadsquad.game-9x33IRlWx_iNFwv3poz7qQ== to /data/app/~~CUKaKdJ05qoG5PTAmDd6SA==/com.roadsquad.game-FA3y-kU3W_MUd5IsbzoPiQ==; Retain data and using new
+01-01 04:31:27.195 W/ziparchive(  509): Unable to open '/data/app/~~CUKaKdJ05qoG5PTAmDd6SA==/com.roadsquad.game-FA3y-kU3W_MUd5IsbzoPiQ==/base.dm': No such file or directory
+01-01 04:31:27.195 I/PackageDexOptimizer(  509): Running dexopt (dexoptNeeded=1) on: /data/app/~~CUKaKdJ05qoG5PTAmDd6SA==/com.roadsquad.game-FA3y-kU3W_MUd5IsbzoPiQ==/base.apk pkg=com.roadsquad.game isa=x86_64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~CUKaKdJ05qoG5PTAmDd6SA==/com.roadsquad.game-FA3y-kU3W_MUd5IsbzoPiQ==/oat classLoaderContext=PCL[]{}
+01-01 04:31:27.195 V/installd(  438): DexInv: --- BEGIN '/data/app/~~CUKaKdJ05qoG5PTAmDd6SA==/com.roadsquad.game-FA3y-kU3W_MUd5IsbzoPiQ==/base.apk' ---
+01-01 04:31:27.196 V/installd(  438): Running /apex/com.android.art/bin/dex2oat64 in=base.apk out=/data/app/~~CUKaKdJ05qoG5PTAmDd6SA==/com.roadsquad.game-FA3y-kU3W_MUd5IsbzoPiQ==/oat/x86_64/base.odex
+01-01 04:31:27.217 W/dex2oat64( 9186): /apex/com.android.art/bin/dex2oat64 --zip-fd=8 --zip-location=base.apk --oat-fd=9 --oat-location=/data/app/~~CUKaKdJ05qoG5PTAmDd6SA==/com.roadsquad.game-FA3y-kU3W_MUd5IsbzoPiQ==/oat/x86_64/base.odex --input-vdex-fd=-1 --output-vdex-fd=10 --swap-fd=11 --classpath-dir=/data/app/~~CUKaKdJ05qoG5PTAmDd6SA==/com.roadsquad.game-FA3y-kU3W_MUd5IsbzoPiQ== --class-loader-context=PCL[]{} --compact-dex-level=none --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=speed-profile --compilation-reason=install --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:35 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m
+01-01 04:31:27.217 I/dex2oat64( 9186): /apex/com.android.art/bin/dex2oat64 --input-vdex-fd=-1 --output-vdex-fd=10 --classpath-dir=/data/app/~~CUKaKdJ05qoG5PTAmDd6SA==/com.roadsquad.game-FA3y-kU3W_MUd5IsbzoPiQ== --class-loader-context=PCL[]{} --compact-dex-level=none --compiler-filter=speed-profile --compilation-reason=install --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info
+01-01 04:31:27.262 I/ActivityManager(  509): Start proc 9188:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:14/u0ai14 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:14}
+01-01 04:31:27.281 V/installd(  438): DexInv: --- END '/data/app/~~CUKaKdJ05qoG5PTAmDd6SA==/com.roadsquad.game-FA3y-kU3W_MUd5IsbzoPiQ==/base.apk' (success) ---
+01-01 04:31:27.284 I/ActivityManager(  509): Force stopping com.roadsquad.game appid=10174 user=0: pkg removed
+01-01 04:31:27.295 I/Telecom (  509): CarModeTracker: Package com.roadsquad.game is not tracked.: SSH.oR@Alk
+01-01 04:31:27.307 I/cr_SplitCompatApp( 9188): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:14 isIsolated=true
+01-01 04:31:27.308 I/SdkSandboxManager(  509): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10174, mPackageName='com.roadsquad.game'}
+01-01 04:31:27.309 W/AlarmManager(  509): Package com.roadsquad.game, uid 10174 lost permission to set exact alarms!
+01-01 04:31:27.319 D/MediaPlayerList( 8662): Name of package changed: com.roadsquad.game
+01-01 04:31:27.333 D/CarrierSvcBindHelper( 1070): onPackageUpdateFinished: com.roadsquad.game
+01-01 04:31:27.333 D/CarrierSvcBindHelper( 1070): onPackageModified: com.roadsquad.game
+01-01 04:31:27.335 D/ImsResolver( 1070): maybeAddedImsService, packageName: com.roadsquad.game
+01-01 04:31:27.354 I/SdkSandboxManager(  509): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10174, mPackageName='com.roadsquad.game'}
+01-01 04:31:27.364 I/ProximityAuth( 6928): [RecentAppsMediator] Package added: (user=UserHandle{0}) com.roadsquad.game
+01-01 04:31:27.391 I/ActivityTaskManager(  509): START u0 {flg=0x10000000 cmp=com.roadsquad.game/.Main} from uid 0
+01-01 04:31:27.403 D/CoreBackPreview(  509): Window{1163595 u0 Splash Screen com.roadsquad.game}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@47db29b, mPriority=0}
+01-01 04:31:27.464 I/ActivityManager(  509): Start proc 9242:com.roadsquad.game/u0a174 for next-top-activity {com.roadsquad.game/com.roadsquad.game.Main}
+01-01 04:31:27.517 I/.roadsquad.game( 9242): Using CollectorTypeCC GC.
+01-01 04:31:27.518 W/.roadsquad.game( 9242): Unexpected CPU variant for x86: x86_64.
+01-01 04:31:27.518 W/.roadsquad.game( 9242): Known variants: atom, sandybridge, silvermont, kabylake, default
+01-01 04:31:27.527 I/chromium( 9188): [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+01-01 04:31:27.541 I/ActivityManager(  509): Process com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:14 (pid 9188) has died: cch+5 CEM 
+01-01 04:31:27.574 W/SQLiteLog( 6983): (28) double-quoted string literal: "com.roadsquad.game"
+01-01 04:31:27.605 W/ActivityManager(  509): Scheduling restart of crashed service com.android.chrome/org.chromium.content.app.SandboxedProcessService0:14 in 1000ms for connection
+01-01 04:31:27.664 I/FontLog ( 6928): Package com.roadsquad.game has no metadata [CONTEXT service_id=132 ]
+01-01 04:31:27.710 D/nativeloader( 9242): Configuring classloader-namespace for other apk /data/app/~~CUKaKdJ05qoG5PTAmDd6SA==/com.roadsquad.game-FA3y-kU3W_MUd5IsbzoPiQ==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~CUKaKdJ05qoG5PTAmDd6SA==/com.roadsquad.game-FA3y-kU3W_MUd5IsbzoPiQ==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.roadsquad.game
+01-01 04:31:27.720 V/GraphicsEnvironment( 9242): ANGLE Developer option for 'com.roadsquad.game' set to: 'default'
+01-01 04:31:27.720 V/GraphicsEnvironment( 9242): ANGLE GameManagerService for com.roadsquad.game: false
+01-01 04:31:27.760 I/WebViewFactory( 9242): Loading com.google.android.webview version 109.0.5414.123 (code 541412337)
+01-01 04:31:27.779 W/.roadsquad.game( 9242): Entry not found
+01-01 04:31:27.783 D/nativeloader( 9242): Configuring classloader-namespace for other apk /data/app/~~yr2yuWDGooGhG1MpCYrFiw==/com.google.android.trichromelibrary_541412337-eHwMaOIIAA7jLldbi_NGlA==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~0Yj8pkMvx10vDZq1H9lk2A==/com.google.android.webview-E7dOTEh6ygyo2C2uvm-6Rw==/lib/x86_64:/data/app/~~0Yj8pkMvx10vDZq1H9lk2A==/com.google.android.webview-E7dOTEh6ygyo2C2uvm-6Rw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~yr2yuWDGooGhG1MpCYrFiw==/com.google.android.trichromelibrary_541412337-eHwMaOIIAA7jLldbi_NGlA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+01-01 04:31:27.786 D/nativeloader( 9242): Configuring classloader-namespace for other apk /data/app/~~0Yj8pkMvx10vDZq1H9lk2A==/com.google.android.webview-E7dOTEh6ygyo2C2uvm-6Rw==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~0Yj8pkMvx10vDZq1H9lk2A==/com.google.android.webview-E7dOTEh6ygyo2C2uvm-6Rw==/lib/x86_64:/data/app/~~0Yj8pkMvx10vDZq1H9lk2A==/com.google.android.webview-E7dOTEh6ygyo2C2uvm-6Rw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~yr2yuWDGooGhG1MpCYrFiw==/com.google.android.trichromelibrary_541412337-eHwMaOIIAA7jLldbi_NGlA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+01-01 04:31:27.839 E/VerityUtils(  509): Failed to measure fs-verity, errno 1: /data/app/~~CUKaKdJ05qoG5PTAmDd6SA==/com.roadsquad.game-FA3y-kU3W_MUd5IsbzoPiQ==/base.apk
+01-01 04:31:27.997 I/cr_VariationsUtils( 9242): Failed reading seed file "/data/user/0/com.roadsquad.game/app_webview/variations_seed_new"
+01-01 04:31:28.036 E/VerityUtils(  509): Failed to measure fs-verity, errno 1: /data/app/~~CUKaKdJ05qoG5PTAmDd6SA==/com.roadsquad.game-FA3y-kU3W_MUd5IsbzoPiQ==/base.apk
+01-01 04:31:28.091 I/ActivityManager(  509): Start proc 9275:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i5 for  {com.roadsquad.game/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 04:31:28.155 I/cr_WebViewApkApp( 9275): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-01 04:31:28.160 W/chromium( 9242): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+01-01 04:31:28.211 E/chromium( 9242): [ERROR:simple_version_upgrade.cc(152)] Failed to write a new fake index.
+01-01 04:31:28.212 E/chromium( 9242): [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.roadsquad.game/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+01-01 04:31:28.212 E/chromium( 9242): [ERROR:simple_index_file.cc(614)] Could not reconstruct index from disk
+01-01 04:31:28.273 D/CoreBackPreview(  509): Window{854d1e1 u0 com.roadsquad.game/com.roadsquad.game.Main}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@74985c7, mPriority=0}
+01-01 04:31:28.637 I/ActivityTaskManager(  509): Displayed com.roadsquad.game/.Main: +1s244ms
+01-01 04:31:28.702 I/GoogleInputMethodService( 1699): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.roadsquad.game fieldId=-1 fieldName=null extras=null}, false)
+01-01 04:31:28.793 I/ActivityManager(  509): Start proc 9334:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:15/u0ai15 for  {com.android.chrome/org.chromium.content.app.SandboxedProcessService0:15}
+01-01 04:31:28.855 I/cr_SplitCompatApp( 9334): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=true processName=com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:15 isIsolated=true
+01-01 04:31:29.007 I/chromium( 9334): [INFO:child_process_service.cc(69)] ChildProcessService: Exiting child process.
+01-01 04:31:29.042 I/ActivityManager(  509): Killing 9334:com.android.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:15/u0a125i-8985 (adj 0): isolated not needed
+01-01 04:31:29.136 W/InputManager-JNI(  509): Input channel object '1163595 Splash Screen com.roadsquad.game (client)' was disposed without first being removed with the input manager!
+01-01 04:31:29.137 D/CoreBackPreview(  509): Window{1163595 u0 Splash Screen com.roadsquad.game EXITING}: Setting back callback null
+01-01 04:31:34.893 I/chromium( 9275): [INFO:audio_latency.cc(179)] audioHardwareBufferSize = 2116
+01-01 04:31:35.396 D/.roadsquad.game( 9242): PlayerBase::PlayerBase()
+01-01 04:31:53.911 I/ActivityManager(  509): Force stopping com.roadsquad.game appid=10174 user=-1: deletePackageX
+01-01 04:31:53.916 I/ActivityManager(  509): Killing 9242:com.roadsquad.game/u0a174 (adj 0): stop com.roadsquad.game due to deletePackageX
+01-01 04:31:53.917 I/ActivityManager(  509): Killing 9275:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a174i5 (adj 0): isolated not needed
+01-01 04:31:53.918 W/ActivityTaskManager(  509): Force removing ActivityRecord{d2e3f52 u0 com.roadsquad.game/.Main} t14 f}}: app died, no saved state
+01-01 04:31:53.922 W/InputManager-JNI(  509): Input channel object '854d1e1 com.roadsquad.game/com.roadsquad.game.Main (client)' was disposed without first being removed with the input manager!
+01-01 04:31:53.998 V/ActivityManager(  509): Got obituary of 9242:com.roadsquad.game
+01-01 04:31:54.052 I/ActivityManager(  509): Force stopping com.roadsquad.game appid=10174 user=0: pkg removed
+01-01 04:31:54.094 V/StorageManagerService(  509): Package com.roadsquad.game does not have legacy storage
+01-01 04:31:54.096 I/RollbackManager(  509): broadcast=ACTION_PACKAGE_FULLY_REMOVED pkg=com.roadsquad.game
+01-01 04:31:54.103 D/CarrierSvcBindHelper( 1070): onPackageRemoved: com.roadsquad.game
+01-01 04:31:54.131 W/WifiService(  509): Couldn't get PackageInfo for package:com.roadsquad.game
+01-01 04:31:54.131 D/WifiService(  509): Remove settings for package:com.roadsquad.game
+01-01 04:31:54.131 D/WifiConfigManager(  509): Remove all networks for app ApplicationInfo{ad6351c com.roadsquad.game}
+01-01 04:31:54.165 I/GameManagerService(  509): Disabling downscale for com.roadsquad.game
+01-01 04:31:54.173 I/PasspointManager(  509): No app ops listener found for com.roadsquad.game
+01-01 04:31:54.174 W/WifiService(  509): Couldn't get PackageInfo for package:com.roadsquad.game
+01-01 04:31:54.174 D/WifiService(  509): Remove settings for package:com.roadsquad.game
+01-01 04:31:54.174 D/WifiConfigManager(  509): Remove all networks for app ApplicationInfo{8a42b86 com.roadsquad.game}
+01-01 04:31:54.216 I/ProximityAuth( 6928): [RecentAppsMediator] Package removed: (user=UserHandle{0}) com.roadsquad.game
+01-01 04:31:54.289 I/Telecom (  509): CarModeTracker: Package com.roadsquad.game is not tracked.: SSH.oR@AnE
+01-01 04:31:54.441 I/ConditionProviders(  509): Disallowing condition provider com.roadsquad.game (userSet: true)
+01-01 04:31:54.465 I/PasspointManager(  509): No app ops listener found for com.roadsquad.game
+01-01 04:31:54.484 E/AppOps  (  509): package com.roadsquad.game not found, can't check for attributionTag null
+01-01 04:31:54.484 E/AppOps  (  509): Bad call made by uid 1041. Package "com.roadsquad.game" does not belong to uid 10174.
+01-01 04:31:54.486 I/BlockstoreStorage( 6983): Clearing all the Blockstore Data for package com.roadsquad.game [CONTEXT service_id=258 ]
+01-01 04:31:54.487 E/AppOps  (  509): java.lang.SecurityException: Specified package "com.roadsquad.game" under uid 10174 but it is not
+01-01 04:31:54.494 E/AppOps  (  509): package com.roadsquad.game not found, can't check for attributionTag null
+01-01 04:31:54.494 E/AppOps  (  509): Bad call made by uid 1041. Package "com.roadsquad.game" does not belong to uid 10174.
+01-01 04:31:54.494 E/AppOps  (  509): java.lang.SecurityException: Specified package "com.roadsquad.game" under uid 10174 but it is not
+01-01 04:31:54.494 E/AppOps  (  509): package com.roadsquad.game not found, can't check for attributionTag null
+01-01 04:31:54.494 E/AppOps  (  509): Bad call made by uid 1041. Package "com.roadsquad.game" does not belong to uid 10174.
+01-01 04:31:54.495 E/AppOps  (  509): java.lang.SecurityException: Specified package "com.roadsquad.game" under uid 10174 but it is not
+01-01 04:31:54.495 E/AppOps  (  509): package com.roadsquad.game not found, can't check for attributionTag null
+01-01 04:31:54.495 E/AppOps  (  509): Bad call made by uid 1041. Package "com.roadsquad.game" does not belong to uid 10174.
+01-01 04:31:54.496 E/AppOps  (  509): java.lang.SecurityException: Specified package "com.roadsquad.game" under uid 10174 but it is not
+01-01 04:31:54.496 E/AppOps  (  509): package com.roadsquad.game not found, can't check for attributionTag null
+01-01 04:31:54.496 E/AppOps  (  509): Bad call made by uid 1041. Package "com.roadsquad.game" does not belong to uid 10174.
+01-01 04:31:54.496 E/AppOps  (  509): java.lang.SecurityException: Specified package "com.roadsquad.game" under uid 10174 but it is not
+01-01 04:31:54.496 E/AppOps  (  509): package com.roadsquad.game not found, can't check for attributionTag null
+01-01 04:31:54.496 E/AppOps  (  509): Bad call made by uid 1041. Package "com.roadsquad.game" does not belong to uid 10174.
+01-01 04:31:54.496 E/AppOps  (  509): java.lang.SecurityException: Specified package "com.roadsquad.game" under uid 10174 but it is not
+01-01 04:31:54.496 E/AppOps  (  509): package com.roadsquad.game not found, can't check for attributionTag null
+01-01 04:31:54.496 E/AppOps  (  509): Bad call made by uid 1041. Package "com.roadsquad.game" does not belong to uid 10174.
+01-01 04:31:54.500 E/AppOps  (  509): java.lang.SecurityException: Specified package "com.roadsquad.game" under uid 10174 but it is not
+01-01 04:31:54.500 E/AppOps  (  509): package com.roadsquad.game not found, can't check for attributionTag null
+01-01 04:31:54.500 E/AppOps  (  509): Bad call made by uid 1041. Package "com.roadsquad.game" does not belong to uid 10174.
+01-01 04:31:54.503 E/AppOps  (  509): java.lang.SecurityException: Specified package "com.roadsquad.game" under uid 10174 but it is not
+01-01 04:31:54.521 E/AppOps  (  509): package com.roadsquad.game not found, can't check for attributionTag null
+01-01 04:31:54.522 E/AppOps  (  509): Bad call made by uid 1041. Package "com.roadsquad.game" does not belong to uid 10174.
+01-01 04:31:54.522 E/AppOps  (  509): java.lang.SecurityException: Specified package "com.roadsquad.game" under uid 10174 but it is not
+01-01 04:31:54.524 D/Launcher.Model( 1107): package removed received com.roadsquad.game
+01-01 04:31:54.652 E/AppOps  (  509): Bad call made by uid 1041. Package "com.roadsquad.game" does not belong to uid 10174.
+01-01 04:31:54.653 E/AppOps  (  509): java.lang.SecurityException: Specified package "com.roadsquad.game" under uid 10174 but it is not
+01-01 04:31:54.665 E/AppOps  (  509): Bad call made by uid 1041. Package "com.roadsquad.game" does not belong to uid 10174.
+01-01 04:31:54.665 E/AppOps  (  509): java.lang.SecurityException: Specified package "com.roadsquad.game" under uid 10174 but it is not
+01-01 04:31:54.668 W/ziparchive(  509): Unable to open '/data/app/~~scqsXGy0SkM7ofTSw0FpoA==/com.roadsquad.game-tOEJ1rbS84e81PDnRrj02A==/base.dm': No such file or directory
+01-01 04:31:54.669 D/PackageUpdatedTask( 1107): Removing app iconcom.roadsquad.game
+01-01 04:31:54.671 E/AppOps  (  509): Bad call made by uid 1041. Package "com.roadsquad.game" does not belong to uid 10174.
+01-01 04:31:54.671 E/UninstallPackageIntentO( 6983): Package still installed com.roadsquad.game
+01-01 04:31:54.697 D/ModelWriter( 1107): removing items from db . Reason: [removed because the corresponding package or component is removed. mOp=3 removedPackages=[com.roadsquad.game] removedComponents=[]]
+01-01 04:31:54.698 E/AppOps  (  509): java.lang.SecurityException: Specified package "com.roadsquad.game" under uid 10174 but it is not
+01-01 04:31:54.710 I/PackageDexOptimizer(  509): Running dexopt (dexoptNeeded=1) on: /data/app/~~scqsXGy0SkM7ofTSw0FpoA==/com.roadsquad.game-tOEJ1rbS84e81PDnRrj02A==/base.apk pkg=com.roadsquad.game isa=x86_64 dexoptFlags=boot_complete,profile_guided,public,enable_hidden_api_checks targetFilter=speed-profile oatDir=/data/app/~~scqsXGy0SkM7ofTSw0FpoA==/com.roadsquad.game-tOEJ1rbS84e81PDnRrj02A==/oat classLoaderContext=PCL[]{}
+01-01 04:31:54.712 V/installd(  438): DexInv: --- BEGIN '/data/app/~~scqsXGy0SkM7ofTSw0FpoA==/com.roadsquad.game-tOEJ1rbS84e81PDnRrj02A==/base.apk' ---
+01-01 04:31:54.712 V/installd(  438): Running /apex/com.android.art/bin/dex2oat64 in=base.apk out=/data/app/~~scqsXGy0SkM7ofTSw0FpoA==/com.roadsquad.game-tOEJ1rbS84e81PDnRrj02A==/oat/x86_64/base.odex
+01-01 04:31:54.760 W/dex2oat64( 9423): /apex/com.android.art/bin/dex2oat64 --zip-fd=8 --zip-location=base.apk --oat-fd=9 --oat-location=/data/app/~~scqsXGy0SkM7ofTSw0FpoA==/com.roadsquad.game-tOEJ1rbS84e81PDnRrj02A==/oat/x86_64/base.odex --input-vdex-fd=-1 --output-vdex-fd=10 --swap-fd=11 --classpath-dir=/data/app/~~scqsXGy0SkM7ofTSw0FpoA==/com.roadsquad.game-tOEJ1rbS84e81PDnRrj02A== --class-loader-context=PCL[]{} --compact-dex-level=none --instruction-set=x86_64 --instruction-set-features=default --instruction-set-variant=x86_64 --compiler-filter=speed-profile --compilation-reason=install --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info --runtime-arg -Xtarget-sdk-version:35 --runtime-arg -Xhidden-api-policy:enabled --runtime-arg -Xms64m --runtime-arg -Xmx512m
+01-01 04:31:54.761 I/dex2oat64( 9423): /apex/com.android.art/bin/dex2oat64 --input-vdex-fd=-1 --output-vdex-fd=10 --classpath-dir=/data/app/~~scqsXGy0SkM7ofTSw0FpoA==/com.roadsquad.game-tOEJ1rbS84e81PDnRrj02A== --class-loader-context=PCL[]{} --compact-dex-level=none --compiler-filter=speed-profile --compilation-reason=install --max-image-block-size=524288 --resolve-startup-const-strings=true --generate-mini-debug-info
+01-01 04:31:54.827 I/Icing   ( 6983): doRemovePackageData com.roadsquad.game
+01-01 04:31:54.838 W/SQLiteLog( 6983): (28) double-quoted string literal: "com.roadsquad.game"
+01-01 04:31:54.946 V/installd(  438): DexInv: --- END '/data/app/~~scqsXGy0SkM7ofTSw0FpoA==/com.roadsquad.game-tOEJ1rbS84e81PDnRrj02A==/base.apk' (success) ---
+01-01 04:31:54.946 V/BackupManagerService(  509): [UserID:0] restoreAtInstall pkg=com.roadsquad.game token=4 restoreSet=0
+01-01 04:31:54.956 I/SdkSandboxManager(  509): No SDKs used. Skipping SDK data reconcilation for CallingInfo{mUid=10175, mPackageName='com.roadsquad.game'}
+01-01 04:31:54.965 D/MediaPlayerList( 8662): Name of package changed: com.roadsquad.game
+01-01 04:31:55.008 I/ActivityTaskManager(  509): START u0 {flg=0x10000000 cmp=com.roadsquad.game/.Main} from uid 0
+01-01 04:31:55.057 D/MediaPlayerList( 8662): Name of package changed: com.roadsquad.game
+01-01 04:31:55.060 W/BackupTransportManager(  509): Package com.roadsquad.game enabled setting: 0
+01-01 04:31:55.070 D/CoreBackPreview(  509): Window{78980b1 u0 Splash Screen com.roadsquad.game}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@4ae5917, mPriority=0}
+01-01 04:31:55.085 I/.roadsquad.game( 9452): Using CollectorTypeCC GC.
+01-01 04:31:55.086 W/.roadsquad.game( 9452): Unexpected CPU variant for x86: x86_64.
+01-01 04:31:55.086 W/.roadsquad.game( 9452): Known variants: atom, sandybridge, silvermont, kabylake, default
+01-01 04:31:55.111 I/ActivityManager(  509): Start proc 9452:com.roadsquad.game/u0a175 for next-top-activity {com.roadsquad.game/com.roadsquad.game.Main}
+01-01 04:31:55.152 E/VerityUtils(  509): Failed to measure fs-verity, errno 1: /data/app/~~scqsXGy0SkM7ofTSw0FpoA==/com.roadsquad.game-tOEJ1rbS84e81PDnRrj02A==/base.apk
+01-01 04:31:55.164 D/CarrierSvcBindHelper( 1070): onPackageAdded: com.roadsquad.game
+01-01 04:31:55.186 D/CarrierSvcBindHelper( 1070): onPackageModified: com.roadsquad.game
+01-01 04:31:55.186 D/ImsResolver( 1070): maybeAddedImsService, packageName: com.roadsquad.game
+01-01 04:31:55.188 D/ImsResolver( 1070): maybeAddedImsService, packageName: com.roadsquad.game
+01-01 04:31:55.200 D/nativeloader( 9452): Configuring classloader-namespace for other apk /data/app/~~scqsXGy0SkM7ofTSw0FpoA==/com.roadsquad.game-tOEJ1rbS84e81PDnRrj02A==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~scqsXGy0SkM7ofTSw0FpoA==/com.roadsquad.game-tOEJ1rbS84e81PDnRrj02A==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.roadsquad.game
+01-01 04:31:55.229 V/GraphicsEnvironment( 9452): ANGLE Developer option for 'com.roadsquad.game' set to: 'default'
+01-01 04:31:55.229 V/GraphicsEnvironment( 9452): ANGLE GameManagerService for com.roadsquad.game: false
+01-01 04:31:55.240 I/ProximityAuth( 6928): [RecentAppsMediator] Package added: (user=UserHandle{0}) com.roadsquad.game
+01-01 04:31:55.287 I/BlockstoreStorage( 6983): Clearing Blockstore Data for package com.roadsquad.game [CONTEXT service_id=258 ]
+01-01 04:31:55.313 I/FontLog ( 6928): Package com.roadsquad.game has no metadata [CONTEXT service_id=132 ]
+01-01 04:31:55.427 I/WebViewFactory( 9452): Loading com.google.android.webview version 109.0.5414.123 (code 541412337)
+01-01 04:31:55.703 W/.roadsquad.game( 9452): Entry not found
+01-01 04:31:55.703 D/nativeloader( 9452): Configuring classloader-namespace for other apk /data/app/~~yr2yuWDGooGhG1MpCYrFiw==/com.google.android.trichromelibrary_541412337-eHwMaOIIAA7jLldbi_NGlA==/TrichromeLibrary.apk. target_sdk_version=33, uses_libraries=ALL, library_path=/data/app/~~0Yj8pkMvx10vDZq1H9lk2A==/com.google.android.webview-E7dOTEh6ygyo2C2uvm-6Rw==/lib/x86_64:/data/app/~~0Yj8pkMvx10vDZq1H9lk2A==/com.google.android.webview-E7dOTEh6ygyo2C2uvm-6Rw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~yr2yuWDGooGhG1MpCYrFiw==/com.google.android.trichromelibrary_541412337-eHwMaOIIAA7jLldbi_NGlA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+01-01 04:31:55.705 D/nativeloader( 9452): Configuring classloader-namespace for other apk /data/app/~~0Yj8pkMvx10vDZq1H9lk2A==/com.google.android.webview-E7dOTEh6ygyo2C2uvm-6Rw==/WebViewGoogle.apk. target_sdk_version=33, uses_libraries=, library_path=/data/app/~~0Yj8pkMvx10vDZq1H9lk2A==/com.google.android.webview-E7dOTEh6ygyo2C2uvm-6Rw==/lib/x86_64:/data/app/~~0Yj8pkMvx10vDZq1H9lk2A==/com.google.android.webview-E7dOTEh6ygyo2C2uvm-6Rw==/WebViewGoogle.apk!/lib/x86_64:/data/app/~~yr2yuWDGooGhG1MpCYrFiw==/com.google.android.trichromelibrary_541412337-eHwMaOIIAA7jLldbi_NGlA==/TrichromeLibrary.apk!/lib/x86_64, permitted_path=/data:/mnt/expand
+01-01 04:31:55.780 I/cr_VariationsUtils( 9452): Failed reading seed file "/data/user/0/com.roadsquad.game/app_webview/variations_seed_new"
+01-01 04:31:55.780 I/cr_VariationsUtils( 9452): Failed reading seed file "/data/user/0/com.roadsquad.game/app_webview/variations_seed"
+01-01 04:31:55.817 I/AiAiEcho( 1827): EchoSearch: AppFetcherImpl is initialized with [19] apps [time=2, reason=com.roadsquad.game is added]
+01-01 04:31:55.834 I/ActivityManager(  509): Start proc 9489:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i6 for  {com.roadsquad.game/org.chromium.content.app.SandboxedProcessService0:0}
+01-01 04:31:55.865 W/chromium( 9452): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+01-01 04:31:55.909 I/cr_WebViewApkApp( 9489): Launched version=109.0.5414.123 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+01-01 04:31:56.036 D/CoreBackPreview(  509): Window{c81e85b u0 com.roadsquad.game/com.roadsquad.game.Main}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@1a50a0d, mPriority=0}
+01-01 04:31:56.211 D/PersistedStoragePackageUninstalledReceiver( 5141): Received android.intent.action.PACKAGE_FULLY_REMOVED for com.roadsquad.game for u0
+01-01 04:31:56.224 D/MediaProvider( 1805): Deleted 0 Android/media items belonging to com.roadsquad.game on /data/user/0/com.google.android.providers.media.module/databases/external.db
+01-01 04:31:56.226 D/MediaGrants( 1805): Removed 0 media_grants for com.roadsquad.game. Reason: Package orphaned
+01-01 04:31:56.422 I/ActivityTaskManager(  509): Displayed com.roadsquad.game/.Main: +1s408ms
+01-01 04:31:56.464 I/GoogleInputMethodService( 1699): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.roadsquad.game fieldId=-1 fieldName=null extras=null}, false)
+01-01 04:31:56.941 D/CoreBackPreview(  509): Window{78980b1 u0 Splash Screen com.roadsquad.game EXITING}: Setting back callback null
+01-01 04:31:56.946 W/InputManager-JNI(  509): Input channel object '78980b1 Splash Screen com.roadsquad.game (client)' was disposed without first being removed with the input manager!
+01-01 04:32:02.641 I/chromium( 9489): [INFO:audio_latency.cc(179)] audioHardwareBufferSize = 2116
+01-01 04:32:03.138 D/.roadsquad.game( 9452): PlayerBase::PlayerBase()
+01-01 04:32:13.966 I/.roadsquad.game( 9452): Background concurrent copying GC freed 29871(1737KB) AllocSpace objects, 6(184KB) LOS objects, 49% free, 2424KB/4849KB, paused 91us,13us total 109.435ms
+01-01 04:33:25.671 I/AndroidRuntime( 9636): VM exiting with result code 0, cleanup skipped.
+01-01 04:33:27.589 I/AndroidRuntime( 9672): VM exiting with result code 0, cleanup skipped.
+01-01 04:33:27.730 I/AndroidRuntime( 9703): VM exiting with result code 0, cleanup skipped.
+01-01 04:33:27.980 I/AndroidRuntime( 9723): VM exiting with result code 0, cleanup skipped.
+01-01 04:33:28.139 I/AndroidRuntime( 9742): VM exiting with result code 0, cleanup skipped.
+01-01 04:33:28.386 I/AndroidRuntime( 9761): VM exiting with result code 0, cleanup skipped.
+01-01 04:34:22.982 I/GoogleInputMethodService( 1699): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x12000000 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.roadsquad.game fieldId=-1 fieldName=null extras=null}, false)
+01-01 04:36:29.978 I/.roadsquad.game( 9452): Explicit concurrent copying GC freed 19078(687KB) AllocSpace objects, 0(0B) LOS objects, 49% free, 2413KB/4827KB, paused 2.438ms,10us total 11.882ms
