@@ -97,14 +97,14 @@ h1{font-size:calc(clamp(44px,13vw,52px)*var(--t,1));line-height:1.05;margin:0;fo
 </style>
 <style>
 #hold{background:#0d8075;border-radius:18px;padding:6px 3px;min-height:52px;font-size:calc(21px*var(--t,1));line-height:1.1;box-shadow:0 6px 0 #06453f;margin-bottom:6px;background-image:linear-gradient(#ffffff4d,#ffffff00 56%)}#hold:active{transform:translateY(4px);box-shadow:none}#hold small{display:block;font-size:calc(14px*var(--t,1));margin-top:2px}#hold small:empty{display:none}
-#play.three{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px 8px}#play.three #go{grid-column:1/4!important;grid-row:2!important;min-height:62px}#play.three :is(#end,#rush,#hold){font-size:calc(18px*var(--t,1));padding:5px 2px;min-height:50px}#play.three small{white-space:nowrap}
+#play.three{gap:9px 8px}#play.three #go{min-height:62px}#play.three :is(#end,#rush,#hold){grid-column:span 4;font-size:calc(18px*var(--t,1));padding:5px 2px;min-height:50px}#play.three :is(#end,#rush,#hold) small{white-space:nowrap}
 </style>
 <div id="menu">
-  <div id="head"><div id="stars" hidden></div><h1 id="ttl">Road squad</h1><p id="sub">Drag to move. Your squad never stops firing. Shoot gates for soldiers, crates for weapons, and pick new powers on the way.</p><button id="path" aria-label="Road map"></button><div id="rks"><button id="rk" aria-label="Army rank" hidden></button><button id="glo" aria-label="Rebirth" hidden></button></div><div id="res"></div><button id="ara" lang="ar" data-raw="1" hidden>العربية</button></div>
+  <div id="head"><div id="stars" hidden></div><h1 id="ttl">Road squad</h1><p id="sub">Drag to move. Your squad never stops firing. Shoot gates for soldiers, crates for weapons, and pick new powers on the way.</p><button id="path" aria-label="Levels"></button><div id="rks"><button id="rk" aria-label="Army rank" hidden></button><button id="glo" aria-label="Rebirth" hidden></button></div><div id="res"></div><button id="ara" lang="ar" data-raw="1" hidden>العربية</button></div>
   <div id="dock"><button id="goal" hidden></button><div id="shop"></div>
   <div id="tools"><button id="bh"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="5.500"/><path d="M2 23c0-13 20-13 20 0z"/></svg>Heroes<i class="dot" id="bhn" hidden></i></button><button id="bg"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 2h4c1 4 7 4 8 0h4l2 8-3 1.500V22H5V11.500L2 10zM8 14h8v2.500H8z"/></svg>Gear<i class="dot" id="bgn" hidden></i></button><button id="bs"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 1h18l2.500 8c0 2-1.300 3.300-2.500 3.500V23H3V12.500C1.800 12.300.5 11 .5 9zM6 14v6h6v-6zM15 14v9h3.500v-9z"/></svg>Shop<i id="bsn" hidden></i></button><button id="bm"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M8 1h8v3h4v19H4V4h4zM6.500 13l4.500 5 7-8.500-2.300-1.900-4.900 6-2.200-2.500z"/></svg>Quests<i id="bmn" hidden></i></button><button id="bl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6 1h12v3h5c0 5.500-2 8-5.500 8.800-.9 1.900-2.200 3-4 3.500V19H18v4H6v-4h4.500v-2.700c-1.800-.5-3.100-1.600-4-3.500C3 12 1 9.500 1 4h5zM6 6.500H3.700c.3 1.900 1 3 2.300 3.600zM18 6.500v3.600c1.300-.6 2-1.700 2.300-3.600z"/></svg>Ranks</button></div>
   <button id="share" hidden>Challenge friends</button>
-  <div id="play"><button id="end">Endless<small></small></button><button id="rush">Boss rush<small></small></button><button id="hold" hidden>Last stand<small></small></button><button id="go">Start level 1</button></div>
+  <div id="play"><button id="end">Endless<small></small></button><button id="rush">Boss rush<small></small></button><button id="hold" hidden>Last stand<small></small></button><button id="lvb" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1.2" width="6.400" height="6.800" rx="1.900" fill="#fff"/><rect x="8.8" y="1.2" width="6.400" height="6.800" rx="1.900" fill="#fff"/><rect x="16.6" y="1.2" width="6.400" height="6.800" rx="1.900" fill="#fff"/><rect x="1" y="9" width="6.400" height="6.800" rx="1.900" fill="#fff"/><rect x="8.8" y="9" width="6.400" height="6.800" rx="1.900" fill="#fff"/><rect x="16.6" y="9" width="6.400" height="6.800" rx="1.900" fill="#ffc928"/><rect x="1" y="16.8" width="6.400" height="6.800" rx="1.900" fill="#6d8299"/><rect x="8.8" y="16.8" width="6.400" height="6.800" rx="1.900" fill="#6d8299"/><rect x="16.6" y="16.8" width="6.400" height="6.800" rx="1.900" fill="#6d8299"/></svg>Levels<i id="lvn" hidden></i></button><button id="go">Start level 1</button></div>
   <div id="rest"><button id="opt" hidden>Settings</button><button id="quit" hidden>Quit to main menu</button></div></div>
 </div>
 <style>
@@ -218,9 +218,11 @@ button{transition:transform .07s,filter .07s}button:active{filter:brightness(.94
 <style>
 /* shop, quests and the speed button */
 #tools{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}#tools button{font-size:calc(15px*var(--t,1))}
-#bmn,#bsn{position:absolute;right:-3px;top:-8px;min-width:26px;height:26px;border-radius:13px;background:var(--red);font-style:normal;font-size:calc(16px*var(--t,1));line-height:26px;padding:0 6px}
-#play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:12px 10px}
-#play #go{grid-column:2;grid-row:1/3}#play.one #go{grid-column:1/3;min-height:66px}
+#bmn,#bsn,#lvn{position:absolute;right:-3px;top:-8px;min-width:26px;height:26px;border-radius:13px;background:var(--red);font-style:normal;font-size:calc(16px*var(--t,1));line-height:26px;padding:0 6px}
+/* the kinds of run side by side, and under them the levels and the start button */
+#play{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px 8px}
+#end,#rush{grid-column:span 6}#play.solo #end{grid-column:1/-1}#lvb{grid-column:span 3}#play #go{grid-column:span 9}#play #lvb[hidden]+#go{grid-column:1/-1}#play.one #go{min-height:66px}
+#lvb{position:relative;display:grid;justify-items:center;align-content:center;gap:3px;background:var(--ink);border-radius:18px;padding:6px 2px;font-size:calc(18px*var(--t,1));line-height:1.1;box-shadow:0 6px 0 #06182a;margin-bottom:6px;background-image:linear-gradient(#ffffff4d,#ffffff00 56%)}#lvb:active{transform:translateY(4px);box-shadow:none}#lvb svg{width:30px;height:30px}
 #rush{background:#7a3fe0;border-radius:18px;padding:6px;font-size:calc(21px*var(--t,1));line-height:1.1;box-shadow:0 6px 0 #4a2394;margin-bottom:6px;background-image:linear-gradient(#ffffff4d,#ffffff00 56%)}#rush:active{transform:translateY(4px);box-shadow:none}#go:disabled,#end:disabled{filter:grayscale(.8);opacity:.75}#rush:disabled{filter:saturate(.35);cursor:default}
 #end,#rush{min-height:52px}#rush small{display:block;font-size:calc(14px*var(--t,1));margin-top:2px}#rush small:empty{display:none}
 #spd{position:fixed;right:14px;top:64px;width:58px;height:44px;border-radius:12px;background:var(--ink);font-size:calc(22px*var(--t,1));box-shadow:inset 0 2px 0 #ffffff24,0 3px 0 #06182a}
@@ -254,9 +256,9 @@ button{transition:transform .07s,filter .07s}button:active{filter:brightness(.94
 @keyframes shake{0%,100%{transform:none}15%,45%,75%{transform:rotate(-4deg)}30%,60%,90%{transform:rotate(4deg)}}
 @keyframes lid{0%,60%{transform:none}15%,45%{transform:rotate(-4deg)}30%{transform:rotate(4deg)}72%{transform:translate(30px,-74px) rotate(40deg)}}
 @media(max-width:350px){.cr .wait{grid-column:2/4;max-width:none;text-align:start}#tools{gap:5px}#tools button{font-size:calc(13px*var(--t,1))}#rush,#end{font-size:calc(18px*var(--t,1))}.cr{grid-template-columns:56px minmax(0,1fr) auto}.mis svg.crate{width:56px;height:54px}}
-@media(max-height:660px) and (max-aspect-ratio:1/1){#lb{height:158px}#lb svg{width:104px;height:100px}#lb::before{width:240px;height:240px}#loot h2{font-size:calc(29px*var(--t,1))}#lr{margin-bottom:14px}#lok{min-height:50px;font-size:calc(21px*var(--t,1))}#play{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1.5fr);gap:8px}#play #go{grid-column:3;grid-row:1}#play.one #go{grid-column:1/4}#end,#rush{font-size:calc(18px*var(--t,1))}#go{font-size:calc(21px*var(--t,1))}#play small{display:none!important}}
+@media(max-height:660px) and (max-aspect-ratio:1/1){#lb{height:158px}#lb svg{width:104px;height:100px}#lb::before{width:240px;height:240px}#loot h2{font-size:calc(29px*var(--t,1))}#lr{margin-bottom:14px}#lok{min-height:50px;font-size:calc(21px*var(--t,1))}#play{gap:8px}#lvb{border-radius:16px;font-size:calc(17px*var(--t,1))}#lvb svg{display:none}#end,#rush{font-size:calc(18px*var(--t,1))}#go{font-size:calc(21px*var(--t,1))}#play small{display:none!important}}
 @media(max-height:760px) and (min-height:661px){#dock{gap:8px}#play{gap:7px 10px}#end,#rush{min-height:46px;margin-bottom:5px}}
-@media(max-height:520px) and (min-aspect-ratio:1/1){#go{font-size:calc(19px*var(--t,1));min-height:44px!important}#end,#rush{font-size:calc(17px*var(--t,1));min-height:44px}#dock{gap:7px}#play{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1.5fr);gap:8px}#play #go{grid-column:3;grid-row:1}#play.one #go{grid-column:1/4}#play small{display:none!important}#lb{height:150px}#lb svg{width:100px;height:96px}}
+@media(max-height:520px) and (min-aspect-ratio:1/1){#go{font-size:calc(19px*var(--t,1));min-height:44px!important}#end,#rush{font-size:calc(17px*var(--t,1));min-height:44px}#dock{gap:7px}#play{gap:8px}#lvb{border-radius:16px;font-size:calc(17px*var(--t,1))}#lvb svg{display:none}#play small{display:none!important}#lb{height:150px}#lb svg{width:100px;height:96px}}
 </style>
 <style>
 /* right to left */
@@ -277,8 +279,8 @@ button{transition:transform .07s,filter .07s}button:active{filter:brightness(.94
 #goal span{width:38px;height:38px;border-radius:11px;display:grid;place-items:center}#goal span svg{width:26px;height:26px}#goal b{font-weight:400;display:block;font-size:calc(16px*var(--t,1));line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #goal .pb{margin:5px 0 0;height:11px}#goal small{display:block;font-size:calc(14px*var(--t,1));color:#40597a;line-height:1.15;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pb i{transition:width .9s cubic-bezier(.2,.7,.3,1)}#goal.ready .pb i{background:#1f9d4d}
 #go small{display:block;font-size:calc(14px*var(--t,1));line-height:1.15;margin-top:4px;color:#5d4300}
-button#path{background:none;padding:0;color:#fff;font-size:inherit}#path b{font-weight:400;position:relative;display:flex;align-items:center;gap:5px;background:#fff;color:var(--ink);border-radius:13px;height:38px;padding:0 11px 0 8px;margin-left:12px;font-size:calc(17px*var(--t,1));box-shadow:0 4px 0 #9db6cb;white-space:nowrap}#path b svg{width:21px;height:21px;fill:#f0a500}#path:active b{transform:translateY(3px);box-shadow:none}
-#path em,.dot{position:absolute;right:-7px;top:-9px;min-width:24px;height:24px;border-radius:12px;background:var(--red);color:#fff;font-style:normal;font-size:calc(15px*var(--t,1));line-height:24px;padding:0 5px;text-align:center}.dot{min-width:18px;width:18px;height:18px;padding:0;right:-1px;top:-5px;background:#2ec463;border:3px solid var(--ink)}
+button#path{background:none;padding:0;color:#fff;font-size:inherit}#path b{font-weight:400;position:relative;display:flex;align-items:center;gap:5px;background:var(--ink);border-radius:13px;height:36px;padding:0 11px 0 8px;margin-left:12px;font-size:calc(17px*var(--t,1));white-space:nowrap}#path b svg{width:21px;height:21px;fill:var(--gold)}
+.dot{position:absolute;right:-7px;top:-9px;min-width:24px;height:24px;border-radius:12px;background:var(--red);color:#fff;font-style:normal;font-size:calc(15px*var(--t,1));line-height:24px;padding:0 5px;text-align:center}.dot{min-width:18px;width:18px;height:18px;padding:0;right:-1px;top:-5px;background:#2ec463;border:3px solid var(--ink)}
 #cards .duo{background:#fff6d6;outline:4px solid var(--gold)}#cards em{font-style:normal;color:#a34700;display:block}
 #shuf{background:var(--ink);border-radius:14px;min-height:48px;padding:8px 20px;font-size:calc(18px*var(--t,1));box-shadow:0 5px 0 #06182a}#shuf:active{transform:translateY(4px);box-shadow:none}
 .tabs.four{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
@@ -361,7 +363,6 @@ const AR={
 "Run again":"جولة أخرى",
 "Fight again":"قاتل مرة أخرى",
 "Strength: you #, road #":"القوة: أنت {0}، الطريق {1}",
-"# Map":"{0} الخريطة",
 "Boss: *":"الزعيم: {0}",
 "*. Boss: *.":"{0}. الزعيم: {1}.",
 "Challenge friends":"تحدَّ أصدقاءك",
@@ -373,7 +374,6 @@ const AR={
 "Today":"اليوم",
 "Boss #":"الزعيم {0}",
 "Stage #":"الجزء {0}",
-"Road map":"خريطة الطريق",
 "Army rank":"رتبتك في الجيش",
 "Settings":"الإعدادات",
 "Pause":"إيقاف مؤقت",
@@ -481,7 +481,7 @@ const AR={
 "# new stars: # coins":"{0 star} جديدة: {1 coin}",
 "Today's road won: a big crate is in the shop":"فزت بطريق اليوم: في المتجر صندوق كبير لك",
 "Star chest ready.":"صندوق النجوم جاهز.",
-"Open it on the map":"افتحه في الخريطة",
+"Tap Levels to open it":"اضغط المراحل لفتحه",
 "Quest done: *":"تمت المهمة: {0}",
 "# quests done.":"أتممت {0 quest}.",
 "Rewards are waiting.":"المكافآت في انتظارك.",
@@ -809,7 +809,6 @@ const AR={
 "Hero training bundle":"حزمة تدريب البطل",
 "Elite bundle":"حزمة النخبة",
 "Royal bundle":"الحزمة الملكية",
-"Map":"الخريطة",
 "Levels":"المراحل",
 "Combos":"التركيبات",
 "Enemies":"الأعداء",
@@ -1101,7 +1100,7 @@ const AR={
 "New from level # on: four bosses, six enemies and four places.":"جديد من المرحلة {0}: أربعة زعماء وستة أعداء وأربعة أماكن.",
 "Levels with three stars have an elite version.":"المراحل ذات النجوم الثلاث لها نسخة للنخبة.",
 "And strong squads get farther on the endless road, with a stall after every stage.":"والفرق القوية تصل أبعد على طريق بلا نهاية، ومعها متجر بعد كل جزء منه.",
-"Show the map":"افتح الخريطة",
+"Show the levels":"افتح المراحل",
 "New: four bosses, six enemies, four places, elite levels with purple stars, and a stall on the endless road.":"جديد: أربعة زعماء وستة أعداء وأربعة أماكن، ومراحل للنخبة بنجوم بنفسجية، ومتجر على طريق بلا نهاية.",
 "Shield men":"حاملو الدروع",
 "run in front and take hits for the squad":"يركضون في المقدمة ويصدّون الضربات عن الفرقة",
@@ -1169,13 +1168,13 @@ const AR={
 "What it opens":"ما تفتحه لك",
 "What you give up":"ما تتخلى عنه",
 "What stays":"ما يبقى معك",
-"Your level, your coins, the three upgrades and the stars on the map.":"مرحلتك وعملاتك والترقيات الثلاث ونجوم الخريطة.",
+"Your level, your coins, the three upgrades and the stars of your levels.":"مرحلتك وعملاتك والترقيات الثلاث ونجوم المراحل.",
 "Heroes, gear, pets, uniforms, ranks, records, combos, purple stars, quests, crates and everything bought with Glory.":"الأبطال والمعدات والحيوانات والأزياء والرتب والأرقام القياسية والتركيبات والنجوم البنفسجية والمهام والصناديق، وكل ما اشتريته بالمجد.",
 "Changed your mind?":"غيّرت رأيك؟",
 "Until you win a level in this new life, you can take the rebirth back.":"ما لم تجتز مرحلة في حياتك الجديدة، يمكنك التراجع عنها.",
 "Take it back":"تراجع",
 "# m on the endless road":"{0 m} على طريق بلا نهاية",
-"# stars on the map":"{0 star} على الخريطة",
+"# stars from levels":"{0 star} من المراحل",
 "# quests":"{0 quest}",
 "# purple stars":"نجوم بنفسجية: {0}",
 "Fourth gear slot":"مكان رابع للمعدات",
@@ -1234,7 +1233,7 @@ const AR={
 "Night flame":"لهب الليل",
 "Reborn!":"بداية جديدة!",
 "Start a new life?":"تبدأ حياة جديدة؟",
-"You get # Glory and go back to level #, without coins, upgrades and map stars.":"تحصل على {0} من المجد وتعود إلى المرحلة {1}، بلا عملات ولا ترقيات ولا نجوم على الخريطة.",
+"You get # Glory and go back to level #, without coins, upgrades and level stars.":"تحصل على {0} من المجد وتعود إلى المرحلة {1}، بلا عملات ولا ترقيات ولا نجوم المراحل.",
 "Heroes, gear, pets and records stay.":"الأبطال والمعدات والحيوانات والأرقام القياسية تبقى معك.",
 "Rebirth, +# Glory":"ابدأ من جديد واربح {0} مجد",
 "Not yet":"ليس بعد",
@@ -1331,7 +1330,8 @@ const AR={
 "Your best in this life: # waves.":"أفضل ما وصلت إليه في هذه الحياة: {0 wave}.",
 "Start at wave # with # choices first, or right at the beginning.":"ابدأ من الموجة {0} مع {1 choice} في البداية، أو من أول موجة.",
 "Most waves held":"أكثر الموجات التي صمدت أمامها",
-"A new way to play waits behind your first rebirth: a wall, waves of enemies, and after every wave you build something.":"طريقة لعب جديدة تنتظرك بعد ولادتك الجديدة الأولى: سور، وموجات من الأعداء، وبعد كل موجة تبني شيئًا."};
+"A new way to play waits behind your first rebirth: a wall, waves of enemies, and after every wave you build something.":"طريقة لعب جديدة تنتظرك بعد ولادتك الجديدة الأولى: سور، وموجات من الأعداء، وبعد كل موجة تبني شيئًا.",
+"New: a Levels button next to Start. You find it after every run too.":"جديد: زر المراحل بجانب زر البدء، وتجده أيضًا بعد كل جولة."};
 // one, two, three to ten, eleven to ninety-nine, whole hundreds
 const COUNT={wave:['موجة واحدة','موجتين','موجات','موجة','موجة'],choice:['اختيار واحد','اختياران','اختيارات','اختيارًا','اختيار'],coin:['عملة واحدة','عملتين','عملات','عملة','عملة'],man:['جندي واحد','جنديين','جنود','جنديًا','جندي'],foe:['عدو واحد','عدوين','أعداء','عدوًا','عدو'],m:['متر واحد','مترين','أمتار','مترًا','متر'],sec:['ثانية واحدة','ثانيتين','ثوانٍ','ثانية','ثانية'],star:['نجمة واحدة','نجمتين','نجوم','نجمة','نجمة'],
  day:['يوم واحد','يومين','أيام','يومًا','يوم'],boss:['زعيم واحد','زعيمين','زعماء','زعيمًا','زعيم'],power:['قوة واحدة','قوتين','قوى','قوة','قوة'],crate:['صندوق واحد','صندوقين','صناديق','صندوقًا','صندوق'],gate:['بوابة واحدة','بوابتين','بوابات','بوابة','بوابة'],point:['نقطة واحدة','نقطتين','نقاط','نقطة','نقطة'],
@@ -1474,9 +1474,9 @@ const SKILLS={
  power:['Ready to fight','#ea5a1c',ITEMS.medal[2],l=>`${l*20}% chance to start with a free power`,5,3],
  head:['Head start','#28856b',ITEMS.seed[2],l=>`Every life begins at level ${1+l*2}, with upgrades at level ${l}`,10,2]};
 const skillCost=k=>SKILLS[k][5]*(gs(k)+1),CRATE_GLORY=12;
-// ---- rebirth: this life's level, coins, upgrades and map stars turn into Glory
+// ---- rebirth: this life's level, coins, upgrades and level stars turn into Glory
 const OLD='roadsquad-before',birthAt=(n=P.rb)=>Math.min(60,25+5*n),canBirth=()=>P.lv>=birthAt();
-const gloryOf=()=>{const L=P.lf,s=starSum(),p=Math.max(0,purple()-L.p);return[['lv',`Level ${P.lv}`,Math.round(1.5*Math.max(0,P.lv-15))],['m',`${num(L.m)} m on the endless road`,Math.floor(L.m/500)],['s',`${s} stars on the map`,Math.floor(s/4)],['q',`${num(L.q)} quests`,Math.floor(L.q/5)],['c',`${num(P.coins)} coins`,Math.floor(Math.sqrt(P.coins)/15)],['p',`${p} purple stars`,p*2],...(P.rb?[['w',`${L.h||0} waves in Last stand`,Math.floor((L.h||0)/2)]]:[])]},gloryDue=()=>gloryOf().reduce((a,g)=>a+g[2],0);
+const gloryOf=()=>{const L=P.lf,s=starSum(),p=Math.max(0,purple()-L.p);return[['lv',`Level ${P.lv}`,Math.round(1.5*Math.max(0,P.lv-15))],['m',`${num(L.m)} m on the endless road`,Math.floor(L.m/500)],['s',`${s} stars from levels`,Math.floor(s/4)],['q',`${num(L.q)} quests`,Math.floor(L.q/5)],['c',`${num(P.coins)} coins`,Math.floor(Math.sqrt(P.coins)/15)],['p',`${p} purple stars`,p*2],...(P.rb?[['w',`${L.h||0} waves in Last stand`,Math.floor((L.h||0)/2)]]:[])]},gloryDue=()=>gloryOf().reduce((a,g)=>a+g[2],0);
 const headStart=()=>{const l=gs('head');if(!l||!P.rb)return;if(P.lv<1+2*l){P.lv=1+2*l;P.sr=String(P.sr||'').padEnd(P.lv-1,'0');P.top=Math.max(P.top,P.lv)}P.up=P.up.map(u=>Math.max(u,l))};
 function rebirth(){if(!canBirth()||mode=='play'||waiting)return 0;const g=gloryDue();try{localStorage.setItem(OLD,JSON.stringify({...P,open:null}))}catch(e){}
  while(chestsDue()){P.sc++;P.box[P.sc%3?'big':'epic']++}
@@ -2878,7 +2878,7 @@ function goalBar(){const b=$('goal');if(mode=='play'){b.hidden=true;return}const
  b.onclick=()=>{if(g.k=='road')P.seen={...P.seen,road:today()};if(g.go=='hero')P.seen={...P.seen,['can-'+g.k.slice(5)]:1};if(g.go=='pet')P.seen={...P.seen,['can-'+g.k.slice(4)]:1};if(g.go=='hero'||g.go=='pet')htab=g.go[0];if(g.go=='map')mtab='lv';if(g.go=='birth'){rtab='re';if(canBirth())P.seen={...P.seen,['rb'+P.rb]:1}}if(['day','week','line'].includes(g.go))qtab=g.go;sheet(g.go=='pet'?'hero':g.go=='hero'||g.go=='map'||g.go=='birth'?g.go:'mis',true)};const i=b.querySelector('i');if(i){i.offsetWidth;i.style.width=g.p*100+'%'}}
 // the strongest three: higher tiers first, then higher levels
 const might=k=>(ITEMS[k][4]||0)*2.6+P.items[k],strongest=()=>Object.keys(P.items).filter(k=>P.items[k]).sort((a,b)=>might(b)-might(a)).slice(0,slots()),canImprove=()=>{const w=strongest();return w.reduce((a,k)=>a+might(k),0)>P.gear.reduce((a,k)=>a+might(k),0)+.01};
-function shop(){goText();goalBar();const nh=HIDS.find(k=>!P.heroes[k]);$('bhn').hidden=!(nh&&P.coins>=HEROES[nh].cost||P.top>4&&PIDS.some(k=>!P.pets[k]&&P.coins>=PETS[k].cost));$('bgn').hidden=!canImprove();SHOP.forEach(([n,f],i)=>{const b=$('buy'+i),c=cost(i);b.disabled=P.coins<c;b.children[1].textContent=f(P.up[i]);b.children[2].textContent=num(c)});const n=claimable();$('bmn').hidden=!n;$('bmn').textContent=n;const q=crates();$('bsn').hidden=!q;$('bsn').textContent=q;gloTag()}
+function shop(){goText();goalBar();const nh=HIDS.find(k=>!P.heroes[k]);$('bhn').hidden=!(nh&&P.coins>=HEROES[nh].cost||P.top>4&&PIDS.some(k=>!P.pets[k]&&P.coins>=PETS[k].cost));$('bgn').hidden=!canImprove();SHOP.forEach(([n,f],i)=>{const b=$('buy'+i),c=cost(i);b.disabled=P.coins<c;b.children[1].textContent=f(P.up[i]);b.children[2].textContent=num(c)});const n=claimable();$('bmn').hidden=!n;$('bmn').textContent=n;const q=crates();$('bsn').hidden=!q;$('bsn').textContent=q;const c=chestsDue()+elitesDue();$('lvn').hidden=!c;$('lvn').textContent=c;gloTag()}
 $('shop').innerHTML=SHOP.map((s,i)=>`<button id="buy${i}"><b>${s[0]}</b><small></small><span class="c"></span></button>`).join('');
 SHOP.forEach((s,i)=>$('buy'+i).onclick=()=>{if(!pay(cost(i)))return;P.up[i]++;save();chime();if(mode=='menu')S.n=muster(P.lv);shop()});
 // phones can enlarge all text: take back what goes beyond 12% on the play screen and menus, and 20% on the pages that scroll
@@ -2923,23 +2923,23 @@ function promoted(u){if(mode=='play'||card||!$('sheet').hidden||!$('loot').hidde
 const knows=n=>P.top>n||P.st.r>n*4||P.seen['door'+n]>0;
 function doors(){if(mode=='play')return;const on=n=>n?knows(n):P.st.r>0||P.lv>1,run=S&&S.endless&&mode!='menu',L=[];
  for(const[id,n]of[['shop',0],['tools',1],['bh',1],['bm',1],['bg',2],['bs',2],['bl',2],['end',2],['rush',2]])$(id).hidden=!(on(n)||run&&id=='end');
- $('tools').style.setProperty('--n',on(2)?5:2);$('play').className=P.rb>0?'three':on(2)||run?'':'one';$('hold').hidden=!(P.rb>0);$('shop').className=on(0)&&!P.up.some(Boolean)?'tip':'';
+ $('tools').style.setProperty('--n',on(2)?5:2);$('play').className=P.rb>0?'three':on(2)?'':run?'solo':'one';$('hold').hidden=!(P.rb>0);$('lvb').hidden=P.top<2;if(P.top>1&&!P.seen.lvb){P.seen={...P.seen,lvb:1};$('lvb').classList.add('fresh');setTimeout(()=>$('lvb').classList.remove('fresh'),4500)}$('shop').className=on(0)&&!P.up.some(Boolean)?'tip':'';
  for(const[n,t,ids]of[[1,'New: heroes and quests',['bh','bm']],[2,'New: gear, shop, ranks and the endless road',['bg','bs','bl','end']]])if(on(n)&&!P.seen['door'+n]){P.seen={...P.seen,['door'+n]:1};if(P.top<=n+1&&P.st.r<20){L.push(t);for(const i of ids){$(i).classList.add('fresh');setTimeout(()=>$(i).classList.remove('fresh'),4500)}}}return L}
 const fade=()=>{const f=$('fade');calm||f.animate&&f.animate([{opacity:1},{opacity:0}],{duration:400,easing:'ease'})};
 function headline(t,logo=false){const e=$('ttl');e.textContent=t;e.className=logo?'logo':'';e.offsetWidth;e.classList.add('in')}
 // the road ahead: last level, this one, the next two
-const path=()=>{const n=chestsDue()+elitesDue();$('path').innerHTML=[P.lv-1,P.lv,P.lv+1,P.lv+2].filter(l=>l>0).map(l=>`<i class="${l<P.lv?'past':l==P.lv?'now':''}">${l}</i>`).join('')+(P.lv<2?'':`<b><svg viewBox="0 0 24 24" aria-hidden="true">${STAR}</svg>${starSum()} Map${n?`<em>${n}</em>`:''}</b>`)};
+const path=()=>{const n=starSum();$('path').innerHTML=[P.lv-1,P.lv,P.lv+1,P.lv+2].filter(l=>l>0).map(l=>`<i class="${l<P.lv?'past':l==P.lv?'now':''}">${l}</i>`).join('')+(n?`<b><svg viewBox="0 0 24 24" aria-hidden="true">${STAR}</svg>${n}</b>`:'')};
 $('rk').onclick=()=>{if(mode=='play')return;clearTimeout(rkT);view='m';sheet('rank',true)};
-$('path').onclick=()=>{if(mode=='play'||P.lv<2)return;mtab='lv';sheet('map',true)};
+$('path').onclick=$('lvb').onclick=()=>{if(mode=='play'||P.top<2)return;mtab='lv';sheet('map',true)};
 const ahead=()=>`${THEMES[place(P.lv)].n}. Boss: ${BOSSES[bossOf(P.lv)]}.`;
 const PAW='<ellipse cx="5" cy="10" rx="2.600" ry="3.400"/><ellipse cx="9.600" cy="5.200" rx="2.500" ry="3.600"/><ellipse cx="14.800" cy="5.200" rx="2.500" ry="3.600"/><ellipse cx="19.200" cy="10" rx="2.600" ry="3.400"/><path d="M12 10.500c4 0 7.500 5.500 6.500 9-1 3-4.500 1.500-6.500 1.500s-5.500 1.500-6.500-1.500c-1-3.500 2.500-9 6.500-9z"/>';
 const STAR='<path d="M12 1l3.200 7 7.800.8-5.800 5.200 1.700 7.600L12 17.700l-6.900 3.900 1.700-7.600L1 8.800 8.800 8z"/>';
 function menu(k){if(mode=='play'&&flow){flow.l=level;try{localStorage.setItem('roadsquad-flow',JSON.stringify(flow))}catch(e){}}mode=k;if(RW<cv.width)renew=true;practise();if(lateLetters)relabel();corner(true);$('hand').hidden=true;$('stars').hidden=k!='win';show(k!='lose','path');if(k=='menu')fade();
  show(false,'quit','opt','abil','gun','toast','next','share','res','spd','goal');show(true,'tools','shop','end','rush','menu');$('play').className='';$('perks').innerHTML='';vg=0;
  const L=[],was=P.lv;
- if(k=='win'&&S.el){const fresh=!has(S.lv),due=elitesDue();bank(true);const c=fresh?chest():null;if(fresh){const a=[...P.el.padEnd(S.lv,'0')];a[S.lv-1]='1';P.el=a.join('');const n=elitePay(S.lv);P.coins+=n;L.push(`Purple star: ${num(n)} coins`);if(elitesDue()>due)L.push('Elite chest ready. Open it on the map')}
+ if(k=='win'&&S.el){const fresh=!has(S.lv),due=elitesDue();bank(true);const c=fresh?chest():null;if(fresh){const a=[...P.el.padEnd(S.lv,'0')];a[S.lv-1]='1';P.el=a.join('');const n=elitePay(S.lv);P.coins+=n;L.push(`Purple star: ${num(n)} coins`);if(elitesDue()>due)L.push('Elite chest ready. Tap Levels to open it')}
   $('stars').innerHTML=`<svg viewBox="0 0 24 24" class="el">${STAR}</svg>`;$('stars').setAttribute('role','img');$('stars').setAttribute('aria-label','Purple star');for(let i=0;i<3;i++)blip(620+i*180,980+i*240,.12,.07,'sine',.1+i*.16);headline('Elite level cleared!');$('sub').textContent=`${num(S.n)} of ${num(S.top)} soldiers made it. You earned ${num(S.earned)} coins${c?` and found gear: ${c}`:''}.`}
- else if(k=='win'){const st=S.n>=S.top*.75?3:S.n>=S.top*.35?2:1,first=!S.day&&S.lv==was,more=S.day?0:Math.max(0,st-(first?0:starsAt(S.lv))),prize=S.day&&P.dr!=today(),due=chestsDue();bank(true);if(first&&P.top==was+1&&(was==10||was==15))L.push(`x${topSpeed()} speed unlocked. Tap x${speed()} during a run`);const c=first||more?chest():null;if(more){setStars(S.lv,st);if(!first){const n=more*(20+S.lv*4);P.coins+=n;L.push(`${more} new star${more>1?'s':''}: ${num(n)} coins`)}}if(prize)L.push('Today\'s road won: a big crate is in the shop');if(chestsDue()>due)L.push('Star chest ready. Open it on the map');$('stars').innerHTML=[1,2,3].map(i=>`<svg viewBox="0 0 24 24" class="${i<=st?'on':''}">${STAR}</svg>`).join('');$('stars').setAttribute('role','img');$('stars').setAttribute('aria-label',st+' of 3 stars');for(let i=0;i<st;i++)blip(620,980,.1,.07,'sine',.1+i*.22);headline('Road cleared!');$('sub').textContent=`${num(S.n)} of ${num(S.top)} soldiers made it. You earned ${num(S.earned)} coins${c?` and found gear: ${c}`:''}.`}
+ else if(k=='win'){const st=S.n>=S.top*.75?3:S.n>=S.top*.35?2:1,first=!S.day&&S.lv==was,more=S.day?0:Math.max(0,st-(first?0:starsAt(S.lv))),prize=S.day&&P.dr!=today(),due=chestsDue();bank(true);if(first&&P.top==was+1&&(was==10||was==15))L.push(`x${topSpeed()} speed unlocked. Tap x${speed()} during a run`);const c=first||more?chest():null;if(more){setStars(S.lv,st);if(!first){const n=more*(20+S.lv*4);P.coins+=n;L.push(`${more} new star${more>1?'s':''}: ${num(n)} coins`)}}if(prize)L.push('Today\'s road won: a big crate is in the shop');if(chestsDue()>due)L.push('Star chest ready. Tap Levels to open it');$('stars').innerHTML=[1,2,3].map(i=>`<svg viewBox="0 0 24 24" class="${i<=st?'on':''}">${STAR}</svg>`).join('');$('stars').setAttribute('role','img');$('stars').setAttribute('aria-label',st+' of 3 stars');for(let i=0;i<st;i++)blip(620,980,.1,.07,'sine',.1+i*.22);headline('Road cleared!');$('sub').textContent=`${num(S.n)} of ${num(S.top)} soldiers made it. You earned ${num(S.earned)} coins${c?` and found gear: ${c}`:''}.`}
  if(k=='lose'){bank(false);if(!S.endless&&!S.day&&!S.el&&P.fail[1]>1)L.push(`Next try starts with ${P.fail[1]>2?'two free powers':'a free power'}`);
   if(S.hold){const n=S.hold.won;headline(n==1?'1 wave held':n+' waves held');$('sub').textContent=`${S.rec?'New best!':'Your best is '+P.hold+'.'} You earned ${num(S.earned)} coins${S.loot.length?' and won '+S.loot.map(q=>(/^[aeiou]/.test(q)?'an ':'a ')+q).join(' and '):''}.`}
   else if(S.br){headline(S.stage==1?'1 boss beaten':S.stage+' bosses beaten');$('sub').textContent=`${S.rec?'New best!':'Your best is '+P.rush+'.'} You earned ${num(S.earned)} coins${S.loot.length?' and won a '+S.loot.join(' and an '):''}.`}
@@ -3009,10 +3009,10 @@ const birthPage=()=>{const ok=canBirth(),at=birthAt(),g=gloryOf(),sum=gloryDue()
  return reborn()+`<p>Start again from level ${l0}, and turn this life into Glory. It makes you stronger forever, and that gets you past the steep roads after level 25.</p><div class="mis ${ok?'ok':''}"><span style="background:#c2410c">${fireIc}</span><div><b>${ok?`Rebirth ${n} is open`:`Rebirth ${n} opens at level ${at}`}</b><div class="pb"><i style="width:${Math.min(100,100*P.lv/at)}%"></i></div><small>You are on level ${P.lv}.${ok?' Every further level, metre and star adds Glory.':''}</small></div></div>${ok?`<button class="fire wide" data-birth="1">${fireIc}Rebirth and get ${sum} Glory</button>`:''}`
  +`<h3>What this life is worth</h3><div class="gl2">${g.map(([,t,v])=>`<div class="${v?'':'no'}"><span>${t}</span><b>${v}</b></div>`).join('')}<div class="sum"><span>Glory</span><b>${sum}</b></div></div>`
  +`<h3>What it opens</h3><div class="ops">${opensAt(n).map(([t,c,i])=>`<div><span style="background:${c}">${i}</span>${t}</div>`).join('')}</div>`
- +`<h3>What you give up</h3><p>Your level, your coins, the three upgrades and the stars on the map.</p><h3>What stays</h3><p>Heroes, gear, pets, uniforms, ranks, records, combos, purple stars, quests, crates and everything bought with Glory.</p>`
+ +`<h3>What you give up</h3><p>Your level, your coins, the three upgrades and the stars of your levels.</p><h3>What stays</h3><p>Heroes, gear, pets, uniforms, ranks, records, combos, purple stars, quests, crates and everything bought with Glory.</p>`
  +(P.lf.u&&oldLife()?`<h3>Changed your mind?</h3><p>Until you win a level in this new life, you can take the rebirth back.</p><button class="wide plain" data-unbirth="1">Take it back</button>`:'')};
 const oldLife=()=>{try{return!!localStorage.getItem(OLD)}catch(e){return false}},canSkill=()=>Object.keys(SKILLS).some(k=>gs(k)<SKILLS[k][4]&&P.gl>=skillCost(k));
-function askBirth(){if(!canBirth()||mode=='play')return;const n=P.rb+1,g=gloryDue();ask({pic:bust(P.hero,1),title:'Start a new life?',text:`You get ${g} Glory and go back to level ${1+2*gs('head')}, without coins, upgrades and map stars. Heroes, gear, pets and records stay.`,yes:`Rebirth, +${g} Glory`,no:'Not yet',onNo(){},
+function askBirth(){if(!canBirth()||mode=='play')return;const n=P.rb+1,g=gloryDue();ask({pic:bust(P.hero,1),title:'Start a new life?',text:`You get ${g} Glory and go back to level ${1+2*gs('head')}, without coins, upgrades and level stars. Heroes, gear, pets and records stay.`,yes:`Rebirth, +${g} Glory`,no:'Not yet',onNo(){},
  onYes(){const got=rebirth();if(!got)return;reset();menu('menu');rtab='sk';sheet('birth',true);loot(n>1?`Rebirth ${n}`:'Reborn!',reborn(),[{bg:'#c2410c',ic:fireIc,n:`${got} Glory`,s:'Yours to spend'},...opensAt(n).map(([,c,i,t])=>({bg:c,ic:i,n:t}))]);confetti(0,-4,60);for(let i=0;i<7;i++)blip(260+i*110,420+i*190,.22,.06,'triangle',.5+i*.11);buzz([60,50,60,50,160])}})}
 function askUnbirth(){ask({pic:bust(P.hero,1),title:'Take the rebirth back?',text:'Everything will be as it was right before it: your level, coins, upgrades and stars. The Glory and what you did since then are gone.',yes:'Take it back',no:'Stay reborn',onNo(){},onYes(){if(!unbirth())return;$('sheet').hidden=true;dayCheck();reset();menu('menu');$('res').hidden=false;note2(['Your old life is back.'])}})}
 // the button beside the rank
@@ -3048,7 +3048,7 @@ const SHEETS={
    return`<div class="hero elite t${t} ${s?'sel':''}"><span class="big" style="background:${c}">${i}</span><div><b>${n}</b><small class="tier">${TIER[t]}${l?', level '+l:''}</small><small>${f(Math.max(1,l))}.${l&&l<lvCap()?` Next: ${f(l+1)}.`:''}</small></div><div>${no?`<button disabled>${t>2?'Only in Mythic crates':`Reach level ${LOCK[t]}`}</button>`:l<lvCap()?`<button data-lv="${k}" ${P.coins<p?'disabled':''}>${l?'Upgrade':'Buy'}, ${num(p)} coins</button>`:'<button disabled>Highest level</button>'}${l?`<button class="plain" data-item="${k}" aria-pressed="${s}">${s?'Take off':'Wear'}</button>`:''}</div></div>`}).join('')
   ,suit:()=>'<p>These only change how your soldiers look.</p><div class="suits">'+Object.entries(SUITS).sort((a,b)=>P.suits.includes(b[0])-P.suits.includes(a[0])).map(([k,[n,p]])=>{const own=!p||P.suits.includes(k)||p<0&&P.rb>=-p,on=P.suit==k;return`<button class="${on?'sel':''}" data-suit="${k}" ${!own&&(p<0||P.coins<p)||on?'disabled':''}>${suitArt(k)}<b>${n}</b><small>${on?'Wearing':own?'Wear':p<0?`From rebirth ${-p}`:num(p)+' coins'}</small></button>`}).join('')+'</div>'};
   return`<div class="tabs four">${[['crate','Crates',crates()],['deal','Deals',0],['gear','Gear',0],['suit','Looks',0]].map(([k,n,c])=>`<button data-st="${k}" aria-pressed="${stab==k}">${n}${c?`<i>${c}</i>`:''}</button>`).join('')}</div>`+S1[stab]()}],
- map:['Map',()=>{const n=chestsDue(),have=starSum(),el0=elitesDue(),sv=k=>`<svg viewBox="0 0 24 24" aria-hidden="true" class="${k?'on':''}">${STAR}</svg>`,tabs=`<div class="tabs">${[['lv','Levels',n+el0],['fu','Combos',0],['foe','Enemies',0]].map(([k,t,c])=>`<button data-mt="${k}" aria-pressed="${mtab==k}">${t}${c?`<i>${c}</i>`:''}</button>`).join('')}</div>`;
+ map:['Levels',()=>{const n=chestsDue(),have=starSum(),el0=elitesDue(),sv=k=>`<svg viewBox="0 0 24 24" aria-hidden="true" class="${k?'on':''}">${STAR}</svg>`,tabs=`<div class="tabs">${[['lv','Levels',n+el0],['fu','Combos',0],['foe','Enemies',0]].map(([k,t,c])=>`<button data-mt="${k}" aria-pressed="${mtab==k}">${t}${c?`<i>${c}</i>`:''}</button>`).join('')}</div>`;
   if(mtab=='fu'){const l=Object.keys(FUSE).sort((a,b)=>(P.fu[b]||0)-(P.fu[a]||0)),got=l.filter(k=>P.fu[k]).length;return tabs+`<p>Every power has one partner. Get both in the same run and they do something new. ${got<l.length?'Find all nine for an epic crate.':'You found all nine.'}</p><h3>${got} of ${l.length} found</h3>`+l.map(k=>{const[t,a,b,x]=FUSE[k];return`<div class="mis duo2 ${P.fu[k]?'':'no'}"><div class="two"><span style="background:${PERKS[a][1]}">${PERKS[a][2]}</span><span style="background:${PERKS[b][1]}">${PERKS[b][2]}</span></div><div><b>${t}</b><small>${PERKS[a][0]} and ${PERKS[b][0].toLowerCase()}. ${x}.</small></div></div>`}).join('')}
   if(mtab=='foe'){const s=Object.keys(LORE).sort((a,b)=>(P.seen[b]||0)-(P.seen[a]||0)),dot=(c,t,x,no)=>`<div class="mis foe ${no?'no':''}"><span style="background:${rgb(c)}"></span><div><b>${t}</b><small>${x}</small></div></div>`,up=t=>t[0].toUpperCase()+t.slice(1);return tabs+'<h3>Bosses</h3>'+BOSSES.map((b,i)=>dot(BOSSC[i],b,`${BOSSTIP[i]}. ${(i<8?P.top>firstMet(i):P.seen['won'+i])?'Beaten':(P.top<firstMet(i)?'First met on level ':'Waits for you on level ')+firstMet(i)}.`,P.top<firstMet(i)&&!P.seen['won'+i])).join('')+'<h3>Enemies</h3>'+s.map(k=>P.seen[k]?dot(KIND[k].c,LORE[k][0],up(LORE[k][1])+'.'):dot([.36,.47,.58],'Not met yet',LATE[k]?`From level ${LATE[k]}`+'.':'Play on to find out.',1)).join('')}
   const chest=`<div class="mis cr ${n?'ok':''}">${crateArt((P.sc+1)%3?'big':'epic')}<div><b>Star chest</b><div class="pb"><i style="width:${n?100:have%TEN*100/TEN}%"></i></div><small>${n?'Ready to open':`${have%TEN} of ${TEN} stars`}. ${(P.sc+1)%3?'Holds a big crate':'This one holds an epic crate'}.</small></div>${n?`<button data-stars="1">Open${n>1?` (${n})`:''}</button>`:''}</div>`;
@@ -3170,7 +3170,7 @@ function cutOffRun(o){waiting=o;const q=o.r,cash=()=>{waiting=null;P.coins+=o.c;
   onNo(){cash();menu('menu');note2([`You got ${num(o.c)} coins`]);$('res').hidden=false}})}
 addEventListener('hashchange',fromLink);
 
-function pause(v){if(mode!='play'||S.over||picking||asking||v==paused)return;paused=v;$('menu').hidden=!v;show(!v,'shop','tools','end','rush');if(v)show(false,'goal','hold','rks');$('play').className=v?'one':'';speedTag();show(false,'share','res','rk','ara');show(v,'quit','opt');show(!v,'abil','gun','perks');if(v){quitAt=0;$('quit').textContent='Quit to main menu';save();headline('Paused');show(false,'path','stars');$('sub').textContent='Your squad is holding position. If you quit, this run ends but you keep its coins.';$('go').textContent='Resume'}}
+function pause(v){if(mode!='play'||S.over||picking||asking||v==paused)return;paused=v;$('menu').hidden=!v;show(!v,'shop','tools','end','rush');if(v)show(false,'goal','hold','rks','lvb');$('play').className=v?'one':'';speedTag();show(false,'share','res','rk','ara');show(v,'quit','opt');show(!v,'abil','gun','perks');if(v){quitAt=0;$('quit').textContent='Quit to main menu';save();headline('Paused');show(false,'path','stars');$('sub').textContent='Your squad is holding position. If you quit, this run ends but you keep its coins.';$('go').textContent='Resume'}}
 $('pause').onclick=()=>mode=='play'?pause(!paused):sheet('set',true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause(true);save();AC&&AC.suspend()}else{if(sick<5)peek=peekGap=2;AC&&audio()}});
 const mute=()=>{$('wave').style.display=P.mute?'none':''};
@@ -3257,7 +3257,7 @@ function boot(d){load(d);if(!P.lang&&!P.st.r&&P.lv<2&&arabPhone())P.lang='ar';sp
  if(!P.gift){P.gift=1;if(P.best>=300||P.lv>=5){P.coins+=1500;NEWS.push('1,500 coins for runs the update cut off')}save()}
  reset();mute();menu('menu');if(whole)cutOffRun(o);fromLink();
  if(!P.lang&&(P.st.r||P.lv>1)&&!P.seen.lang&&arabLand()){P.seen={...P.seen,lang:1};save();ask({pic:badge(rankOf(P.xp)[0],1),title:'اللعبة بالعربية الآن',text:'The whole game can be in Arabic now. You can change it any time in Settings.',yes:'العربية',no:'Stay with English',onYes(){speakUp('ar')},onNo(){speakUp('en')}})}
- if(P.ver<6){if(P.ver<4&&(P.st.r||P.lv>1)){P.seen={...P.seen,door1:1,door2:1};if(mode=='menu')shop(),doors()}const nst=`<svg viewBox="0 0 24 24" class="nst">${STAR}</svg>`;if(P.lv>7&&P.ver<5)ask({pic:nst,title:'Big update',text:'New from level 11 on: four bosses, six enemies and four places. Levels with three stars have an elite version. And strong squads get farther on the endless road, with a stall after every stage.',yes:'Show the map',no:'Later',onYes(){mtab='lv';sheet('map',true)},onNo(){}});if(P.lv>7)ask({pic:petPic('cat',1),title:'Big update',text:'New: shield men, snipers and rocket men have their own gates. The road forks into an easy side and a dangerous one that ends with a power. A pet can run with your hero. And on the endless road you race the ghost of your best run, or of a friend\'s.',yes:'Show the pets',no:'Later',onYes(){htab='p';sheet('hero',true)},onNo(){}});else if(P.ver<4&&(P.st.r||P.lv>1))ask({pic:badge(rankOf(P.xp)[0],1),title:'Big update',text:`New: much bigger squads, army ranks, commanders that drop powers, and bosses that get angry. For all you have done so far, you start as ${rankName(rankOf(P.xp)[0])}.`,yes:'Show my rank',no:'Later',onYes(){view='m';sheet('rank',true)},onNo(){}});P.ver=6;save()}
+ if(P.ver<6){if(P.ver<4&&(P.st.r||P.lv>1)){P.seen={...P.seen,door1:1,door2:1};if(mode=='menu')shop(),doors()}const nst=`<svg viewBox="0 0 24 24" class="nst">${STAR}</svg>`;if(P.lv>7&&P.ver<5)ask({pic:nst,title:'Big update',text:'New from level 11 on: four bosses, six enemies and four places. Levels with three stars have an elite version. And strong squads get farther on the endless road, with a stall after every stage.',yes:'Show the levels',no:'Later',onYes(){mtab='lv';sheet('map',true)},onNo(){}});if(P.lv>7)ask({pic:petPic('cat',1),title:'Big update',text:'New: shield men, snipers and rocket men have their own gates. The road forks into an easy side and a dangerous one that ends with a power. A pet can run with your hero. And on the endless road you race the ghost of your best run, or of a friend\'s.',yes:'Show the pets',no:'Later',onYes(){htab='p';sheet('hero',true)},onNo(){}});else if(P.ver<4&&(P.st.r||P.lv>1))ask({pic:badge(rankOf(P.xp)[0],1),title:'Big update',text:`New: much bigger squads, army ranks, commanders that drop powers, and bosses that get angry. For all you have done so far, you start as ${rankName(rankOf(P.xp)[0])}.`,yes:'Show my rank',no:'Later',onYes(){view='m';sheet('rank',true)},onNo(){}});P.ver=6;save()}
  const seenV=P.ver;if(P.ver<7){if(P.top>7)ask({pic:reborn(),title:'Rebirth is here',text:'From level 25 you can start a new life. Your level and coins turn into Glory, and Glory makes you stronger forever. Every rebirth opens something: more gear slots, a second pet, a second hero, higher levels and Mythic gear.',yes:'Show me',no:'Later',onYes(){rtab='re';sheet('birth',true)},onNo(){}});P.ver=7;save()}
  if(P.ver<8){if(P.rb>0)ask({pic:WALLPIC,title:'Last stand',text:'New for everybody who has been reborn: a wall, waves of enemies, and after every wave you build something. Turrets, spikes, a mortar, a thicker wall. Waves count for Glory, and wave 15 brings a Mythic crate once in every life.',yes:'Play',no:'Later',onYes(){$('sheet').hidden=true;stopRun();$('hold').click()},onNo(){}});else if(P.top>19&&seenV>6)ask({pic:WALLPIC,title:'Last stand',text:'A new way to play waits behind your first rebirth: a wall, waves of enemies, and after every wave you build something. Turrets, spikes, a mortar, a thicker wall.',yes:'Show me',no:'Later',onYes(){rtab='re';sheet('birth',true)},onNo(){}});P.ver=8;save()}
  if(self.ROADAPP&&!P.seen.app){P.seen={...P.seen,app:1};save();if(P.top<2&&!P.coins)ask({pic:bust('rook',1),title:'Played before?',text:'Bring your level, coins and heroes along. In the link version, open Settings and tap Copy my progress code. Then paste it here.',yes:'Paste my code',no:'Start fresh',onYes(){sheet('set',true);$('mvi').scrollIntoView({block:'center'});$('mvi').focus()},onNo(){}})}
