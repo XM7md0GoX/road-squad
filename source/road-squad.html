@@ -115,7 +115,7 @@ h1{font-size:calc(clamp(44px,13vw,52px)*var(--t,1));line-height:1.05;margin:0;fo
 #abil,#abil2{position:fixed;right:16px;bottom:22px;width:84px;height:84px;border-radius:50%;border:5px solid var(--ink);padding:0;display:grid;place-items:center;touch-action:none;overflow:hidden}
 #abil svg,#abil2 svg{width:46px;height:46px}
 #abil i,#abil2 i{position:absolute;inset:0;background:#10273fcc;display:grid;place-items:center;font-style:normal;font-size:calc(26px*var(--t,1))}
-#abil.on,#abil2.on{box-shadow:0 0 0 5px #fff}#abil2{bottom:126px}#abil[hidden]+#abil2{display:none}
+#abil u,#abil2 u{position:absolute;left:0;right:0;bottom:3px;text-decoration:none;font-size:13px;line-height:1;text-align:center;text-shadow:0 0 3px var(--ink),0 1px 3px var(--ink),0 0 5px var(--ink)}#abil.on,#abil2.on{box-shadow:0 0 0 5px #fff}#abil2{bottom:126px}#abil[hidden]+#abil2{display:none}
 #sheet{position:fixed;inset:0;background:#17436b;overflow-y:auto;padding:16px max(16px,calc(50vw - 330px)) 28px;touch-action:pan-y}
 #sheet header{display:flex;align-items:center;gap:12px;position:sticky;top:-16px;margin:-16px -16px 6px;padding:14px 16px 10px;background:#17436b;z-index:1}
 #sheet h2{font-size:calc(34px*var(--t,1));font-weight:400;margin:0;flex:1;line-height:1.05}
@@ -1331,7 +1331,16 @@ const AR={
 "Start at wave # with # choices first, or right at the beginning.":"ابدأ من الموجة {0} مع {1 choice} في البداية، أو من أول موجة.",
 "Most waves held":"أكثر الموجات التي صمدت أمامها",
 "A new way to play waits behind your first rebirth: a wall, waves of enemies, and after every wave you build something.":"طريقة لعب جديدة تنتظرك بعد ولادتك الجديدة الأولى: سور، وموجات من الأعداء، وبعد كل موجة تبني شيئًا.",
-"New: a Levels button next to Start. You find it after every run too.":"جديد: زر المراحل بجانب زر البدء، وتجده أيضًا بعد كل جولة."};
+"New: a Levels button next to Start. You find it after every run too.":"جديد: زر المراحل بجانب زر البدء، وتجده أيضًا بعد كل جولة.",
+"Your squad follows the mouse.":"فرقتك تتبع مؤشر الفأرة.",
+"Move the mouse":"حرّك الفأرة",
+"Space":"مسافة",
+"Having fun?":"هل تستمتع؟",
+"This game is brand new.":"هذه اللعبة جديدة تمامًا.",
+"Rate it or leave a comment below the game.":"قيّمها أو اكتب تعليقًا أسفل اللعبة.",
+"Bad news helps too.":"حتى النقد يفيد.",
+"Will do":"حاضر",
+"Better on computers: your squad follows the mouse.":"أفضل على الكمبيوتر: فرقتك تتبع مؤشر الفأرة."};
 // one, two, three to ten, eleven to ninety-nine, whole hundreds
 const COUNT={wave:['موجة واحدة','موجتين','موجات','موجة','موجة'],choice:['اختيار واحد','اختياران','اختيارات','اختيارًا','اختيار'],coin:['عملة واحدة','عملتين','عملات','عملة','عملة'],man:['جندي واحد','جنديين','جنود','جنديًا','جندي'],foe:['عدو واحد','عدوين','أعداء','عدوًا','عدو'],m:['متر واحد','مترين','أمتار','مترًا','متر'],sec:['ثانية واحدة','ثانيتين','ثوانٍ','ثانية','ثانية'],star:['نجمة واحدة','نجمتين','نجوم','نجمة','نجمة'],
  day:['يوم واحد','يومين','أيام','يومًا','يوم'],boss:['زعيم واحد','زعيمين','زعماء','زعيمًا','زعيم'],power:['قوة واحدة','قوتين','قوى','قوة','قوة'],crate:['صندوق واحد','صندوقين','صناديق','صندوقًا','صندوق'],gate:['بوابة واحدة','بوابتين','بوابات','بوابة','بوابة'],point:['نقطة واحدة','نقطتين','نقاط','نقطة','نقطة'],
@@ -2912,7 +2921,7 @@ const badge=(i,big)=>{const g=gradeOf(i),[a,b]=[['#7f95aa','#5b7089'],['#c98b4e'
  return`<svg viewBox="0 0 48 56" class="badge${big?' big':''}" aria-hidden="true"><path d="M24 1 45 8v20c0 13-9 21-21 26C12 49 3 41 3 28V8z" fill="${b}"/><path d="M24 5 41 10.500V28c0 10.500-7 17-17 21.500C14 45 7 38.500 7 28V10.500z" fill="${a}"/>${mark}${i<21?[0,1,2].map(k=>`<circle cx="${17+k*7}" cy="42" r="2.400" fill="#fff" fill-opacity="${k<=i%3?1:.3}"/>`).join(''):''}</svg>`};
 const starsAt=l=>+(P.sr[l-1]||0),starSum=()=>{let n=0;for(const c of P.sr)n+=+c;return n},TEN=10,chestsDue=()=>Math.max(0,(starSum()/TEN|0)-P.sc);
 function setStars(l,n){const a=[...P.sr.padEnd(l,'0')];a[l-1]=n;P.sr=a.join('')}
-const intro=$('sub').textContent;
+const MOUSE=matchMedia('(hover:hover) and (pointer:fine)').matches,intro=MOUSE?$('sub').textContent.replace('Drag to move.','Your squad follows the mouse.'):$('sub').textContent;if(MOUSE){$('hand').lastChild.textContent='Move the mouse';document.documentElement.classList.add('pc')}
 let rkT=0;
 function rankCard(run){const E=$('rk'),[i,x]=rankOf(P.xp);clearTimeout(rkT);E.hidden=!P.st.r;E.className='';if(E.hidden)return;
  const draw=(i,f,plus)=>E.innerHTML=`${badge(i)}<div><b>${rankName(i)}</b><div class="pb"><i style="width:${f*100}%"></i></div></div>${plus?`<em>+${num(plus)}</em>`:''}`,fill=f=>{const b=E.querySelector('.pb i');b.offsetWidth;b.style.width=f*100+'%'};
@@ -2952,10 +2961,10 @@ function menu(k){if(mode=='play'&&flow){flow.l=level;try{localStorage.setItem('r
  $('ara').hidden=k!='menu'||!!P.lang||P.top>2||!arabLand();path();rankCard(k!='menu');L.unshift(...doors());if(k!='menu')for(const u of S.ups||[])L.push(`${rankName(u.i)}: ${num(u.c)} coins${u.box?` and ${u.box=='epic'?'an epic crate':'a big crate'}`:''}`);
  if(P.top==P.lv&&(P.lv==10||P.lv==15))L.push(`Beat level ${P.lv} to unlock x${P.lv==10?2:3} speed`);L.push(...NEWS.splice(0));
  note2(L.slice(0,4));$('res').hidden=!L.length;
- again=k=='lose'&&!S.endless?S.day?-1:S.lv<P.lv?S.lv:0:0;againEl=k=='lose'&&!!S.el;goWord=k=='lose'&&!S.endless?'Retry':'Start';$('end').firstChild.textContent=k=='lose'&&S.endless&&!S.br?'Run again':'Endless';$('rush').firstChild.textContent=k=='lose'&&S.br&&!S.hold?'Fight again':'Boss rush';$('hold').firstChild.textContent=k=='lose'&&S.hold?'Once more':'Last stand';$('hold').lastChild.textContent=P.hold?`Best ${P.hold} wave${P.hold>1?'s':''}`:'New';$('rush').disabled=P.top<4;$('rush').lastChild.textContent=P.top<4?'From level 4':P.rush?`Best ${P.rush} boss${P.rush>1?'es':''}`:'';$('end').lastChild.textContent=P.best?'Best '+num(P.best)+' m':'';$('share').textContent='Challenge friends';shop();if(!card&&CARDS.length)nextCard()}
+ again=k=='lose'&&!S.endless?S.day?-1:S.lv<P.lv?S.lv:0:0;againEl=k=='lose'&&!!S.el;goWord=k=='lose'&&!S.endless?'Retry':'Start';$('end').firstChild.textContent=k=='lose'&&S.endless&&!S.br?'Run again':'Endless';$('rush').firstChild.textContent=k=='lose'&&S.br&&!S.hold?'Fight again':'Boss rush';$('hold').firstChild.textContent=k=='lose'&&S.hold?'Once more':'Last stand';$('hold').lastChild.textContent=P.hold?`Best ${P.hold} wave${P.hold>1?'s':''}`:'New';$('rush').disabled=P.top<4;$('rush').lastChild.textContent=P.top<4?'From level 4':P.rush?`Best ${P.rush} boss${P.rush>1?'es':''}`:'';$('end').lastChild.textContent=P.best?'Best '+num(P.best)+' m':'';$('share').textContent='Challenge friends';shop();if(self.ROADITCH&&k=='win'&&P.top>3&&!P.seen.rate){P.seen={...P.seen,rate:1};save();ask({pic:bust(P.hero,1),title:'Having fun?',text:'This game is brand new. Rate it or leave a comment below the game. Bad news helps too.',yes:'Will do',no:'Later',onYes(){},onNo(){}})}if(!card&&CARDS.length)nextCard()}
 // the first time a kind of button, ring or pie is drawn, the phone's graphics chip has to get ready for it, and the whole picture waits. So the buttons of a run are drawn once on the title screen, far too faint to see: first with the ability loading, then with it ready and with the cards to pick from
 let warming=false;const frames=(n,f)=>requestAnimationFrame(()=>n>1?frames(n-1,f):f());
-function dress(){const T=team();$('abil2').hidden=!T[1];T.forEach((k,j)=>{const h=HEROES[k],a=$(j?'abil2':'abil');a.innerHTML=h.ic+'<i></i>';a.setAttribute('aria-label',h.ab);a.style.background=`rgb(${h.c.map(a=>a*190|0)})`})}
+function dress(){const T=team();$('abil2').hidden=!T[1];T.forEach((k,j)=>{const h=HEROES[k],a=$(j?'abil2':'abil');a.innerHTML=h.ic+'<i></i>'+(MOUSE?j?'<u data-raw="1">C</u>':'<u>Space</u>':'');a.setAttribute('aria-label',h.ab);a.style.background=`rgb(${h.c.map(a=>a*190|0)})`})}
 function warm(n=0){if(mode=='play'||n>1){cool();practise();return}
  if(!n){warming=true;dress();const i=$('abil').querySelector('i');i.textContent=3;i.style.setProperty('--p',.6);$('gun').textContent=GUNS[0].n;$('perks').innerHTML=badges({drone:2,bubble:1});$('spd').textContent='x2';$('spd').className='fast new';$('next').textContent=$('toast').textContent='\u00a0';if(!P.st.r&&P.lv<2)$('hand').hidden=false;document.body.classList.add('warm')}
  else{$('abil').querySelector('i').hidden=true;$('abil').className='on';$('cards').innerHTML=Object.keys(PERKS).slice(0,3).map(cardOf).join('')}
@@ -3181,12 +3190,16 @@ document.addEventListener('click',e=>{if(e.target.closest('button')){audio();bli
 /* ---------- input ---------- */
 let pid=null,px=0;const keys={};
 function hookUp(){
-cv.addEventListener('pointerdown',e=>{pid=e.pointerId;px=e.clientX;try{cv.setPointerCapture(pid)}catch(x){}audio()});
+cv.addEventListener('pointerdown',e=>{if(e.pointerType=='mouse'){audio();return}pid=e.pointerId;px=e.clientX;try{cv.setPointerCapture(pid)}catch(x){}audio()});
 cv.addEventListener('pointermove',e=>{if(e.pointerId!==pid||mode!='play'||paused)return;const k=proj(0,0,0)[2];S.tx=cl(S.tx+(e.clientX-px)/k*1.35,-HALF+.6,HALF-.6);px=e.clientX;if(!$('hand').hidden&&S.t>1.2)$('hand').hidden=true});
 for(const t of['pointerup','pointercancel'])cv.addEventListener(t,()=>pid=null);
 cv.addEventListener('webglcontextlost',e=>e.preventDefault());cv.addEventListener('webglcontextrestored',()=>{initGL();resize()})}
 hookUp();
-addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;if(e.key=='Escape'&&!$('loot').hidden){$('lok').click();return}if(e.key=='Escape'&&!$('sheet').hidden){$('shut').click();return}keys[e.key.toLowerCase()]=1;if(e.key==' '&&mode=='play'&&!paused){e.preventDefault();ability()}if(e.key.toLowerCase()=='c'&&mode=='play'&&!paused)ability(1);if(e.key=='Escape'||e.key.toLowerCase()=='p')pause(!paused);if(e.key.toLowerCase()=='x'&&mode=='play'&&topSpeed()>1)$('spd').click();if(e.key.startsWith('Arrow'))e.preventDefault()});
+// on a computer the squad simply goes where the mouse points, also while it passes over a button; the frame loop aims anew each time, because the camera moves too. An arrow key takes over until the mouse moves again
+let mx=null;document.addEventListener('pointermove',e=>{if(!MOUSE||e.pointerType!='mouse'||!e.movementX&&!e.movementY&&mx==null)return;mx=e.clientX;if(mode=='play'&&!$('hand').hidden&&S.t>1.2)$('hand').hidden=true});
+addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea'))return;
+ if(!$('pick').hidden&&/^[1-4]$/.test(e.key)){const b=$('card'+(e.key-1));if(b&&!b.disabled)b.click();return}
+ if(e.key=='Enter'&&mode!='play'&&$('sheet').hidden&&$('loot').hidden&&$('duel').hidden&&!/^(BUTTON|A)$/.test(document.activeElement.tagName)){$('go').click();return}if(e.key=='Escape'&&!$('loot').hidden){$('lok').click();return}if(e.key=='Escape'&&!$('sheet').hidden){$('shut').click();return}keys[e.key.toLowerCase()]=1;if(e.key==' '&&mode=='play'&&!paused){e.preventDefault();ability()}if(e.key.toLowerCase()=='c'&&mode=='play'&&!paused)ability(1);if(e.key=='Escape'||e.key.toLowerCase()=='p')pause(!paused);if(e.key.toLowerCase()=='x'&&mode=='play'&&topSpeed()>1)$('spd').click();if(e.key.startsWith('Arrow'))e.preventDefault()});
 addEventListener('keyup',e=>keys[e.key.toLowerCase()]=0);addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
 
 /* ---------- loop ---------- */
@@ -3200,7 +3213,7 @@ function frame(now){if(!self.__stop)requestAnimationFrame(frame);
  const gap=now-last;if(gap>0&&gap<9.5)return;
  const raw=gap/1000;let dt=Math.min(.05,raw||0);last=now;if(flow&&mode=='play'&&!paused&&!S.over&&raw<2){flow.t+=raw;flow.n++;if(raw>.045)flow.s++;if(raw>flow.w){flow.w=raw;flow.a=flow.t}}voices=0;SP=1;fitAll();
  if(!paused){if(S.stop>0){S.stop-=dt;dt=0}else if(S.slowT>0){S.slowT-=dt;dt*=.27}else if(mode=='play'){if(S.tw=='rush')dt*=1.2;if(!S.over)dt*=SP=speed()}}
- if(!paused){const k=(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0);if(k&&mode=='play')S.tx=cl(S.tx+k*11*dt,-HALF+.6,HALF-.6);
+ if(!paused){const k=(keys.arrowright||keys.d?1:0)-(keys.arrowleft||keys.a?1:0);if(k){mx=null;if(mode=='play')S.tx=cl(S.tx+k*11*dt,-HALF+.6,HALF-.6)}else if(mx!=null&&mode=='play'){const q=proj(0,0,0);S.tx=cl((mx-q[0])/q[2],-HALF+.6,HALF-.6)}
   if(mode=='menu')S.tx=Math.sin(time*.8)*1.4;
   if(dt)for(let n=Math.min(4,Math.ceil(dt/.0345)),i=0;i<n&&!paused;i++)step(dt/n)}
  // nothing moves while paused, and a full page hides the road: then a few pictures a second are enough
@@ -3269,7 +3282,7 @@ function begin(){initGL();resize();
  // a preview scene behind the title
  if(mode=='menu'){S.items.push({kind:'gate',x:LANE,z:-17,v:12,step:9e9,acc:0,hit:0});for(let i=0;i<9;i++)foe('walker',lane(-1,3.6),-15-i*2.2);S.foes.length=6;foe('slime',-3.2,-12);foe('goblin',2.6,-24);foe('bomber',-1.4,-14);foe('shield',-2.6,-17);foe('brute',-1.6,-20);S.foes.forEach(f=>f.v=0);S.items.length=1;}
  requestAnimationFrame(frame)}
-self.game={fitAll,nextWave,build,buildings,supply,dent,holdStep,waveWon,turret,HZ,arrive,SKILLS,gs,lvCap,slots,petSlots,heroSlots,team,mates,birthAt,canBirth,gloryOf,gloryDue,rebirth,unbirth,headStart,askBirth,skillCost,tough,eliteOf,purse,upto,hurt,gain,CRATES,CORPS,PETS,enlist,choose,crossroads,sizeAt,packed100,tone,rival,myGhost,callBoss,place,bossOf,firstMet,LATE,twistOf,KIND,T,lost,arabic,speakUp,LORE,TWISTS,BOSSES,BOSSTIP,TEMPER,GUNS,THEMES,SUITS,BUNDLES,GRADES,TIER,reach,crew,muster,bigOf,rage,first,rise,finish,strike,grant,rankOf,rankName,points,badge,doors,rankCard,pickNow:()=>pick(),strength,lead,suits,WANT,FUSE,MATE,dayRoad,setStars,starSum,chestsDue,combine,fused,offer,down,get asking(){return asking},get clarity(){return{drilled,drillError:self.drillError,look:P.look,part:RW/cv.width,trial,trials,level,fixed,DPR,sick,asks,plain:P.plain,shadow:gfx.shadow,drawn:mesh.map(m=>m.c)}},pace,detail,toCode,fromCode,sane,get S(){return S},bump,claim,deals,dealPrice,crack,loot,roll,LINES,WEEK,SUITS,BUNDLES,speed,topSpeed,weekOf,price,get waiting(){return waiting},get card(){return card},save,get P(){return P},get mode(){return mode},step,start,ability,chips,cost,sheet,render,hud,reset,menu,pause,dayCheck,track,today,before,pack,unpack,merge,incoming,invite,fromLink,tidy,bake,LOOPS,foe,item,bossStep,look,get theme(){return theme},GUNS,PERKS,HEROES,ITEMS,MIS,BOSSES,TWISTS,frame};
+self.game={fitAll,screenX:()=>proj(S.x,0,0)[0],nextWave,build,buildings,supply,dent,holdStep,waveWon,turret,HZ,arrive,SKILLS,gs,lvCap,slots,petSlots,heroSlots,team,mates,birthAt,canBirth,gloryOf,gloryDue,rebirth,unbirth,headStart,askBirth,skillCost,tough,eliteOf,purse,upto,hurt,gain,CRATES,CORPS,PETS,enlist,choose,crossroads,sizeAt,packed100,tone,rival,myGhost,callBoss,place,bossOf,firstMet,LATE,twistOf,KIND,T,lost,arabic,speakUp,LORE,TWISTS,BOSSES,BOSSTIP,TEMPER,GUNS,THEMES,SUITS,BUNDLES,GRADES,TIER,reach,crew,muster,bigOf,rage,first,rise,finish,strike,grant,rankOf,rankName,points,badge,doors,rankCard,pickNow:()=>pick(),strength,lead,suits,WANT,FUSE,MATE,dayRoad,setStars,starSum,chestsDue,combine,fused,offer,down,get asking(){return asking},get clarity(){return{drilled,drillError:self.drillError,look:P.look,part:RW/cv.width,trial,trials,level,fixed,DPR,sick,asks,plain:P.plain,shadow:gfx.shadow,drawn:mesh.map(m=>m.c)}},pace,detail,toCode,fromCode,sane,get S(){return S},bump,claim,deals,dealPrice,crack,loot,roll,LINES,WEEK,SUITS,BUNDLES,speed,topSpeed,weekOf,price,get waiting(){return waiting},get card(){return card},save,get P(){return P},get mode(){return mode},step,start,ability,chips,cost,sheet,render,hud,reset,menu,pause,dayCheck,track,today,before,pack,unpack,merge,incoming,invite,fromLink,tidy,bake,LOOPS,foe,item,bossStep,look,get theme(){return theme},GUNS,PERKS,HEROES,ITEMS,MIS,BOSSES,TWISTS,frame};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 }
 </script>
